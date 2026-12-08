@@ -311,7 +311,8 @@
     "sunsetHint": "يبدأ التلاشي إلى إعداد الليل قبل الغروب بـ{{minutes}} دقيقة.",
     "invalidLocation": "أدخل إحداثيات صالحة (خط العرض -90–90، خط الطول -180–180).",
     "locationSaved": "تم حفظ الموقع",
-    "useCurrentLocation": "استخدام الموقع الحالي"
+    "useCurrentLocation": "استخدام الموقع الحالي",
+    "openLocationSettings": "فتح الإعدادات…"
   },
   "breaks": {
     "title": "تذكير بالاستراحة",
@@ -455,7 +456,13 @@
     "themeColorCyan": "سماوي",
     "themeColorCustom": "لون مخصص",
     "themeColorRuby": "ياقوتي",
-    "themeColorIndigo": "نيلي"
+    "themeColorIndigo": "نيلي",
+    "updateAvailable": "الإصدار {{version}} متاح",
+    "updateCheckFailed": "تعذّر التحقق من التحديثات. حاول لاحقًا.",
+    "updateChecking": "جارٍ التحقق…",
+    "updateInStore": "التحديث من App Store",
+    "updateUnavailable": "معلومات التحديث غير متاحة بعد.",
+    "upToDate": "أنت تستخدم أحدث إصدار"
   },
   "shortcutActions": {
     "toggle_eye_care": "تبديل العناية بالعين",

@@ -304,10 +304,17 @@ export async function mockInvoke<T>(
     case "update_tray_status":
       return undefined as T;
 
+    case "open_update_page":
+      if (typeof window !== "undefined") {
+        window.open("https://apps.apple.com/", "_blank", "noopener");
+      }
+      return undefined as T;
+
     case "get_app_info":
       return {
         name: "SunScreen",
         version: "1.0.0",
+        bundleId: "com.sunscreen.app",
         platform: "browser-preview",
         arch: "unknown",
         databasePath: `localStorage://${STORAGE_KEY}`,
@@ -344,6 +351,9 @@ export async function mockInvoke<T>(
         "UNSUPPORTED",
         "System location is only available in the packaged macOS app.",
       );
+
+    case "open_location_settings":
+      return undefined as T;
 
     case "register_shortcuts": {
       const shortcuts = (args.shortcuts as ShortcutDef[]) ?? [];

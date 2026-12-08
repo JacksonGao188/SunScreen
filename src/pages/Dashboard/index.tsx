@@ -166,10 +166,19 @@ export function DashboardPage() {
       />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]">
-        <Card className="relative overflow-hidden border-white/[0.08] bg-card/60 p-6 shadow-card">
+        <Card className="relative isolate overflow-hidden border-white/[0.08] bg-card/60 p-6 shadow-card backdrop-blur-none">
           <div className="pointer-events-none absolute inset-0 bg-brand-gradient" />
           <div className="pointer-events-none absolute inset-0 grid-noise opacity-30" />
-          <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-primary/[0.10] blur-3xl" />
+          {/* Corner glow as a plain radial gradient. A `filter: blur()` layer
+              escapes the rounded overflow clip in WKWebView, leaking a
+              triangular patch of background outside the top-right corner. */}
+          <div
+            className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full"
+            style={{
+              background:
+                "radial-gradient(closest-side, hsl(var(--primary) / 0.10), transparent)",
+            }}
+          />
 
           <div className="relative">
             <div className="flex flex-wrap items-start justify-between gap-4">

@@ -311,7 +311,8 @@
     "sunsetHint": "Переход к ночному пресету начинается за {{minutes}} минут до заката.",
     "invalidLocation": "Введите допустимые координаты (широта от -90 до 90, долгота от -180 до 180).",
     "locationSaved": "Местоположение сохранено",
-    "useCurrentLocation": "Использовать текущее местоположение"
+    "useCurrentLocation": "Использовать текущее местоположение",
+    "openLocationSettings": "Открыть настройки…"
   },
   "breaks": {
     "title": "Напоминание о перерывах",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Голубой",
     "themeColorCustom": "Свой цвет",
     "themeColorRuby": "Рубиновый",
-    "themeColorIndigo": "Индиго"
+    "themeColorIndigo": "Индиго",
+    "updateAvailable": "Доступна версия {{version}}",
+    "updateCheckFailed": "Не удалось проверить обновления. Повторите попытку позже.",
+    "updateChecking": "Проверка…",
+    "updateInStore": "Обновить в App Store",
+    "updateUnavailable": "Информация об обновлении пока недоступна.",
+    "upToDate": "У вас последняя версия"
   },
   "shortcutActions": {
     "toggle_eye_care": "Переключить защиту зрения",

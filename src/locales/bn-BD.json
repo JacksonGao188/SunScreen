@@ -311,7 +311,8 @@
     "sunsetHint": "রাতের প্রিসেটে ফেড সূর্যাস্তের {{minutes}} মিনিট আগে শুরু হয়।",
     "invalidLocation": "বৈধ স্থানাঙ্ক লিখুন (অক্ষাংশ -90–90, দ্রাঘিমাংশ -180–180)।",
     "locationSaved": "অবস্থান সংরক্ষিত হয়েছে",
-    "useCurrentLocation": "বর্তমান অবস্থান ব্যবহার করুন"
+    "useCurrentLocation": "বর্তমান অবস্থান ব্যবহার করুন",
+    "openLocationSettings": "সেটিংস খুলুন…"
   },
   "breaks": {
     "title": "বিরতি রিমাইন্ডার",
@@ -455,7 +456,13 @@
     "themeColorCyan": "সায়ান",
     "themeColorCustom": "কাস্টম রঙ",
     "themeColorRuby": "রুবি লাল",
-    "themeColorIndigo": "ইন্ডিগো"
+    "themeColorIndigo": "ইন্ডিগো",
+    "updateAvailable": "সংস্করণ {{version}} উপলব্ধ",
+    "updateCheckFailed": "আপডেট যাচাই করা যায়নি। পরে আবার চেষ্টা করুন।",
+    "updateChecking": "যাচাই করা হচ্ছে…",
+    "updateInStore": "App Store-এ আপডেট করুন",
+    "updateUnavailable": "আপডেট তথ্য এখনও পাওয়া যায়নি।",
+    "upToDate": "আপনি সর্বশেষ সংস্করণে আছেন"
   },
   "shortcutActions": {
     "toggle_eye_care": "চোখের যত্ন টগল করুন",

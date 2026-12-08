@@ -43,3 +43,24 @@ pub async fn get_system_location(app: AppHandle) -> AppResult<SystemLocation> {
         ))
     }
 }
+
+/// Opens System Settings → Privacy & Security → Location Services.
+///
+/// macOS only shows its permission prompt once. If the user denies it, the app
+/// cannot ask again, so the UI offers this shortcut to the exact pane instead of
+/// telling the user to find it themselves.
+#[tauri::command]
+pub fn open_location_settings() -> AppResult<()> {
+    #[cfg(target_os = "macos")]
+    {
+        crate::platform::macos::open_url(
+            "x-apple.systempreferences:com.apple.preference.security?Privacy_LocationServices",
+        )
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        Err(AppError::unsupported(
+            "Location settings are only available on macOS.",
+        ))
+    }
+}

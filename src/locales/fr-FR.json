@@ -311,7 +311,8 @@
     "sunsetHint": "Le fondu vers le préréglage de nuit commence {{minutes}} minutes avant le coucher du soleil.",
     "invalidLocation": "Saisissez des coordonnées valides (latitude -90–90, longitude -180–180).",
     "locationSaved": "Position enregistrée",
-    "useCurrentLocation": "Utiliser la position actuelle"
+    "useCurrentLocation": "Utiliser la position actuelle",
+    "openLocationSettings": "Ouvrir les réglages…"
   },
   "breaks": {
     "title": "Rappel de pause",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Cyan",
     "themeColorCustom": "Couleur personnalisée",
     "themeColorRuby": "Rouge rubis",
-    "themeColorIndigo": "Indigo"
+    "themeColorIndigo": "Indigo",
+    "updateAvailable": "La version {{version}} est disponible",
+    "updateCheckFailed": "Impossible de vérifier les mises à jour. Réessayez plus tard.",
+    "updateChecking": "Vérification…",
+    "updateInStore": "Mettre à jour dans l'App Store",
+    "updateUnavailable": "Les informations de mise à jour ne sont pas encore disponibles.",
+    "upToDate": "Vous utilisez la dernière version"
   },
   "shortcutActions": {
     "toggle_eye_care": "Activer/désactiver le confort visuel",

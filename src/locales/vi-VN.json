@@ -311,7 +311,8 @@
     "sunsetHint": "Quá trình chuyển dần sang cài đặt sẵn ban đêm bắt đầu {{minutes}} phút trước khi mặt trời lặn.",
     "invalidLocation": "Nhập tọa độ hợp lệ (vĩ độ -90–90, kinh độ -180–180).",
     "locationSaved": "Đã lưu vị trí",
-    "useCurrentLocation": "Dùng vị trí hiện tại"
+    "useCurrentLocation": "Dùng vị trí hiện tại",
+    "openLocationSettings": "Mở Cài đặt…"
   },
   "breaks": {
     "title": "Nhắc nghỉ",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Lục lam",
     "themeColorCustom": "Màu tùy chỉnh",
     "themeColorRuby": "Đỏ ruby",
-    "themeColorIndigo": "Chàm"
+    "themeColorIndigo": "Chàm",
+    "updateAvailable": "Phiên bản {{version}} đã có",
+    "updateCheckFailed": "Không thể kiểm tra cập nhật. Hãy thử lại sau.",
+    "updateChecking": "Đang kiểm tra…",
+    "updateInStore": "Cập nhật trong App Store",
+    "updateUnavailable": "Thông tin cập nhật chưa có.",
+    "upToDate": "Bạn đang dùng phiên bản mới nhất"
   },
   "shortcutActions": {
     "toggle_eye_care": "Bật/tắt chăm sóc mắt",

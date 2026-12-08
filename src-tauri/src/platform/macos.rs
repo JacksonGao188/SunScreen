@@ -94,10 +94,67 @@ mod ffi {
         pub fn CGDisplayRestoreColorSyncSettings();
     }
 
+    pub type CFStringRef = *const c_void;
+    pub type CFURLRef = *const c_void;
+
     #[link(name = "CoreFoundation", kind = "framework")]
     extern "C" {
         pub fn CFRelease(cf: *const c_void);
+        pub fn CFStringCreateWithCString(
+            allocator: *const c_void,
+            c_str: *const std::os::raw::c_char,
+            encoding: u32,
+        ) -> CFStringRef;
+        pub fn CFURLCreateWithString(
+            allocator: *const c_void,
+            url_string: CFStringRef,
+            base_url: CFURLRef,
+        ) -> CFURLRef;
     }
+
+    #[link(name = "CoreServices", kind = "framework")]
+    extern "C" {
+        pub fn LSOpenCFURLRef(url: CFURLRef, launched_url: *mut CFURLRef) -> i32;
+    }
+}
+
+/// kCFStringEncodingUTF8 from CFStringEncodingExt.h.
+const CF_STRING_ENCODING_UTF8: u32 = 0x0800_0100;
+
+/// Opens a URL with the system handler through Launch Services.
+///
+/// Unlike spawning `/usr/bin/open`, this stays inside the App Sandbox and is
+/// therefore safe for a Mac App Store build.
+pub fn open_url(url: &str) -> AppResult<()> {
+    let c_url = std::ffi::CString::new(url)
+        .map_err(|_| AppError::invalid("The URL contains a NUL byte."))?;
+
+    unsafe {
+        let string = ffi::CFStringCreateWithCString(
+            std::ptr::null(),
+            c_url.as_ptr(),
+            CF_STRING_ENCODING_UTF8,
+        );
+        if string.is_null() {
+            return Err(AppError::system("Could not create the URL string."));
+        }
+
+        let cf_url = ffi::CFURLCreateWithString(std::ptr::null(), string, std::ptr::null());
+        ffi::CFRelease(string);
+        if cf_url.is_null() {
+            return Err(AppError::system("Could not create the URL."));
+        }
+
+        let status = ffi::LSOpenCFURLRef(cf_url, std::ptr::null_mut());
+        ffi::CFRelease(cf_url);
+        if status != 0 {
+            return Err(AppError::system(format!(
+                "Launch Services could not open the URL (status {status})."
+            )));
+        }
+    }
+
+    Ok(())
 }
 
 struct OriginalTransfer {

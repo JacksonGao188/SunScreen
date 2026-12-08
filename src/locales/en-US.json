@@ -311,7 +311,8 @@
     "sunsetHint": "The fade to the night preset begins {{minutes}} minutes before sunset.",
     "invalidLocation": "Enter valid coordinates (latitude -90–90, longitude -180–180).",
     "locationSaved": "Location saved",
-    "useCurrentLocation": "Use current location"
+    "useCurrentLocation": "Use current location",
+    "openLocationSettings": "Open Settings…"
   },
   "breaks": {
     "title": "Break Reminder",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Cyan",
     "themeColorCustom": "Custom color",
     "themeColorRuby": "Ruby red",
-    "themeColorIndigo": "Indigo"
+    "themeColorIndigo": "Indigo",
+    "updateAvailable": "Version {{version}} is available",
+    "updateCheckFailed": "Could not check for updates. Try again later.",
+    "updateChecking": "Checking…",
+    "updateInStore": "Update in App Store",
+    "updateUnavailable": "Update information is not available yet.",
+    "upToDate": "You're on the latest version"
   },
   "shortcutActions": {
     "toggle_eye_care": "Toggle eye care",

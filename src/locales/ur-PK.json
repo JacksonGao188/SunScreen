@@ -311,7 +311,8 @@
     "sunsetHint": "رات کے پری سیٹ کی طرف منتقلی غروب سے {{minutes}} منٹ پہلے شروع ہوتی ہے۔",
     "invalidLocation": "درست نقاط درج کریں (عرض بلد -90–90، طول بلد -180–180)۔",
     "locationSaved": "مقام محفوظ ہو گیا",
-    "useCurrentLocation": "موجودہ مقام استعمال کریں"
+    "useCurrentLocation": "موجودہ مقام استعمال کریں",
+    "openLocationSettings": "ترتیبات کھولیں…"
   },
   "breaks": {
     "title": "وقفہ یاد دہانی",
@@ -455,7 +456,13 @@
     "themeColorCyan": "فیروزی",
     "themeColorCustom": "حسب ضرورت رنگ",
     "themeColorRuby": "یاقوتی سرخ",
-    "themeColorIndigo": "انڈیگو"
+    "themeColorIndigo": "انڈیگو",
+    "updateAvailable": "ورژن {{version}} دستیاب ہے",
+    "updateCheckFailed": "اپ ڈیٹس چیک نہیں ہو سکیں۔ بعد میں دوبارہ کوشش کریں۔",
+    "updateChecking": "چیک کیا جا رہا ہے…",
+    "updateInStore": "App Store میں اپ ڈیٹ کریں",
+    "updateUnavailable": "اپ ڈیٹ کی معلومات ابھی دستیاب نہیں ہیں۔",
+    "upToDate": "آپ تازہ ترین ورژن پر ہیں"
   },
   "shortcutActions": {
     "toggle_eye_care": "آنکھوں کی دیکھ بھال ٹوگل کریں",

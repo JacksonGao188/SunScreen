@@ -311,7 +311,8 @@
     "sunsetHint": "Peralihan ke preset malam dimulai {{minutes}} menit sebelum matahari terbenam.",
     "invalidLocation": "Masukkan koordinat yang valid (lintang -90–90, bujur -180–180).",
     "locationSaved": "Lokasi disimpan",
-    "useCurrentLocation": "Gunakan lokasi saat ini"
+    "useCurrentLocation": "Gunakan lokasi saat ini",
+    "openLocationSettings": "Buka Pengaturan…"
   },
   "breaks": {
     "title": "Pengingat Istirahat",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Sian",
     "themeColorCustom": "Warna khusus",
     "themeColorRuby": "Merah rubi",
-    "themeColorIndigo": "Indigo"
+    "themeColorIndigo": "Indigo",
+    "updateAvailable": "Versi {{version}} tersedia",
+    "updateCheckFailed": "Tidak dapat memeriksa pembaruan. Coba lagi nanti.",
+    "updateChecking": "Memeriksa…",
+    "updateInStore": "Perbarui di App Store",
+    "updateUnavailable": "Informasi pembaruan belum tersedia.",
+    "upToDate": "Anda menggunakan versi terbaru"
   },
   "shortcutActions": {
     "toggle_eye_care": "Alihkan perawatan mata",
