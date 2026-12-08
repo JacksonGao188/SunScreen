@@ -6,6 +6,7 @@ import {
   Bookmark,
   Clock3,
   Laptop,
+  Layers,
   Monitor,
   RotateCcw,
   Sparkles,
@@ -50,6 +51,7 @@ export function DashboardPage() {
   const syncDisplays = useDisplayStore((state) => state.syncDisplays);
   const updateConfig = useDisplayStore((state) => state.updateConfig);
   const setActiveDisplay = useDisplayStore((state) => state.setActiveDisplay);
+  const setSyncDisplays = useDisplayStore((state) => state.setSyncDisplays);
   const setEnabled = useDisplayStore((state) => state.setEnabled);
   const resetAll = useDisplayStore((state) => state.resetAll);
   const presets = usePresetStore((state) => state.presets);
@@ -161,6 +163,20 @@ export function DashboardPage() {
                 </button>
               );
             })}
+            {displays.length > 1 ? (
+              <div
+                title={t("displays.syncAllHint")}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.025] px-2.5 py-1 text-[11.5px] font-medium text-muted-foreground"
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>{t("displays.syncAll")}</span>
+                <Switch
+                  checked={syncDisplays}
+                  onCheckedChange={(value) => void setSyncDisplays(value)}
+                  aria-label={t("displays.syncAll")}
+                />
+              </div>
+            ) : null}
           </div>
         }
       />
