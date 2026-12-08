@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 23% 97%;
+    --foreground: 223 23% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 223 23% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 223 23% 12%;
+    --primary: 29 87% 66%;
+    --primary-foreground: 223 30% 9%;
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 223 23% 15%;
+    --muted: 220 20% 94%;
+    --muted-foreground: 220 10% 44%;
+    --accent: 31 72% 93%;
+    --accent-foreground: 223 23% 15%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 16% 89%;
+    --input: 220 16% 87%;
+    --ring: 29 87% 66%;
+    --radius: 1rem;
+    --chart-primary: #b4621f;
+    --sidebar: 0 0% 100%;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 223 23% 12%;
+    --foreground: 0 0% 100%;
+    --card: 219 14% 19%;
+    --card-foreground: 0 0% 100%;
+    --popover: 219 16% 16%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 29 87% 66%;
+    --primary-foreground: 223 30% 9%;
+    --secondary: 220 14% 24%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 14% 22%;
+    --muted-foreground: 220 13% 69%;
+    --accent: 220 14% 26%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 68% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 27%;
+    --input: 220 14% 28%;
+    --ring: 29 87% 66%;
+    --chart-primary: #de8537;
+    --sidebar: 222 25% 9%;
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.32);
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--foreground) / 0.12);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--foreground) / 0.2);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .app-drag-region {
+    -webkit-app-region: drag;
+    app-region: drag;
+  }
+  .app-no-drag {
+    -webkit-app-region: no-drag;
+    app-region: no-drag;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-white/[0.06] bg-card/80 shadow-card backdrop-blur-xl;
+  }
+
+  .surface-muted {
+    @apply rounded-xl border border-white/[0.05] bg-white/[0.025];
+  }
+
+  .hairline {
+    @apply border-white/[0.06];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px hsl(var(--primary) / 0.22),
+      0 0 32px -8px hsl(var(--primary) / 0.45);
+  }
+
+  .grid-noise {
+    background-image:
+      linear-gradient(hsl(var(--foreground) / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+/* Radix slider thumb glow */
+[data-orientation="horizontal"] > .slider-thumb-glow {
+  box-shadow:
+    0 0 0 4px hsl(var(--primary) / 0.12),
+    0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Full-bleed break overlay */
+.break-overlay {
+  background:
+    radial-gradient(80% 80% at 50% 30%, hsl(var(--primary) / 0.16) 0%, transparent 60%),
+    hsl(var(--background) / 0.96);
+  backdrop-filter: blur(24px);
+}
+
+@media (pointer: coarse) {
+  [role="slider"] {
+    min-height: 20px;
+    min-width: 20px;
+  }
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Light theme: white-alpha washes become ink washes so borders and panels stay visible. */
+html:not(.dark) .bg-white\/\[0\.012\] { background-color: hsl(var(--foreground) / 0.012); }
+html:not(.dark) .bg-white\/\[0\.015\] { background-color: hsl(var(--foreground) / 0.015); }
+html:not(.dark) .bg-white\/\[0\.018\] { background-color: hsl(var(--foreground) / 0.018); }
+html:not(.dark) .bg-white\/\[0\.025\] { background-color: hsl(var(--foreground) / 0.025); }
+html:not(.dark) .bg-white\/\[0\.02\] { background-color: hsl(var(--foreground) / 0.02); }
+html:not(.dark) .bg-white\/\[0\.03\] { background-color: hsl(var(--foreground) / 0.03); }
+html:not(.dark) .bg-white\/\[0\.045\] { background-color: hsl(var(--foreground) / 0.045); }
+html:not(.dark) .bg-white\/\[0\.04\] { background-color: hsl(var(--foreground) / 0.04); }
+html:not(.dark) .bg-white\/\[0\.055\] { background-color: hsl(var(--foreground) / 0.055); }
+html:not(.dark) .bg-white\/\[0\.05\] { background-color: hsl(var(--foreground) / 0.05); }
+html:not(.dark) .bg-white\/\[0\.06\] { background-color: hsl(var(--foreground) / 0.06); }
+html:not(.dark) .bg-white\/\[0\.07\] { background-color: hsl(var(--foreground) / 0.07); }
+html:not(.dark) .bg-white\/\[0\.08\] { background-color: hsl(var(--foreground) / 0.08); }
+html:not(.dark) .bg-white\/\[0\.09\] { background-color: hsl(var(--foreground) / 0.09); }
+html:not(.dark) .bg-white\/\[0\.14\] { background-color: hsl(var(--foreground) / 0.14); }
+html:not(.dark) .border-white\/\[0\.045\] { border-color: hsl(var(--foreground) / 0.045); }
+html:not(.dark) .border-white\/\[0\.04\] { border-color: hsl(var(--foreground) / 0.04); }
+html:not(.dark) .border-white\/\[0\.055\] { border-color: hsl(var(--foreground) / 0.055); }
+html:not(.dark) .border-white\/\[0\.06\] { border-color: hsl(var(--foreground) / 0.06); }
+html:not(.dark) .border-white\/\[0\.07\] { border-color: hsl(var(--foreground) / 0.07); }
+html:not(.dark) .border-white\/\[0\.08\] { border-color: hsl(var(--foreground) / 0.08); }
+html:not(.dark) .divide-white\/\[0\.055\] > :not([hidden]) ~ :not([hidden]) { border-color: hsl(var(--foreground) / 0.055); }
+html:not(.dark) .bg-white\/\[0\.03\]:hover { background-color: hsl(var(--foreground) / 0.03); }
+html:not(.dark) .bg-white\/\[0\.045\]:hover { background-color: hsl(var(--foreground) / 0.045); }
+html:not(.dark) .bg-white\/\[0\.04\]:hover { background-color: hsl(var(--foreground) / 0.04); }
+html:not(.dark) .bg-white\/\[0\.05\]:hover { background-color: hsl(var(--foreground) / 0.05); }
+html:not(.dark) .bg-white\/\[0\.06\]:hover { background-color: hsl(var(--foreground) / 0.06); }
+html:not(.dark) .border-white\/\[0\.11\]:hover { border-color: hsl(var(--foreground) / 0.11); }
+html:not(.dark) .border-white\/\[0\.12\]:hover { border-color: hsl(var(--foreground) / 0.12); }
+html:not(.dark) .border-white\/\[0\.15\]:hover { border-color: hsl(var(--foreground) / 0.15); }
+
+/* RTL support: mirror the handful of physical-direction utilities used by the
+   shell, while keeping previews and charts in their natural LTR orientation. */
+[dir="rtl"] .ml-auto {
+  margin-left: 0;
+  margin-right: auto;
+}
+[dir="rtl"] .mr-auto {
+  margin-right: 0;
+  margin-left: auto;
+}
+[dir="rtl"] aside {
+  border-right-width: 0;
+  border-left-width: 1px;
+}
+[dir="rtl"] .left-0 {
+  left: auto;
+  right: 0;
+}
+[dir="rtl"] .right-4 {
+  right: auto;
+  left: 1rem;
+}
+[dir="rtl"] .left-3 {
+  left: auto;
+  right: 0.75rem;
+}
+[dir="rtl"] .right-2 {
+  right: auto;
+  left: 0.5rem;
+}
+[dir="rtl"] .pr-8 {
+  padding-right: 0.75rem;
+  padding-left: 2rem;
+}
+[dir="rtl"] .pr-6 {
+  padding-right: 0;
+  padding-left: 1.5rem;
+}
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+[dir="rtl"] input[inputmode="decimal"] {
+  direction: ltr;
+}
+[dir="rtl"] svg.lucide-arrow-right,
+[dir="rtl"] svg.lucide-arrow-left,
+[dir="rtl"] svg.lucide-chevron-right {
+  transform: rotate(180deg);
+}

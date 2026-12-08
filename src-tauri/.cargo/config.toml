@@ -1,0 +1,10 @@
+# The machine-wide cargo mirror uses an unreachable git index, so this project
+# pins a working sparse mirror instead.
+[source.crates-io]
+replace-with = "ustc-sparse"
+
+[source.ustc-sparse]
+registry = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"
+
+[net]
+git-fetch-with-cli = true
