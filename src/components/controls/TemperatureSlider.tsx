@@ -42,7 +42,6 @@ export function TemperatureSlider({
       }}
       trackClassName="h-2"
       rangeClassName="bg-transparent"
-      thumbClassName="border-white bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.16)]"
       quickValues={presets.map((preset) => ({
         label: t(`temperaturePresets.${preset.key}`),
         value: preset.kelvin,

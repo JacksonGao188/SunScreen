@@ -310,7 +310,8 @@
     "transitionUnit": "منٹ",
     "sunsetHint": "رات کے پری سیٹ کی طرف منتقلی غروب سے {{minutes}} منٹ پہلے شروع ہوتی ہے۔",
     "invalidLocation": "درست نقاط درج کریں (عرض بلد -90–90، طول بلد -180–180)۔",
-    "locationSaved": "مقام محفوظ ہو گیا"
+    "locationSaved": "مقام محفوظ ہو گیا",
+    "useCurrentLocation": "موجودہ مقام استعمال کریں"
   },
   "breaks": {
     "title": "وقفہ یاد دہانی",
@@ -443,7 +444,18 @@
     "aboutTagline": "ایک ہلکا، مقامی، سکون پر مرکوز اسکرین منیجر۔",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "استعمال کے اعداد و شمار ریکارڈ کریں",
-    "usageRecordingHint": "آنکھوں کی دیکھ بھال کا وقت اور موڈ تقسیم مقامی طور پر محفوظ کرتا ہے، اسکرین مواد کبھی نہیں۔"
+    "usageRecordingHint": "آنکھوں کی دیکھ بھال کا وقت اور موڈ تقسیم مقامی طور پر محفوظ کرتا ہے، اسکرین مواد کبھی نہیں۔",
+    "themeColor": "تھیم کا رنگ",
+    "themeColorHint": "بٹن، نمایاں عناصر اور چارٹس کے لیے نمایاں رنگ۔",
+    "themeColorAmber": "عنبری",
+    "themeColorOcean": "سمندری نیلا",
+    "themeColorViolet": "بنفشی",
+    "themeColorEmerald": "زمردی سبز",
+    "themeColorRose": "گلابی",
+    "themeColorCyan": "فیروزی",
+    "themeColorCustom": "حسب ضرورت رنگ",
+    "themeColorRuby": "یاقوتی سرخ",
+    "themeColorIndigo": "انڈیگو"
   },
   "shortcutActions": {
     "toggle_eye_care": "آنکھوں کی دیکھ بھال ٹوگل کریں",

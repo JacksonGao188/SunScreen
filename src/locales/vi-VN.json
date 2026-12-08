@@ -310,7 +310,8 @@
     "transitionUnit": "phút",
     "sunsetHint": "Quá trình chuyển dần sang cài đặt sẵn ban đêm bắt đầu {{minutes}} phút trước khi mặt trời lặn.",
     "invalidLocation": "Nhập tọa độ hợp lệ (vĩ độ -90–90, kinh độ -180–180).",
-    "locationSaved": "Đã lưu vị trí"
+    "locationSaved": "Đã lưu vị trí",
+    "useCurrentLocation": "Dùng vị trí hiện tại"
   },
   "breaks": {
     "title": "Nhắc nghỉ",
@@ -443,7 +444,18 @@
     "aboutTagline": "Trình quản lý màn hình nhẹ, cục bộ và chú trọng sự thoải mái.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Ghi thống kê sử dụng",
-    "usageRecordingHint": "Lưu thời gian chăm sóc mắt và phân bố chế độ cục bộ, không bao giờ lưu nội dung màn hình."
+    "usageRecordingHint": "Lưu thời gian chăm sóc mắt và phân bố chế độ cục bộ, không bao giờ lưu nội dung màn hình.",
+    "themeColor": "Màu chủ đề",
+    "themeColorHint": "Màu nhấn cho nút, điểm nổi bật và biểu đồ.",
+    "themeColorAmber": "Hổ phách",
+    "themeColorOcean": "Xanh biển",
+    "themeColorViolet": "Tím violet",
+    "themeColorEmerald": "Xanh ngọc lục bảo",
+    "themeColorRose": "Hồng",
+    "themeColorCyan": "Lục lam",
+    "themeColorCustom": "Màu tùy chỉnh",
+    "themeColorRuby": "Đỏ ruby",
+    "themeColorIndigo": "Chàm"
   },
   "shortcutActions": {
     "toggle_eye_care": "Bật/tắt chăm sóc mắt",

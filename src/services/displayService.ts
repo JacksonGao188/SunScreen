@@ -30,6 +30,18 @@ export const displayService = {
     });
   },
 
+  preview(
+    displayId: string,
+    platformId: string,
+    config: ColorConfig,
+  ): Promise<void> {
+    return call("preview_display_state", {
+      displayId,
+      platformId,
+      config,
+    });
+  },
+
   reset(displayId: string, platformId: string): Promise<void> {
     return call("reset_display", { displayId, platformId });
   },

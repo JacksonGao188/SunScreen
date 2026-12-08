@@ -310,7 +310,8 @@
     "transitionUnit": "min",
     "sunsetHint": "Le fondu vers le préréglage de nuit commence {{minutes}} minutes avant le coucher du soleil.",
     "invalidLocation": "Saisissez des coordonnées valides (latitude -90–90, longitude -180–180).",
-    "locationSaved": "Position enregistrée"
+    "locationSaved": "Position enregistrée",
+    "useCurrentLocation": "Utiliser la position actuelle"
   },
   "breaks": {
     "title": "Rappel de pause",
@@ -443,7 +444,18 @@
     "aboutTagline": "Un gestionnaire d'écran léger, local et axé sur le confort.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Enregistrer les statistiques d'utilisation",
-    "usageRecordingHint": "Stocke localement le temps de confort visuel et la répartition des modes, jamais le contenu de l'écran."
+    "usageRecordingHint": "Stocke localement le temps de confort visuel et la répartition des modes, jamais le contenu de l'écran.",
+    "themeColor": "Couleur du thème",
+    "themeColorHint": "Couleur d'accent des boutons, des surbrillances et des graphiques.",
+    "themeColorAmber": "Ambre",
+    "themeColorOcean": "Bleu océan",
+    "themeColorViolet": "Violet",
+    "themeColorEmerald": "Émeraude",
+    "themeColorRose": "Rose",
+    "themeColorCyan": "Cyan",
+    "themeColorCustom": "Couleur personnalisée",
+    "themeColorRuby": "Rouge rubis",
+    "themeColorIndigo": "Indigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Activer/désactiver le confort visuel",

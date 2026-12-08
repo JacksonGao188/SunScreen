@@ -111,6 +111,7 @@ export const useSchedulerStore = create<SchedulerStore>((set, get) => ({
   },
 
   runEngine: async () => {
+    if (useDisplayStore.getState().previewing) return;
     const { auto } = useSettingsStore.getState();
     if (!auto.enabled) return;
 

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
+  Bookmark,
   Clock3,
   Laptop,
   Monitor,
@@ -101,6 +102,7 @@ export function DashboardPage() {
 
   const enabledTasks = schedules.filter((schedule) => schedule.enabled).length;
   const systemPresets = presets.filter((preset) => preset.isSystem);
+  const customPresets = presets.filter((preset) => !preset.isSystem);
 
   const handleSelectPreset = async (preset: Preset) => {
     if (displays.length === 0) return;
@@ -246,7 +248,13 @@ export function DashboardPage() {
               <BrightnessSlider
                 value={config?.brightness ?? 100}
                 onChange={(brightness) => handleUpdate({ brightness })}
-                disabled={!config}
+                disabled={
+                  !config ||
+                  !(
+                    activeDisplay?.capabilities.hardwareBrightness ||
+                    activeDisplay?.capabilities.softwareBrightness
+                  )
+                }
               />
               <TemperatureSlider
                 value={config?.colorTemperature ?? 6500}
@@ -334,8 +342,28 @@ export function DashboardPage() {
             presets={systemPresets}
             activePresetId={enabled ? matchingPreset?.id ?? null : null}
             onSelect={(preset) => void handleSelectPreset(preset)}
-            className="sm:grid-cols-4"
+            className="sm:grid-cols-3"
           />
+
+          {customPresets.length > 0 ? (
+            <div className="mt-5">
+              <div className="mb-2.5 flex items-center gap-1.5">
+                <Bookmark className="h-3.5 w-3.5 text-primary/70" strokeWidth={1.8} />
+                <span className="text-[11.5px] font-medium text-muted-foreground">
+                  {t("eyeCare.customPresets")}
+                </span>
+                <span className="tabular-nums text-[10.5px] text-muted-foreground/60">
+                  {customPresets.length}
+                </span>
+              </div>
+              <ModeSelector
+                presets={customPresets}
+                activePresetId={enabled ? matchingPreset?.id ?? null : null}
+                onSelect={(preset) => void handleSelectPreset(preset)}
+                className="sm:grid-cols-3"
+              />
+            </div>
+          ) : null}
         </Card>
 
         <div className="flex flex-col gap-4">

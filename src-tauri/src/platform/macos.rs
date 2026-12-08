@@ -19,6 +19,9 @@ use crate::models::{
     ColorConfig, DisplayCapabilities, DisplayInfo, Resolution,
 };
 
+const SIDECAR_VENDOR: u32 = 0x6161_706C;
+const SIDECAR_MODEL: u32 = 0x6950_6164;
+
 #[allow(non_snake_case)]
 mod ffi {
     use std::ffi::c_void;
@@ -240,6 +243,11 @@ impl DisplayAdapter for MacDisplayAdapter {
         for (index, display) in ids.iter().copied().enumerate() {
             let vendor = unsafe { ffi::CGDisplayVendorNumber(display) };
             let model = unsafe { ffi::CGDisplayModelNumber(display) };
+            if is_sidecar(vendor, model) {
+                // Sidecar/AirPlay virtual displays do not honor macOS gamma
+                // tables, so they are intentionally kept out of the app.
+                continue;
+            }
             let serial = unsafe { ffi::CGDisplaySerialNumber(display) };
             let builtin = unsafe { ffi::CGDisplayIsBuiltin(display) } != 0;
             let primary = unsafe { ffi::CGDisplayIsMain(display) } != 0;
@@ -444,9 +452,38 @@ impl DisplayAdapter for MacDisplayAdapter {
     }
 }
 
+fn is_sidecar(vendor: u32, model: u32) -> bool {
+    vendor == SIDECAR_VENDOR || model == SIDECAR_MODEL
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn detects_sidecar_display_identifiers() {
+        assert!(is_sidecar(SIDECAR_VENDOR, SIDECAR_MODEL));
+        assert!(is_sidecar(0x0000_0610, SIDECAR_MODEL));
+        assert!(!is_sidecar(0x0000_0610, 0x0000_A051));
+    }
+
+    /// Manual integration test: lists real connected displays and verifies
+    /// Sidecar/AirPlay panels are filtered out.
+    #[test]
+    #[ignore = "reads the real connected display list"]
+    fn sidecar_displays_are_excluded() {
+        let adapter = MacDisplayAdapter::new();
+        let displays = adapter.get_displays().expect("enumerate displays");
+        for display in &displays {
+            eprintln!(
+                "display: name={} model={} type={}",
+                display.name, display.model, display.display_type
+            );
+        }
+        assert!(displays
+            .iter()
+            .all(|display| !display.model.contains("69506164")));
+    }
 
     /// Manual integration test: exercises real Quartz calls with an identity
     /// transform, so the screen should not visibly change.

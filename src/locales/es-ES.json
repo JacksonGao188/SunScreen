@@ -310,7 +310,8 @@
     "transitionUnit": "min",
     "sunsetHint": "El fundido al preajuste de noche comienza {{minutes}} minutos antes del atardecer.",
     "invalidLocation": "Introduce coordenadas válidas (latitud -90–90, longitud -180–180).",
-    "locationSaved": "Ubicación guardada"
+    "locationSaved": "Ubicación guardada",
+    "useCurrentLocation": "Usar ubicación actual"
   },
   "breaks": {
     "title": "Recordatorio de descanso",
@@ -443,7 +444,18 @@
     "aboutTagline": "Un gestor de pantalla ligero, local y centrado en la comodidad.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Registrar estadísticas de uso",
-    "usageRecordingHint": "Guarda localmente el tiempo de cuidado visual y la distribución por modo, nunca el contenido de la pantalla."
+    "usageRecordingHint": "Guarda localmente el tiempo de cuidado visual y la distribución por modo, nunca el contenido de la pantalla.",
+    "themeColor": "Color del tema",
+    "themeColorHint": "Color de acento para botones, resaltados y gráficos.",
+    "themeColorAmber": "Ámbar",
+    "themeColorOcean": "Azul océano",
+    "themeColorViolet": "Violeta",
+    "themeColorEmerald": "Esmeralda",
+    "themeColorRose": "Rosa",
+    "themeColorCyan": "Cian",
+    "themeColorCustom": "Color personalizado",
+    "themeColorRuby": "Rojo rubí",
+    "themeColorIndigo": "Índigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Alternar cuidado visual",

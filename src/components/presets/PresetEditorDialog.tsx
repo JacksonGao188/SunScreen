@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, Loader2 } from "lucide-react";
 import type { ColorConfig, Preset } from "@/types";
-import { DEFAULT_COLOR_CONFIG } from "@/types";
+import { DEFAULT_COLOR_CONFIG, isSameConfig } from "@/types";
 import {
   Dialog,
   DialogContent,
@@ -31,6 +31,7 @@ interface PresetEditorDialogProps {
   onOpenChange: (open: boolean) => void;
   preset?: Preset | null;
   initialConfig?: ColorConfig;
+  onPreview?: (config: ColorConfig) => void;
   onSave: (values: {
     id?: string;
     name: string;
@@ -45,6 +46,7 @@ export function PresetEditorDialog({
   onOpenChange,
   preset,
   initialConfig,
+  onPreview,
   onSave,
 }: PresetEditorDialogProps) {
   const { t } = useTranslation();
@@ -54,6 +56,7 @@ export function PresetEditorDialog({
   const [config, setConfig] = useState<ColorConfig>(DEFAULT_COLOR_CONFIG);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const lastPreviewed = useRef<ColorConfig | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -68,6 +71,23 @@ export function PresetEditorDialog({
     setError(null);
     // Re-initialize only when the dialog opens or the target preset changes.
   }, [open, preset?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!open) {
+      lastPreviewed.current = null;
+      return;
+    }
+    // The opening flow already previews the initial values natively. Only
+    // send subsequent parameter changes to avoid a redundant apply.
+    if (lastPreviewed.current === null) {
+      lastPreviewed.current = config;
+      return;
+    }
+    if (!isSameConfig(lastPreviewed.current, config)) {
+      lastPreviewed.current = config;
+      onPreview?.(config);
+    }
+  }, [config, open, onPreview]);
 
   const patch = (next: Partial<ColorConfig>) =>
     setConfig((current) => ({ ...current, ...next }));

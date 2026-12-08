@@ -310,7 +310,8 @@
     "transitionUnit": "min",
     "sunsetHint": "The fade to night preset go start {{minutes}} minutes before sunset.",
     "invalidLocation": "Put correct coordinates (latitude -90–90, longitude -180–180).",
-    "locationSaved": "Location don save"
+    "locationSaved": "Location don save",
+    "useCurrentLocation": "Use my location"
   },
   "breaks": {
     "title": "Break Reminder",
@@ -443,7 +444,18 @@
     "aboutTagline": "Lightweight, local screen manager wey dey focus on comfort.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Record usage statistics",
-    "usageRecordingHint": "E dey store eye-care time and mode distribution for here only, never screen content."
+    "usageRecordingHint": "E dey store eye-care time and mode distribution for here only, never screen content.",
+    "themeColor": "Theme colour",
+    "themeColorHint": "Colour wey go show for buttons, highlights and charts.",
+    "themeColorAmber": "Amber",
+    "themeColorOcean": "Ocean blue",
+    "themeColorViolet": "Violet",
+    "themeColorEmerald": "Emerald",
+    "themeColorRose": "Rose",
+    "themeColorCyan": "Cyan",
+    "themeColorCustom": "Your own colour",
+    "themeColorRuby": "Ruby red",
+    "themeColorIndigo": "Indigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Toggle eye care",

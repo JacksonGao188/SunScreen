@@ -150,6 +150,7 @@ export function ShortcutInput({
     <button
       ref={buttonRef}
       type="button"
+      dir="ltr"
       disabled={disabled}
       onClick={() => setRecording((current) => !current)}
       className={cn(

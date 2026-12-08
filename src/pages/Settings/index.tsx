@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Activity,
+  Check,
   Database,
   Download,
   Eye,
@@ -13,6 +14,7 @@ import {
   Moon,
   Monitor,
   PanelTop,
+  Pipette,
   RefreshCcw,
   RotateCcw,
   ShieldCheck,
@@ -44,7 +46,13 @@ import { useDisplayStore } from "@/stores/displayStore";
 import { usePresetStore } from "@/stores/presetStore";
 import { useSchedulerStore } from "@/stores/schedulerStore";
 import { useAppStore } from "@/stores/appStore";
-import { applyTheme } from "@/lib/theme";
+import {
+  applyAppearance,
+  applyThemeColor,
+  contrastTextColor,
+  DEFAULT_THEME_COLOR,
+  THEME_COLOR_OPTIONS,
+} from "@/lib/theme";
 import { backupService } from "@/services/backupService";
 import { displayService } from "@/services/displayService";
 import { shortcutService } from "@/services/shortcutService";
@@ -114,12 +122,14 @@ function SectionTitle({
 export function SettingsPage() {
   const { t } = useTranslation();
   const theme = useSettingsStore((state) => state.theme);
+  const themeColor = useSettingsStore((state) => state.themeColor);
   const language = useSettingsStore((state) => state.language);
   const minimizeToTray = useSettingsStore((state) => state.minimizeToTray);
   const startAtLogin = useSettingsStore((state) => state.startAtLogin);
   const autoRestore = useSettingsStore((state) => state.autoRestore);
   const shortcuts = useSettingsStore((state) => state.shortcuts);
   const setTheme = useSettingsStore((state) => state.setTheme);
+  const setThemeColor = useSettingsStore((state) => state.setThemeColor);
   const setLanguage = useSettingsStore((state) => state.setLanguage);
   const setMinimizeToTray = useSettingsStore((state) => state.setMinimizeToTray);
   const setStartAtLogin = useSettingsStore((state) => state.setStartAtLogin);
@@ -161,9 +171,18 @@ export function SettingsPage() {
   })();
 
   const handleTheme = async (next: ThemeMode) => {
-    applyTheme(next);
+    applyAppearance(next, themeColor);
     await setTheme(next);
   };
+
+  const handleThemeColor = async (color: string) => {
+    applyThemeColor(color);
+    await setThemeColor(color);
+  };
+
+  const isCustomColor = !THEME_COLOR_OPTIONS.some(
+    (option) => option.hex === themeColor,
+  );
 
   const handleLanguage = async (next: Language) => {
     await setLanguage(next);
@@ -278,7 +297,7 @@ export function SettingsPage() {
     try {
       await backupService.resetAllData();
       await reloadAll();
-      applyTheme("dark");
+      applyAppearance("dark", DEFAULT_THEME_COLOR);
       toastSuccess(t("settings.resetSuccess"));
     } catch (error) {
       toastError(normalizeError(error));
@@ -321,6 +340,83 @@ export function SettingsPage() {
                   </button>
                 );
               })}
+            </div>
+
+            <div className="rounded-xl border border-white/[0.055] bg-white/[0.015] px-3 py-2.5">
+              <div className="min-w-0">
+                <div className="text-[12.5px] font-medium text-foreground">
+                  {t("settings.themeColor")}
+                </div>
+                <div className="mt-0.5 text-[10.5px] text-muted-foreground">
+                  {t("settings.themeColorHint")}
+                </div>
+              </div>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                {THEME_COLOR_OPTIONS.map((option) => {
+                  const active = themeColor === option.hex;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      title={t(option.labelKey)}
+                      aria-label={t(option.labelKey)}
+                      aria-pressed={active}
+                      onClick={() => void handleThemeColor(option.hex)}
+                      className={cn(
+                        "relative flex h-7 w-7 items-center justify-center rounded-full transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+                        active
+                          ? "ring-2 ring-foreground/40 ring-offset-2 ring-offset-card"
+                          : "ring-1 ring-inset ring-black/10 dark:ring-white/15",
+                      )}
+                      style={{ backgroundColor: option.hex }}
+                    >
+                      {active ? (
+                        <Check
+                          className="h-3.5 w-3.5"
+                          strokeWidth={3}
+                          style={{ color: contrastTextColor(option.hex) }}
+                        />
+                      ) : null}
+                    </button>
+                  );
+                })}
+                <span className="mx-0.5 h-5 w-px bg-white/[0.08]" />
+                <label
+                  title={t("settings.themeColorCustom")}
+                  className={cn(
+                    "relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-110",
+                    isCustomColor
+                      ? "ring-2 ring-foreground/40 ring-offset-2 ring-offset-card"
+                      : "ring-1 ring-inset ring-black/10 dark:ring-white/15",
+                  )}
+                  style={{
+                    background: isCustomColor
+                      ? themeColor
+                      : "conic-gradient(from 0deg, #F87171, #FBBF24, #34D399, #22D3EE, #A78BFA, #F472B6, #F87171)",
+                  }}
+                >
+                  <input
+                    type="color"
+                    value={themeColor}
+                    aria-label={t("settings.themeColorCustom")}
+                    onChange={(event) =>
+                      void handleThemeColor(event.target.value)
+                    }
+                    className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                  />
+                  <Pipette
+                    className="pointer-events-none h-3.5 w-3.5"
+                    style={
+                      isCustomColor
+                        ? { color: contrastTextColor(themeColor) }
+                        : {
+                            color: "#FFFFFF",
+                            filter: "drop-shadow(0 1px 2px rgba(0,0,0,0.5))",
+                          }
+                    }
+                  />
+                </label>
+              </div>
             </div>
 
             <SettingItem

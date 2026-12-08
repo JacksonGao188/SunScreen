@@ -138,13 +138,6 @@
   }
 }
 
-/* Radix slider thumb glow */
-[data-orientation="horizontal"] > .slider-thumb-glow {
-  box-shadow:
-    0 0 0 4px hsl(var(--primary) / 0.12),
-    0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
 /* Full-bleed break overlay */
 .break-overlay {
   background:
@@ -205,6 +198,14 @@ html:not(.dark) .bg-white\/\[0\.06\]:hover { background-color: hsl(var(--foregro
 html:not(.dark) .border-white\/\[0\.11\]:hover { border-color: hsl(var(--foreground) / 0.11); }
 html:not(.dark) .border-white\/\[0\.12\]:hover { border-color: hsl(var(--foreground) / 0.12); }
 html:not(.dark) .border-white\/\[0\.15\]:hover { border-color: hsl(var(--foreground) / 0.15); }
+
+/* Slider thumbs use white hairlines; in light mode that edge vanishes against
+   the white card. Swap it for an ink edge so the knob stays legible at any
+   position along the track. */
+html:not(.dark) .border-white\/50,
+html:not(.dark) .border-white {
+  border-color: hsl(var(--foreground) / 0.28);
+}
 
 /* RTL support: mirror the handful of physical-direction utilities used by the
    shell, while keeping previews and charts in their natural LTR orientation. */

@@ -310,7 +310,8 @@
     "transitionUnit": "মিনিট",
     "sunsetHint": "রাতের প্রিসেটে ফেড সূর্যাস্তের {{minutes}} মিনিট আগে শুরু হয়।",
     "invalidLocation": "বৈধ স্থানাঙ্ক লিখুন (অক্ষাংশ -90–90, দ্রাঘিমাংশ -180–180)।",
-    "locationSaved": "অবস্থান সংরক্ষিত হয়েছে"
+    "locationSaved": "অবস্থান সংরক্ষিত হয়েছে",
+    "useCurrentLocation": "বর্তমান অবস্থান ব্যবহার করুন"
   },
   "breaks": {
     "title": "বিরতি রিমাইন্ডার",
@@ -443,7 +444,18 @@
     "aboutTagline": "একটি হালকা, লোকাল, আরাম-কেন্দ্রিক স্ক্রিন ম্যানেজার।",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "ব্যবহারের পরিসংখ্যান রেকর্ড করুন",
-    "usageRecordingHint": "চোখের যত্নের সময় ও মোড বিতরণ লোকালভাবে সংরক্ষণ করে, কখনও স্ক্রিনের বিষয়বস্তু নয়।"
+    "usageRecordingHint": "চোখের যত্নের সময় ও মোড বিতরণ লোকালভাবে সংরক্ষণ করে, কখনও স্ক্রিনের বিষয়বস্তু নয়।",
+    "themeColor": "থিম রঙ",
+    "themeColorHint": "বোতাম, হাইলাইট ও চার্টের জন্য অ্যাকসেন্ট রঙ।",
+    "themeColorAmber": "অ্যাম্বার",
+    "themeColorOcean": "সমুদ্র নীল",
+    "themeColorViolet": "বেগুনি",
+    "themeColorEmerald": "পান্না সবুজ",
+    "themeColorRose": "গোলাপি",
+    "themeColorCyan": "সায়ান",
+    "themeColorCustom": "কাস্টম রঙ",
+    "themeColorRuby": "রুবি লাল",
+    "themeColorIndigo": "ইন্ডিগো"
   },
   "shortcutActions": {
     "toggle_eye_care": "চোখের যত্ন টগল করুন",

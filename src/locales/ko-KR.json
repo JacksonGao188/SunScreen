@@ -310,7 +310,8 @@
     "transitionUnit": "분",
     "sunsetHint": "일몰 {{minutes}}분 전부터 야간 프리셋으로 전환이 시작됩니다.",
     "invalidLocation": "올바른 좌표를 입력하세요 (위도 -90~90, 경도 -180~180).",
-    "locationSaved": "위치가 저장되었습니다"
+    "locationSaved": "위치가 저장되었습니다",
+    "useCurrentLocation": "현재 위치 사용"
   },
   "breaks": {
     "title": "휴식 알림",
@@ -443,7 +444,18 @@
     "aboutTagline": "가볍고 로컬 중심의 편안한 화면 관리 도구입니다.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "사용 통계 기록",
-    "usageRecordingHint": "눈 보호 시간과 모드 분포를 로컬에 저장하며 화면 내용은 저장하지 않습니다."
+    "usageRecordingHint": "눈 보호 시간과 모드 분포를 로컬에 저장하며 화면 내용은 저장하지 않습니다.",
+    "themeColor": "테마 색상",
+    "themeColorHint": "버튼, 강조 표시, 차트에 사용할 강조 색상입니다.",
+    "themeColorAmber": "호박색",
+    "themeColorOcean": "바다색",
+    "themeColorViolet": "보라색",
+    "themeColorEmerald": "에메랄드",
+    "themeColorRose": "장미색",
+    "themeColorCyan": "청록색",
+    "themeColorCustom": "사용자 지정 색상",
+    "themeColorRuby": "루비색",
+    "themeColorIndigo": "남색"
   },
   "shortcutActions": {
     "toggle_eye_care": "눈 보호 전환",

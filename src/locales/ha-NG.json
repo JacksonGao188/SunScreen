@@ -310,7 +310,8 @@
     "transitionUnit": "minti",
     "sunsetHint": "Canji zuwa saitin dare yana farawa minti {{minutes}} kafin faɗuwar rana.",
     "invalidLocation": "Shigar da ingantaccen ma'aunin wuri (latitude -90–90, longitude -180–180).",
-    "locationSaved": "An ajiye wuri"
+    "locationSaved": "An ajiye wuri",
+    "useCurrentLocation": "Yi amfani da wurin yanzu"
   },
   "breaks": {
     "title": "Tunatarwar Hutu",
@@ -443,7 +444,18 @@
     "aboutTagline": "Mai sarrafa allo mai sauƙi, na gida, mai mai da hankali kan kwanciyar hankali.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Rikodin kididdigar amfani",
-    "usageRecordingHint": "Yana adana tsawon kula da idanu da rarraba yanayi a gida, ba abin da ke kan allo ba."
+    "usageRecordingHint": "Yana adana tsawon kula da idanu da rarraba yanayi a gida, ba abin da ke kan allo ba.",
+    "themeColor": "Launin jigo",
+    "themeColorHint": "Launi na bayyananne don maɓalli, abubuwan da aka haskaka da jadawali.",
+    "themeColorAmber": "Ambar",
+    "themeColorOcean": "Ruwan teku",
+    "themeColorViolet": "Violet",
+    "themeColorEmerald": "Koren zumurrud",
+    "themeColorRose": "Ruwan hoda",
+    "themeColorCyan": "Cyan",
+    "themeColorCustom": "Launi na musamman",
+    "themeColorRuby": "Jar ruby",
+    "themeColorIndigo": "Indigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Kunna/kashe kula da idanu",

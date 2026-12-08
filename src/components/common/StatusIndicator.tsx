@@ -5,6 +5,7 @@ interface StatusIndicatorProps {
   label: string;
   className?: string;
   tone?: "primary" | "muted" | "danger";
+  compact?: boolean;
 }
 
 export function StatusIndicator({
@@ -12,11 +13,15 @@ export function StatusIndicator({
   label,
   className,
   tone = "primary",
+  compact = false,
 }: StatusIndicatorProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[11.5px] font-medium",
+        "inline-flex items-center rounded-full border font-medium",
+        compact
+          ? "gap-1 px-2 py-0.5 text-[10px]"
+          : "gap-2 px-2.5 py-1 text-[11.5px]",
         active
           ? tone === "primary"
             ? "border-primary/25 bg-primary/10 text-primary"

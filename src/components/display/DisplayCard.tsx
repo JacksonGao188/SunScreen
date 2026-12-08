@@ -24,6 +24,7 @@ import { RGBSliders } from "@/components/controls/RGBSlider";
 import { GammaSlider } from "@/components/controls/GammaSlider";
 import { SliderRow } from "@/components/controls/SliderRow";
 import { CapabilityBadges } from "./CapabilityBadges";
+import { displaySupportsControl } from "@/lib/display";
 import { StatusIndicator } from "@/components/common/StatusIndicator";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +56,8 @@ export function DisplayCard({
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const Icon = display.displayType === "builtin" ? Laptop : Monitor;
+  const controlAvailable = displaySupportsControl(display.capabilities);
+  const filterActive = enabled && controlAvailable;
 
   const typeLabel =
     display.displayType === "builtin"
@@ -120,24 +123,26 @@ export function DisplayCard({
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-col items-end gap-1.5">
+          <div className="flex shrink-0 flex-col items-end gap-1">
             <StatusIndicator
-              active={enabled}
+              compact
+              active={filterActive}
               label={
-                enabled
+                filterActive
                   ? t("displays.filterApplied")
                   : t("displays.notApplied")
               }
             />
-            {!active ? (
-              <Button variant="ghost" size="sm" onClick={onSelect}>
-                {t("displays.select")}
-              </Button>
-            ) : (
-              <span className="text-[11px] font-medium text-primary/80">
-                {t("displays.selected")}
-              </span>
-            )}
+            <Button
+              variant={active ? "soft" : "secondary"}
+              onClick={() => {
+                if (!active) onSelect();
+              }}
+              aria-pressed={active}
+              className="h-5 rounded-full px-2 text-[10px] font-medium"
+            >
+              {active ? t("displays.selected") : t("displays.select")}
+            </Button>
           </div>
         </div>
 
@@ -149,6 +154,7 @@ export function DisplayCard({
             </span>
           ) : null}
         </div>
+
 
         <div className="mt-5 space-y-4">
           <BrightnessSlider
@@ -178,7 +184,7 @@ export function DisplayCard({
             {t("displays.advanced")}
           </button>
           <div className="flex items-center gap-1.5">
-            {onApplyPreset && presets.length > 0 ? (
+            {onApplyPreset && presets.length > 0 && controlAvailable ? (
               <Select
                 value=""
                 onValueChange={(id) => {

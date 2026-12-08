@@ -3,6 +3,8 @@
 use crate::display::DisplayAdapter;
 
 #[cfg(target_os = "macos")]
+pub mod location;
+#[cfg(target_os = "macos")]
 pub mod macos;
 #[cfg(target_os = "windows")]
 pub mod windows;

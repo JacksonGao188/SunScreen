@@ -97,15 +97,15 @@ export default {
         mono: ["SF Mono", "JetBrains Mono", "Menlo", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 40px -12px rgba(244, 166, 93, 0.45)",
+        glow: "0 0 40px -12px hsl(var(--primary) / 0.45)",
         card: "0 8px 30px -16px rgba(0, 0, 0, 0.45)",
         soft: "0 1px 2px rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.12)",
       },
       backgroundImage: {
         "brand-gradient":
-          "linear-gradient(135deg, rgba(244,166,93,0.22) 0%, rgba(244,166,93,0.04) 45%, rgba(255,255,255,0) 100%)",
+          "linear-gradient(135deg, hsl(var(--primary) / 0.22) 0%, hsl(var(--primary) / 0.04) 45%, rgba(255,255,255,0) 100%)",
         "sun-glow":
-          "radial-gradient(120% 120% at 0% 0%, rgba(244,166,93,0.28) 0%, rgba(244,166,93,0.06) 40%, transparent 70%)",
+          "radial-gradient(120% 120% at 0% 0%, hsl(var(--primary) / 0.28) 0%, hsl(var(--primary) / 0.06) 40%, transparent 70%)",
       },
       keyframes: {
         "fade-in": {

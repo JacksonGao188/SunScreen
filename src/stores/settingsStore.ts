@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { settingsService } from "@/services/settingsService";
 import { normalizeError, isTauri } from "@/services/backend";
 import { shortcutService } from "@/services/shortcutService";
+import { DEFAULT_THEME_COLOR, normalizeHexColor } from "@/lib/theme";
 import {
   DEFAULT_REMINDER_SETTINGS,
   DEFAULT_SETTINGS,
@@ -74,6 +75,7 @@ function shortcutsNeedUpgrade(value: string | undefined): boolean {
 
 interface SettingsStore {
   theme: ThemeMode;
+  themeColor: string;
   language: Language;
   minimizeToTray: boolean;
   startAtLogin: boolean;
@@ -86,6 +88,7 @@ interface SettingsStore {
   error: AppErrorShape | null;
   load: () => Promise<void>;
   setTheme: (theme: ThemeMode) => Promise<void>;
+  setThemeColor: (color: string) => Promise<void>;
   setLanguage: (language: Language) => Promise<void>;
   setMinimizeToTray: (value: boolean) => Promise<void>;
   setStartAtLogin: (value: boolean) => Promise<void>;
@@ -124,6 +127,7 @@ async function persist(key: string, value: string) {
 
 export const useSettingsStore = create<SettingsStore>((set, get) => ({
   theme: DEFAULT_SETTINGS.theme,
+  themeColor: DEFAULT_SETTINGS.themeColor,
   language: DEFAULT_SETTINGS.language,
   minimizeToTray: DEFAULT_SETTINGS.minimizeToTray,
   startAtLogin: DEFAULT_SETTINGS.startAtLogin,
@@ -142,6 +146,8 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
         raw.theme === "light" || raw.theme === "system" || raw.theme === "dark"
           ? raw.theme
           : DEFAULT_SETTINGS.theme;
+      const themeColor =
+        normalizeHexColor(raw.theme_color ?? "") ?? DEFAULT_THEME_COLOR;
       const language: Language = LANGUAGES.some(
         (option) => option.code === raw.language,
       )
@@ -183,6 +189,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
       }
       set({
         theme,
+        themeColor,
         language,
         minimizeToTray: parseBool(raw.minimize_to_tray, true),
         startAtLogin,
@@ -202,6 +209,12 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
   setTheme: async (theme) => {
     set({ theme });
     await persist("theme", theme);
+  },
+
+  setThemeColor: async (color) => {
+    const themeColor = normalizeHexColor(color) ?? DEFAULT_THEME_COLOR;
+    set({ themeColor });
+    await persist("theme_color", themeColor);
   },
 
   setLanguage: async (language) => {

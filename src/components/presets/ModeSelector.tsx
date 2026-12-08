@@ -20,7 +20,7 @@ export function ModeSelector({
   return (
     <div
       className={cn(
-        "grid grid-cols-2 gap-2 sm:grid-cols-4",
+        "grid grid-cols-2 gap-2 sm:grid-cols-3",
         className,
       )}
     >

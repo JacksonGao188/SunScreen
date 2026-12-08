@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   CalendarClock,
+  Loader2,
+  LocateFixed,
   MapPin,
   Pencil,
   Plus,
@@ -30,12 +32,15 @@ import { SliderRow } from "@/components/controls/SliderRow";
 import { useSchedulerStore } from "@/stores/schedulerStore";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { usePresetStore } from "@/stores/presetStore";
+import { useAppStore } from "@/stores/appStore";
 import { useNow } from "@/hooks/useNow";
 import { solarTimes } from "@/lib/solar";
 import { isoWeekday, isTimeWithin, cn } from "@/lib/utils";
 import type { Schedule } from "@/types";
 import type { ScheduleInput } from "@/services/scheduleService";
 import { toastError, toastSuccess } from "@/lib/toast";
+import { normalizeError } from "@/services/backend";
+import { locationService } from "@/services/locationService";
 import { toast } from "sonner";
 
 function formatSolar(minutes: number | undefined): string {
@@ -54,8 +59,12 @@ export function AutomationPage() {
   const saveSchedule = useSchedulerStore((state) => state.save);
   const removeSchedule = useSchedulerStore((state) => state.remove);
   const presets = usePresetStore((state) => state.presets);
+  const supportsLocation = useAppStore(
+    (state) => state.info?.supportsLocation ?? false,
+  );
 
   const [editorOpen, setEditorOpen] = useState(false);
+  const [locating, setLocating] = useState(false);
   const [editing, setEditing] = useState<Schedule | null>(null);
   const [deleting, setDeleting] = useState<Schedule | null>(null);
   const [latitude, setLatitude] = useState("");
@@ -165,6 +174,30 @@ export function AutomationPage() {
     }
     await setAuto({ latitude: lat, longitude: lon, locationLabel });
     toastSuccess(t("auto.locationSaved"));
+  };
+
+  const handleUseCurrentLocation = async () => {
+    setLocating(true);
+    try {
+      const location = await locationService.getCurrentLocation();
+      const latText = location.latitude.toFixed(4);
+      const lonText = location.longitude.toFixed(4);
+      const nextLabel =
+        locationLabel.trim() || `${latText}, ${lonText}`;
+      setLatitude(latText);
+      setLongitude(lonText);
+      setLocationLabel(nextLabel);
+      await setAuto({
+        latitude: location.latitude,
+        longitude: location.longitude,
+        locationLabel: nextLabel,
+      });
+      toastSuccess(t("auto.locationSaved"));
+    } catch (error) {
+      toastError(normalizeError(error));
+    } finally {
+      setLocating(false);
+    }
   };
 
   const enabledCount = schedules.filter((schedule) => schedule.enabled).length;
@@ -370,9 +403,29 @@ export function AutomationPage() {
             ) : null}
 
             <div className="mt-4 space-y-3 rounded-xl border border-white/[0.055] bg-white/[0.02] p-3.5">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-                <MapPin className="h-3.5 w-3.5" />
-                {t("auto.location")}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {t("auto.location")}
+                </div>
+                {supportsLocation ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="h-7 px-2 text-[10.5px]"
+                    disabled={locating}
+                    onClick={() => void handleUseCurrentLocation()}
+                  >
+                    {locating ? (
+                      <Loader2 className="h-3 w-3 animate-spin" />
+                    ) : (
+                      <LocateFixed className="h-3 w-3" />
+                    )}
+                    {locating
+                      ? t("common.loading")
+                      : t("auto.useCurrentLocation")}
+                  </Button>
+                ) : null}
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">

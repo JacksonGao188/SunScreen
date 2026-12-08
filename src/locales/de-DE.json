@@ -310,7 +310,8 @@
     "transitionUnit": "Min.",
     "sunsetHint": "Die Überblendung zur Nacht-Voreinstellung beginnt {{minutes}} Minuten vor Sonnenuntergang.",
     "invalidLocation": "Geben Sie gültige Koordinaten ein (Breitengrad -90–90, Längengrad -180–180).",
-    "locationSaved": "Standort gespeichert"
+    "locationSaved": "Standort gespeichert",
+    "useCurrentLocation": "Aktuellen Standort verwenden"
   },
   "breaks": {
     "title": "Pausenerinnerung",
@@ -443,7 +444,18 @@
     "aboutTagline": "Ein leichter, lokaler, auf Komfort ausgerichteter Bildschirmmanager.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Nutzungsstatistiken aufzeichnen",
-    "usageRecordingHint": "Speichert Augenschutzzeit und Modusverteilung lokal, niemals Bildschirminhalte."
+    "usageRecordingHint": "Speichert Augenschutzzeit und Modusverteilung lokal, niemals Bildschirminhalte.",
+    "themeColor": "Themenfarbe",
+    "themeColorHint": "Akzentfarbe für Schaltflächen, Hervorhebungen und Diagramme.",
+    "themeColorAmber": "Bernstein",
+    "themeColorOcean": "Ozeanblau",
+    "themeColorViolet": "Violett",
+    "themeColorEmerald": "Smaragdgrün",
+    "themeColorRose": "Rosé",
+    "themeColorCyan": "Türkis",
+    "themeColorCustom": "Eigene Farbe",
+    "themeColorRuby": "Rubinrot",
+    "themeColorIndigo": "Indigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Augenschutz umschalten",

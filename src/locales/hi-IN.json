@@ -310,7 +310,8 @@
     "transitionUnit": "मिनट",
     "sunsetHint": "रात के प्रीसेट की ओर फ़ेड सूर्यास्त से {{minutes}} मिनट पहले शुरू होता है।",
     "invalidLocation": "मान्य निर्देशांक दर्ज करें (अक्षांश -90–90, देशांतर -180–180)।",
-    "locationSaved": "स्थान सहेजा गया"
+    "locationSaved": "स्थान सहेजा गया",
+    "useCurrentLocation": "वर्तमान स्थान का उपयोग करें"
   },
   "breaks": {
     "title": "ब्रेक अनुस्मारक",
@@ -443,7 +444,18 @@
     "aboutTagline": "एक हल्का, लोकल, आराम-केंद्रित स्क्रीन प्रबंधक।",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "उपयोग आँकड़े रिकॉर्ड करें",
-    "usageRecordingHint": "आँखों की देखभाल का समय और मोड वितरण लोकल रूप से संग्रहीत करता है, स्क्रीन सामग्री कभी नहीं।"
+    "usageRecordingHint": "आँखों की देखभाल का समय और मोड वितरण लोकल रूप से संग्रहीत करता है, स्क्रीन सामग्री कभी नहीं।",
+    "themeColor": "थीम रंग",
+    "themeColorHint": "बटन, हाइलाइट और चार्ट के लिए एक्सेंट रंग।",
+    "themeColorAmber": "एम्बर",
+    "themeColorOcean": "समुद्री नीला",
+    "themeColorViolet": "बैंगनी",
+    "themeColorEmerald": "पन्ना हरा",
+    "themeColorRose": "गुलाबी",
+    "themeColorCyan": "सियान",
+    "themeColorCustom": "कस्टम रंग",
+    "themeColorRuby": "रूबी लाल",
+    "themeColorIndigo": "इंडिगो"
   },
   "shortcutActions": {
     "toggle_eye_care": "आँखों की देखभाल टॉगल करें",
