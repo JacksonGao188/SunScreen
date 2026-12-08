@@ -311,7 +311,8 @@
     "sunsetHint": "日落前 {{minutes}} 分鐘開始漸變為夜間預設。",
     "invalidLocation": "請填寫有效的經緯度（緯度 -90～90，經度 -180～180）。",
     "locationSaved": "位置已儲存",
-    "useCurrentLocation": "使用目前位置"
+    "useCurrentLocation": "使用目前位置",
+    "openLocationSettings": "打開設定…"
   },
   "breaks": {
     "title": "休息提醒",
@@ -455,7 +456,13 @@
     "themeColorCyan": "青色",
     "themeColorCustom": "自訂顏色",
     "themeColorRuby": "寶石紅",
-    "themeColorIndigo": "靛藍"
+    "themeColorIndigo": "靛藍",
+    "updateAvailable": "發現新版本 {{version}}",
+    "updateCheckFailed": "檢查更新失敗，請稍後再試。",
+    "updateChecking": "正在檢查…",
+    "updateInStore": "前往 App Store 更新",
+    "updateUnavailable": "暫時無法取得更新資訊。",
+    "upToDate": "已是最新版本"
   },
   "shortcutActions": {
     "toggle_eye_care": "開啟 / 關閉護眼",

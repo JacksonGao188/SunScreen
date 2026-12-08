@@ -311,7 +311,8 @@
     "sunsetHint": "Die Überblendung zur Nacht-Voreinstellung beginnt {{minutes}} Minuten vor Sonnenuntergang.",
     "invalidLocation": "Geben Sie gültige Koordinaten ein (Breitengrad -90–90, Längengrad -180–180).",
     "locationSaved": "Standort gespeichert",
-    "useCurrentLocation": "Aktuellen Standort verwenden"
+    "useCurrentLocation": "Aktuellen Standort verwenden",
+    "openLocationSettings": "Einstellungen öffnen…"
   },
   "breaks": {
     "title": "Pausenerinnerung",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Türkis",
     "themeColorCustom": "Eigene Farbe",
     "themeColorRuby": "Rubinrot",
-    "themeColorIndigo": "Indigo"
+    "themeColorIndigo": "Indigo",
+    "updateAvailable": "Version {{version}} ist verfügbar",
+    "updateCheckFailed": "Updates konnten nicht geprüft werden. Bitte später erneut versuchen.",
+    "updateChecking": "Wird geprüft…",
+    "updateInStore": "Im App Store aktualisieren",
+    "updateUnavailable": "Update-Informationen sind noch nicht verfügbar.",
+    "upToDate": "Sie verwenden die neueste Version"
   },
   "shortcutActions": {
     "toggle_eye_care": "Augenschutz umschalten",

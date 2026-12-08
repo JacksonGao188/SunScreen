@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Required for every Mac App Store build. -->
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+
+  <!-- App Store version checks use https://itunes.apple.com. Sandboxed apps
+       without this entitlement cannot make outgoing requests (and a Tauri
+       WebView may render a blank window). -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+
+  <!-- Backup export/import through the system file dialog. -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+
+  <!-- Sunrise/sunset lookup through CoreLocation. -->
+  <key>com.apple.security.personal-information.location</key>
+  <true/>
+</dict>
+</plist>

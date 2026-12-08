@@ -272,6 +272,7 @@ pub struct ShortcutResult {
 pub struct AppInfo {
     pub name: String,
     pub version: String,
+    pub bundle_id: String,
     pub platform: String,
     pub arch: String,
     pub database_path: String,

@@ -145,6 +145,7 @@ export interface UsageLog {
 export interface AppInfo {
   name: string;
   version: string;
+  bundleId: string;
   platform: string;
   arch: string;
   databasePath: string;

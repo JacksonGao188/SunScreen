@@ -30,7 +30,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; media-src 'self' blob:",
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://itunes.apple.com; media-src 'self' blob:",
       "devCsp": null
     }
   },
@@ -49,7 +49,8 @@
     "longDescription": "SunScreen (晴幕) is a lightweight, local-first screen comfort and color management app. Adjust brightness, color temperature, RGB, gamma, contrast and saturation, manage multiple displays, and automate eye-care schedules — fully offline with no account required.",
     "copyright": "Copyright © 2026 SunScreen",
     "macOS": {
-      "minimumSystemVersion": "10.15"
+      "minimumSystemVersion": "10.15",
+      "entitlements": "entitlements.plist"
     },
     "windows": {
       "webviewInstallMode": {

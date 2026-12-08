@@ -38,7 +38,11 @@ import { solarTimes } from "@/lib/solar";
 import { isoWeekday, isTimeWithin, cn } from "@/lib/utils";
 import type { Schedule } from "@/types";
 import type { ScheduleInput } from "@/services/scheduleService";
-import { toastError, toastSuccess } from "@/lib/toast";
+import {
+  toastError,
+  toastErrorWithAction,
+  toastSuccess,
+} from "@/lib/toast";
 import { normalizeError } from "@/services/backend";
 import { locationService } from "@/services/locationService";
 import { toast } from "sonner";
@@ -194,7 +198,20 @@ export function AutomationPage() {
       });
       toastSuccess(t("auto.locationSaved"));
     } catch (error) {
-      toastError(normalizeError(error));
+      const normalized = normalizeError(error);
+      if (normalized.code === "PERMISSION_DENIED") {
+        toastErrorWithAction(
+          normalized,
+          t("auto.openLocationSettings"),
+          () => {
+            locationService
+              .openLocationSettings()
+              .catch((err) => toastError(normalizeError(err)));
+          },
+        );
+      } else {
+        toastError(normalized);
+      }
     } finally {
       setLocating(false);
     }

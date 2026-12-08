@@ -50,6 +50,13 @@ macOS 本地测试定位权限时，建议对 `.app` 做临时 ad-hoc 签名（�
 codesign --force --deep --sign - "src-tauri/target/debug/bundle/macos/SunScreen.app"
 ```
 
+### Mac App Store 与更新
+
+- 构建已启用 App Sandbox，权限见 `src-tauri/entitlements.plist`（沙盒、网络客户端、用户选择文件、定位）。提交前需使用 3rd Party Mac Developer Application 证书签名并打包 `.pkg`。
+- 更新由 App Store 分发，应用**不会**自行下载或安装更新。启动后每天最多检查一次 App Store 线上版本；发现新版本时提示用户，并打开 App Store 的“更新”页面。
+- 检查更新只需访问 `https://itunes.apple.com/lookup`，不会上传任何用户数据。设置页也提供手动“检查更新”。
+- 每次发布请同步更新 `src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml` 和 `package.json` 中的版本号。
+
 ### 环境要求
 
 - Node.js 20.19+（本项目在 22.x 上开发）
@@ -92,6 +99,7 @@ SunScreen 坚持“能力透明”：不把软件滤镜伪装成硬件控制。
 - **macOS 系统定位**：打包后的 `SunScreen.app` 可点击自动化页面中的“使用当前位置”，首次使用会请求 macOS 定位权限；位置仅用于本机计算日出日落，不会上传或写入日志。开发模式直接运行 raw 二进制时系统无法弹出权限说明，按钮会自动隐藏。
 - 若拒绝了定位权限，可在 macOS「系统设置 → 隐私与安全性 → 定位服务」中重新开启；拒绝或系统不支持时仍可手动输入经纬度。
 - 自动任务仅在应用运行期间执行；完全退出后不会继续。
+- **更新**：Mac App Store 版只能由 App Store 安装更新；应用内检查只做版本提示并跳转到 App Store，不下载可执行代码。
 - 饱和度受系统色彩表（逐通道）限制，为软件近似效果，UI 中会标注。
 
 ## 项目结构

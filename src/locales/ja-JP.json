@@ -311,7 +311,8 @@
     "sunsetHint": "夜のプリセットへのフェードは日の入りの {{minutes}} 分前に始まります。",
     "invalidLocation": "有効な座標を入力してください（緯度 -90〜90、経度 -180〜180）。",
     "locationSaved": "場所を保存しました",
-    "useCurrentLocation": "現在地を使用"
+    "useCurrentLocation": "現在地を使用",
+    "openLocationSettings": "設定を開く…"
   },
   "breaks": {
     "title": "休憩リマインダー",
@@ -455,7 +456,13 @@
     "themeColorCyan": "シアン",
     "themeColorCustom": "カスタムカラー",
     "themeColorRuby": "ルビー",
-    "themeColorIndigo": "インディゴ"
+    "themeColorIndigo": "インディゴ",
+    "updateAvailable": "バージョン {{version}} が利用可能です",
+    "updateCheckFailed": "アップデートを確認できませんでした。後でもう一度お試しください。",
+    "updateChecking": "確認中…",
+    "updateInStore": "App Store でアップデート",
+    "updateUnavailable": "アップデート情報はまだ取得できません。",
+    "upToDate": "最新バージョンです"
   },
   "shortcutActions": {
     "toggle_eye_care": "アイケアの切り替え",

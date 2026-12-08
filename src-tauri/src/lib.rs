@@ -183,6 +183,7 @@ pub fn run() {
             commands::settings::update_tray_status,
             commands::settings::refresh_menus,
             commands::location::get_system_location,
+            commands::location::open_location_settings,
             commands::usage::log_usage,
             commands::usage::list_usage_logs,
             commands::usage::clear_usage_logs,
@@ -190,6 +191,7 @@ pub fn run() {
             commands::backup::import_backup,
             commands::backup::reset_all_data,
             commands::shortcuts::register_shortcuts,
+            commands::updates::open_update_page,
         ])
         .build(tauri::generate_context!())
         .expect("failed to build SunScreen");

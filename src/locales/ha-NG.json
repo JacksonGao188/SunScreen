@@ -311,7 +311,8 @@
     "sunsetHint": "Canji zuwa saitin dare yana farawa minti {{minutes}} kafin faɗuwar rana.",
     "invalidLocation": "Shigar da ingantaccen ma'aunin wuri (latitude -90–90, longitude -180–180).",
     "locationSaved": "An ajiye wuri",
-    "useCurrentLocation": "Yi amfani da wurin yanzu"
+    "useCurrentLocation": "Yi amfani da wurin yanzu",
+    "openLocationSettings": "Buɗe Saituna…"
   },
   "breaks": {
     "title": "Tunatarwar Hutu",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Cyan",
     "themeColorCustom": "Launi na musamman",
     "themeColorRuby": "Jar ruby",
-    "themeColorIndigo": "Indigo"
+    "themeColorIndigo": "Indigo",
+    "updateAvailable": "Sigar {{version}} yana samuwa",
+    "updateCheckFailed": "Ba a iya duba sabuntawa ba. Sake gwadawa daga baya.",
+    "updateChecking": "Ana dubawa…",
+    "updateInStore": "Sabunta a App Store",
+    "updateUnavailable": "Bayanin sabuntawa bai samu ba tukuna.",
+    "upToDate": "Kana kan sabon sigar"
   },
   "shortcutActions": {
     "toggle_eye_care": "Kunna/kashe kula da idanu",

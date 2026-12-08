@@ -56,6 +56,7 @@ import {
 import { backupService } from "@/services/backupService";
 import { displayService } from "@/services/displayService";
 import { shortcutService } from "@/services/shortcutService";
+import { checkForUpdates, openUpdatePage } from "@/services/updateService";
 import { normalizeError } from "@/services/backend";
 import {
   DEFAULT_SHORTCUTS,
@@ -65,7 +66,7 @@ import {
   type ShortcutDef,
   type ThemeMode,
 } from "@/types";
-import { toastError, toastSuccess } from "@/lib/toast";
+import { toastError, toastInfo, toastSuccess, toastUpdate } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import i18n from "@/locales";
 
@@ -144,12 +145,15 @@ export function SettingsPage() {
     {},
   );
   const [busy, setBusy] = useState<string | null>(null);
+  const [updateBusy, setUpdateBusy] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
   const isMac =
     info?.platform === "macos" || navigator.userAgent.includes("Mac");
   const isIpad = info?.platform === "ipados";
   const isDesktop = !isIpad;
+  const supportsAppStoreUpdates =
+    info?.platform === "macos" || info?.platform === "browser-preview";
 
   useEffect(() => {
     if (shortcuts.length > 0) setDraft(shortcuts);
@@ -240,6 +244,33 @@ export function SettingsPage() {
   const resetShortcuts = () => {
     setDraft(DEFAULT_SHORTCUTS);
     setShortcutErrors({});
+  };
+
+  const handleCheckUpdates = async () => {
+    if (!info) return;
+    setUpdateBusy(true);
+    try {
+      const result = await checkForUpdates({
+        currentVersion: info.version,
+        bundleId: info.bundleId,
+        language,
+      });
+      if (result.updateAvailable && result.latestVersion) {
+        toastUpdate(
+          t("settings.updateAvailable", { version: result.latestVersion }),
+          t("settings.updateInStore"),
+          () => void openUpdatePage().catch(() => undefined),
+        );
+      } else if (result.latestVersion) {
+        toastInfo(t("settings.upToDate"));
+      } else {
+        toastInfo(t("settings.updateUnavailable"));
+      }
+    } catch {
+      toastError(t("settings.updateCheckFailed"));
+    } finally {
+      setUpdateBusy(false);
+    }
   };
 
   const reloadAll = async () => {
@@ -494,6 +525,30 @@ export function SettingsPage() {
                 />
               }
             />
+            {supportsAppStoreUpdates ? (
+              <SettingItem
+                icon={Download}
+                title={t("settings.checkUpdates")}
+                description={t("settings.updateOptional")}
+                control={
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => void handleCheckUpdates()}
+                    disabled={updateBusy || !info}
+                  >
+                    {updateBusy ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <RefreshCcw className="h-3.5 w-3.5" />
+                    )}
+                    {updateBusy
+                      ? t("settings.updateChecking")
+                      : t("settings.checkUpdates")}
+                  </Button>
+                }
+              />
+            ) : null}
           </div>
           {isDesktop ? (
             <p className="mt-3 rounded-lg bg-white/[0.025] px-3 py-2 text-[10.5px] text-muted-foreground/75">

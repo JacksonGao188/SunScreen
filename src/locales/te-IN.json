@@ -311,7 +311,8 @@
     "sunsetHint": "రాత్రి ప్రీసెట్‌కు మార్పిడి సూర్యాస్తమయానికి {{minutes}} నిమిషాల ముందు ప్రారంభమవుతుంది.",
     "invalidLocation": "చెల్లుబాటు అయ్యే కోఆర్డినేట్‌లను నమోదు చేయండి (అక్షాంశం -90–90, రేఖాంశం -180–180).",
     "locationSaved": "లొకేషన్ సేవ్ అయింది",
-    "useCurrentLocation": "ప్రస్తుత స్థానాన్ని ఉపయోగించండి"
+    "useCurrentLocation": "ప్రస్తుత స్థానాన్ని ఉపయోగించండి",
+    "openLocationSettings": "సెట్టింగ్‌లను తెరువు…"
   },
   "breaks": {
     "title": "విరామ రిమైండర్",
@@ -455,7 +456,13 @@
     "themeColorCyan": "సియాన్",
     "themeColorCustom": "అనుకూల రంగు",
     "themeColorRuby": "రూబీ ఎరుపు",
-    "themeColorIndigo": "ఇండిగో"
+    "themeColorIndigo": "ఇండిగో",
+    "updateAvailable": "{{version}} వెర్షన్ అందుబాటులో ఉంది",
+    "updateCheckFailed": "అప్డేట్లను తనిఖీ చేయలేకపోయాము. తర్వాత మళ్లీ ప్రయత్నించండి.",
+    "updateChecking": "తనిఖీ చేస్తోంది…",
+    "updateInStore": "App Storeలో అప్డేట్ చేయండి",
+    "updateUnavailable": "అప్డేట్ సమాచారం ఇంకా అందుబాటులో లేదు.",
+    "upToDate": "మీరు తాజా వెర్షన్లో ఉన్నారు"
   },
   "shortcutActions": {
     "toggle_eye_care": "కంటి సంరక్షణను టోగుల్ చేయి",

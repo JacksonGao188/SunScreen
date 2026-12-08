@@ -35,10 +35,13 @@ pub fn set_setting(state: State<'_, AppState>, key: String, value: String) -> Ap
 }
 
 #[tauri::command]
-pub fn get_app_info(state: State<'_, AppState>) -> AppResult<AppInfo> {
+pub fn get_app_info(app: AppHandle, state: State<'_, AppState>) -> AppResult<AppInfo> {
     Ok(AppInfo {
         name: "SunScreen".to_string(),
-        version: env!("CARGO_PKG_VERSION").to_string(),
+        // Use the bundle version (tauri.conf.json -> version) so the value the
+        // UI compares against the App Store matches the shipped bundle.
+        version: app.package_info().version.to_string(),
+        bundle_id: app.config().identifier.clone(),
         platform: state.adapter.platform().to_string(),
         arch: std::env::consts::ARCH.to_string(),
         database_path: state.db.path().to_string_lossy().to_string(),

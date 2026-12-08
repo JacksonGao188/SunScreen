@@ -5,4 +5,5 @@ pub mod presets;
 pub mod schedules;
 pub mod settings;
 pub mod shortcuts;
+pub mod updates;
 pub mod usage;

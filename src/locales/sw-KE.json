@@ -311,7 +311,8 @@
     "sunsetHint": "Mpito kuelekea mpangilio wa usiku huanza dakika {{minutes}} kabla ya kutua kwa jua.",
     "invalidLocation": "Weka viwianishi sahihi (latitudo -90–90, longitudo -180–180).",
     "locationSaved": "Eneo limehifadhiwa",
-    "useCurrentLocation": "Tumia eneo la sasa"
+    "useCurrentLocation": "Tumia eneo la sasa",
+    "openLocationSettings": "Fungua Mipangilio…"
   },
   "breaks": {
     "title": "Kikumbusho cha Mapumziko",
@@ -455,7 +456,13 @@
     "themeColorCyan": "Samawati",
     "themeColorCustom": "Rangi maalum",
     "themeColorRuby": "Nyekundu ya rubi",
-    "themeColorIndigo": "Indigo"
+    "themeColorIndigo": "Indigo",
+    "updateAvailable": "Toleo {{version}} linapatikana",
+    "updateCheckFailed": "Imeshindwa kuangalia sasisho. Jaribu tena baadaye.",
+    "updateChecking": "Inaangalia…",
+    "updateInStore": "Sasisha kwenye App Store",
+    "updateUnavailable": "Taarifa za sasisho bado hazipatikani.",
+    "upToDate": "Uko kwenye toleo la hivi punde"
   },
   "shortcutActions": {
     "toggle_eye_care": "Washa/zima huduma ya macho",

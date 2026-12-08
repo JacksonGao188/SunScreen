@@ -11,4 +11,9 @@ export const locationService = {
   getCurrentLocation(): Promise<SystemLocation> {
     return call("get_system_location");
   },
+
+  /** Opens System Settings → Privacy & Security → Location Services. */
+  openLocationSettings(): Promise<void> {
+    return call("open_location_settings");
+  },
 };

@@ -24,7 +24,18 @@ import { isTauri } from "@/services/backend";
 import { refreshMenus } from "@/services/menuService";
 import { normalizeAccelerator } from "@/lib/shortcut";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
-import { toastError, toastInfo, toastSuccess } from "@/lib/toast";
+import {
+  toastError,
+  toastInfo,
+  toastSuccess,
+  toastUpdate,
+} from "@/lib/toast";
+import {
+  checkForUpdates,
+  markUpdateChecked,
+  openUpdatePage,
+  shouldAutoCheck,
+} from "@/services/updateService";
 import {
   DEFAULT_COLOR_CONFIG,
   isRtlLanguage,
@@ -87,6 +98,54 @@ export default function App() {
     if (theme !== "system") return;
     return watchSystemTheme(() => applyAppearance(theme, themeColor));
   }, [theme, themeColor]);
+
+  // Notify about Mac App Store updates at most once a day. Automatic checks
+  // stay silent on failure; the Settings page has a manual check that reports
+  // errors and lets the user open the App Store. The hourly tick means a tray
+  // app left running for days still learns about new releases.
+  useEffect(() => {
+    if (!initialized) return;
+    const info = useAppStore.getState().info;
+    if (!info || info.platform !== "macos") return;
+
+    let cancelled = false;
+    let checking = false;
+
+    const run = () => {
+      if (cancelled || checking || !shouldAutoCheck()) return;
+      checking = true;
+      void (async () => {
+        try {
+          const result = await checkForUpdates({
+            currentVersion: info.version,
+            bundleId: info.bundleId,
+            language,
+          });
+          if (cancelled) return;
+          markUpdateChecked();
+          if (result.updateAvailable && result.latestVersion) {
+            toastUpdate(
+              t("settings.updateAvailable", { version: result.latestVersion }),
+              t("settings.updateInStore"),
+              () => void openUpdatePage().catch(() => undefined),
+            );
+          }
+        } catch {
+          // Network hiccups must not interrupt the app.
+        } finally {
+          checking = false;
+        }
+      })();
+    };
+
+    const initial = setTimeout(run, 4_000);
+    const interval = setInterval(run, 60 * 60 * 1_000);
+    return () => {
+      cancelled = true;
+      clearTimeout(initial);
+      clearInterval(interval);
+    };
+  }, [initialized, language, t]);
 
   useEffect(() => {
     document.documentElement.lang = language;
