@@ -310,7 +310,8 @@
     "transitionUnit": "分钟",
     "sunsetHint": "日落前 {{minutes}} 分钟开始渐变为夜间预设。",
     "invalidLocation": "请填写有效的经纬度（纬度 -90～90，经度 -180～180）。",
-    "locationSaved": "位置已保存"
+    "locationSaved": "位置已保存",
+    "useCurrentLocation": "使用当前位置"
   },
   "breaks": {
     "title": "休息提醒",
@@ -443,7 +444,18 @@
     "aboutTagline": "轻量、本地、专注舒适的屏幕管理工具。",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "记录使用统计",
-    "usageRecordingHint": "仅在本机记录护眼时长与模式分布，不采集屏幕内容。"
+    "usageRecordingHint": "仅在本机记录护眼时长与模式分布，不采集屏幕内容。",
+    "themeColor": "主题色",
+    "themeColorHint": "用于按钮、高亮和图表的强调色。",
+    "themeColorAmber": "琥珀橙",
+    "themeColorOcean": "海蓝",
+    "themeColorViolet": "紫罗兰",
+    "themeColorEmerald": "翡翠绿",
+    "themeColorRose": "玫瑰红",
+    "themeColorCyan": "青色",
+    "themeColorCustom": "自定义颜色",
+    "themeColorRuby": "宝石红",
+    "themeColorIndigo": "靛蓝"
   },
   "shortcutActions": {
     "toggle_eye_care": "开启 / 关闭护眼",

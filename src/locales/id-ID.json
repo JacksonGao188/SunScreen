@@ -310,7 +310,8 @@
     "transitionUnit": "mnt",
     "sunsetHint": "Peralihan ke preset malam dimulai {{minutes}} menit sebelum matahari terbenam.",
     "invalidLocation": "Masukkan koordinat yang valid (lintang -90–90, bujur -180–180).",
-    "locationSaved": "Lokasi disimpan"
+    "locationSaved": "Lokasi disimpan",
+    "useCurrentLocation": "Gunakan lokasi saat ini"
   },
   "breaks": {
     "title": "Pengingat Istirahat",
@@ -443,7 +444,18 @@
     "aboutTagline": "Pengelola layar yang ringan, lokal, dan berfokus pada kenyamanan.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Rekam statistik penggunaan",
-    "usageRecordingHint": "Menyimpan waktu perawatan mata dan distribusi mode secara lokal, tidak pernah konten layar."
+    "usageRecordingHint": "Menyimpan waktu perawatan mata dan distribusi mode secara lokal, tidak pernah konten layar.",
+    "themeColor": "Warna tema",
+    "themeColorHint": "Warna aksen untuk tombol, sorotan, dan grafik.",
+    "themeColorAmber": "Ambar",
+    "themeColorOcean": "Biru laut",
+    "themeColorViolet": "Ungu",
+    "themeColorEmerald": "Hijau zamrud",
+    "themeColorRose": "Merah muda",
+    "themeColorCyan": "Sian",
+    "themeColorCustom": "Warna khusus",
+    "themeColorRuby": "Merah rubi",
+    "themeColorIndigo": "Indigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Alihkan perawatan mata",

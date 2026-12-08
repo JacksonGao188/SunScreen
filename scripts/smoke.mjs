@@ -67,6 +67,33 @@ await step("per-display brightness persists", async () => {
   expect(stored === 60, `stored brightness is ${stored}`);
 });
 
+await step("display action box stays the same size when active", async () => {
+  const card = page
+    .getByText("LG Display")
+    .first()
+    .locator("xpath=ancestor::div[contains(@class,'rounded-2xl')][1]");
+  const button = card.getByRole("button", { name: "设为当前" });
+  const beforeCard = await card.boundingBox();
+  const beforeButton = await button.boundingBox();
+  await button.click();
+  await page.waitForTimeout(700);
+  const afterCard = await card.boundingBox();
+  const currentButton = card.getByRole("button", { name: "当前使用" });
+  const afterButton = await currentButton.boundingBox();
+  expect(beforeCard && afterCard, "card not visible");
+  expect(beforeButton && afterButton, "action button not visible");
+  expect(
+    Math.abs(beforeCard.width - afterCard.width) <= 1 &&
+      Math.abs(beforeCard.height - afterCard.height) <= 1,
+    `card resized ${beforeCard.width}x${beforeCard.height} -> ${afterCard.width}x${afterCard.height}`,
+  );
+  expect(
+    Math.abs(beforeButton.width - afterButton.width) <= 1 &&
+      Math.abs(beforeButton.height - afterButton.height) <= 1,
+    `action button resized ${beforeButton.width}x${beforeButton.height} -> ${afterButton.width}x${afterButton.height}`,
+  );
+});
+
 await step("apply a preset to one display", async () => {
   await page.getByRole("combobox").first().click();
   await page.getByRole("option", { name: "暖光模式" }).click();
@@ -114,14 +141,73 @@ await step("reset-all shortcut is listed in settings", async () => {
   await page.getByText("重置所有显示器").first().waitFor({ timeout: 2000 });
 });
 
+await step("preset editor previews live and cancel restores", async () => {
+  await page.getByRole("navigation").getByRole("link", { name: "护眼模式" }).click();
+  await page.waitForTimeout(600);
+  const before = await page.evaluate(() => {
+    const db = JSON.parse(localStorage.getItem("sunscreen-mock-db-v1"));
+    const active = db.settings.active_display;
+    return {
+      active,
+      applied: db.applied?.[active]?.colorTemperature ?? null,
+      saved: db.displaySettings?.[active]?.colorTemperature ?? null,
+    };
+  });
+  expect(before.applied != null, "no applied configuration for active display");
+  await page.getByRole("button", { name: "新建预设" }).first().click();
+  const dialog = page.getByRole("dialog");
+  await dialog.waitFor({ timeout: 2000 });
+  const temperature = dialog.locator('input[aria-label="色温"]');
+  await temperature.fill("3300");
+  await temperature.press("Enter");
+  await page.waitForTimeout(500);
+  const preview = await page.evaluate((active) => {
+    const db = JSON.parse(localStorage.getItem("sunscreen-mock-db-v1"));
+    return {
+      applied: db.applied?.[active]?.colorTemperature ?? null,
+      saved: db.displaySettings?.[active]?.colorTemperature ?? null,
+    };
+  }, before.active);
+  expect(preview.applied === 3300, `preview not applied: ${preview.applied}`);
+  expect(
+    preview.saved !== 3300,
+    `preview must not overwrite saved settings: ${preview.saved}`,
+  );
+  await dialog.getByRole("button", { name: "取消" }).click();
+  await page.waitForTimeout(700);
+  const after = await page.evaluate((active) => {
+    const db = JSON.parse(localStorage.getItem("sunscreen-mock-db-v1"));
+    return {
+      applied: db.applied?.[active]?.colorTemperature ?? null,
+      dialogOpen: Boolean(document.querySelector('[role="dialog"]')),
+    };
+  }, before.active);
+  expect(after.applied === before.applied, `screen was not restored: ${after.applied}`);
+  expect(!after.dialogOpen, "dialog did not close");
+});
+
 await step("create, duplicate and delete a preset", async () => {
   await page.getByRole("navigation").getByRole("link", { name: "护眼模式" }).click();
   await page.waitForTimeout(600);
   await page.getByRole("button", { name: "新建预设" }).first().click();
   await page.getByLabel("预设名称").fill("测试预设");
+  const dialog = page.getByRole("dialog");
+  await dialog.locator('input[aria-label="色温"]').fill("3200");
+  await dialog.locator('input[aria-label="色温"]').press("Enter");
+  await page.waitForTimeout(400);
   await page.getByRole("button", { name: "保存预设" }).click();
   await page.waitForTimeout(800);
   await page.getByText("测试预设").first().waitFor({ timeout: 3000 });
+  const savedState = await page.evaluate(() => {
+    const db = JSON.parse(localStorage.getItem("sunscreen-mock-db-v1"));
+    const active = db.settings.active_display;
+    return {
+      applied: db.applied?.[active]?.colorTemperature ?? null,
+      saved: db.displaySettings?.[active]?.colorTemperature ?? null,
+    };
+  });
+  expect(savedState.applied === 3200, `saved preset was not applied: ${savedState.applied}`);
+  expect(savedState.saved === 3200, `saved settings missing: ${savedState.saved}`);
 
   const card = page
     .getByText("测试预设")
@@ -168,6 +254,52 @@ await step("theme switches to light and back", async () => {
   expect(light, "document is still dark");
   await page.getByRole("button", { name: "深色" }).last().click();
   await page.waitForTimeout(400);
+});
+
+await step("language selector updates UI and RTL direction", async () => {
+  await page.getByRole("navigation").getByRole("link", { name: "设置" }).click();
+  await page.waitForTimeout(500);
+  await page.getByRole("combobox").first().click();
+  await page.getByRole("option", { name: /Español/ }).click();
+  await page.waitForTimeout(600);
+  let meta = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    dir: document.documentElement.dir,
+  }));
+  expect(meta.lang === "es-ES" && meta.dir === "ltr", JSON.stringify(meta));
+
+  await page.getByRole("combobox").first().click();
+  await page.getByRole("option", { name: /العربية/ }).first().click();
+  await page.waitForTimeout(600);
+  meta = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    dir: document.documentElement.dir,
+  }));
+  expect(meta.lang === "ar-SA" && meta.dir === "rtl", JSON.stringify(meta));
+
+  const switchGeometry = await page
+    .locator('[role="switch"]')
+    .first()
+    .evaluate((root) => {
+      const thumb = root.querySelector("span");
+      const r = root.getBoundingClientRect();
+      const t = thumb.getBoundingClientRect();
+      return { root: [r.x, r.right], thumb: [t.x, t.right] };
+    });
+  expect(
+    switchGeometry.thumb[0] >= switchGeometry.root[0] &&
+      switchGeometry.thumb[1] <= switchGeometry.root[1],
+    `switch thumb outside track: ${JSON.stringify(switchGeometry)}`,
+  );
+
+  await page.getByRole("combobox").first().click();
+  await page.getByRole("option", { name: /简体中文/ }).click();
+  await page.waitForTimeout(600);
+  meta = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    dir: document.documentElement.dir,
+  }));
+  expect(meta.lang === "zh-CN" && meta.dir === "ltr", JSON.stringify(meta));
 });
 
 await step("break timer pause and resume", async () => {

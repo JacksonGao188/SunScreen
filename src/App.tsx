@@ -19,7 +19,7 @@ import { usePresetStore } from "@/stores/presetStore";
 import { useSchedulerStore } from "@/stores/schedulerStore";
 import { useReminderStore } from "@/stores/reminderStore";
 import { useAppStore } from "@/stores/appStore";
-import { applyTheme, watchSystemTheme } from "@/lib/theme";
+import { applyAppearance, watchSystemTheme } from "@/lib/theme";
 import { isTauri } from "@/services/backend";
 import { refreshMenus } from "@/services/menuService";
 import { normalizeAccelerator } from "@/lib/shortcut";
@@ -45,6 +45,7 @@ export default function App() {
   const [initialized, setInitialized] = useState(false);
   const started = useRef(false);
   const theme = useSettingsStore((state) => state.theme);
+  const themeColor = useSettingsStore((state) => state.themeColor);
   const language = useSettingsStore((state) => state.language);
   const settingsLoaded = useSettingsStore((state) => state.loaded);
   const reminder = useSettingsStore((state) => state.reminder);
@@ -67,7 +68,7 @@ export default function App() {
         await useSettingsStore.getState().load();
         const settings = useSettingsStore.getState();
         await i18n.changeLanguage(settings.language);
-        applyTheme(settings.theme);
+        applyAppearance(settings.theme, settings.themeColor);
         await useAppStore.getState().load();
         await usePresetStore.getState().load();
         await Promise.all([
@@ -82,10 +83,10 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    applyTheme(theme);
+    applyAppearance(theme, themeColor);
     if (theme !== "system") return;
-    return watchSystemTheme(() => applyTheme(theme));
-  }, [theme]);
+    return watchSystemTheme(() => applyAppearance(theme, themeColor));
+  }, [theme, themeColor]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -434,7 +435,7 @@ export default function App() {
       <BreakOverlay />
       <Toaster
         theme={theme === "system" ? "system" : theme}
-        position="bottom-right"
+        position={isRtlLanguage(language) ? "bottom-left" : "bottom-right"}
         closeButton
         gap={8}
         toastOptions={{

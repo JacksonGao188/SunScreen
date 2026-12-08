@@ -141,6 +141,25 @@ export async function mockInvoke<T>(
       return undefined as T;
     }
 
+    case "preview_display_state": {
+      const displayId = arg<string>("displayId");
+      const config = clampConfig(arg<ColorConfig>("config"));
+      const display = MOCK_DISPLAYS.find((item) => item.id === displayId);
+      if (!display) fail("DEVICE_NOT_FOUND", "The selected display is not connected.");
+      db.applied[displayId] = config;
+      db.recoveries[displayId] = {
+        id: `mock-recovery-${displayId}`,
+        displayId,
+        originalState: JSON.stringify({ captured: true, platform: "browser-mock" }),
+        appliedState: JSON.stringify(config),
+        isActive: true,
+        createdAt: db.recoveries[displayId]?.createdAt ?? now(),
+        updatedAt: now(),
+      };
+      save();
+      return undefined as T;
+    }
+
     case "reset_display": {
       const displayId = arg<string>("displayId");
       delete db.displaySettings[displayId];
@@ -293,6 +312,7 @@ export async function mockInvoke<T>(
         arch: "unknown",
         databasePath: `localStorage://${STORAGE_KEY}`,
         localOnly: true,
+        supportsLocation: false,
       } as T;
 
     case "log_usage": {
@@ -318,6 +338,12 @@ export async function mockInvoke<T>(
       db.usage = [];
       save();
       return undefined as T;
+
+    case "get_system_location":
+      fail(
+        "UNSUPPORTED",
+        "System location is only available in the packaged macOS app.",
+      );
 
     case "register_shortcuts": {
       const shortcuts = (args.shortcuts as ShortcutDef[]) ?? [];

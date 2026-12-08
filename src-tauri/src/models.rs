@@ -276,6 +276,8 @@ pub struct AppInfo {
     pub arch: String,
     pub database_path: String,
     pub local_only: bool,
+    /// True when the current build can request a system location.
+    pub supports_location: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

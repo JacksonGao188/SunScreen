@@ -310,7 +310,8 @@
     "transitionUnit": "dak",
     "sunsetHint": "Mpito kuelekea mpangilio wa usiku huanza dakika {{minutes}} kabla ya kutua kwa jua.",
     "invalidLocation": "Weka viwianishi sahihi (latitudo -90–90, longitudo -180–180).",
-    "locationSaved": "Eneo limehifadhiwa"
+    "locationSaved": "Eneo limehifadhiwa",
+    "useCurrentLocation": "Tumia eneo la sasa"
   },
   "breaks": {
     "title": "Kikumbusho cha Mapumziko",
@@ -443,7 +444,18 @@
     "aboutTagline": "Kidhibiti cha skrini chepesi, cha hapa, kinachozingatia faraja.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Rekodi takwimu za matumizi",
-    "usageRecordingHint": "Huhifadhi muda wa huduma ya macho na mgawanyo wa hali kwa hapa, kamwe maudhui ya skrini."
+    "usageRecordingHint": "Huhifadhi muda wa huduma ya macho na mgawanyo wa hali kwa hapa, kamwe maudhui ya skrini.",
+    "themeColor": "Rangi ya mandhari",
+    "themeColorHint": "Rangi ya msisitizo kwa vitufe, mambo yaliyoangaziwa na chati.",
+    "themeColorAmber": "Amber",
+    "themeColorOcean": "Buluu bahari",
+    "themeColorViolet": "Zambarau",
+    "themeColorEmerald": "Kijani zamaradi",
+    "themeColorRose": "Waridi",
+    "themeColorCyan": "Samawati",
+    "themeColorCustom": "Rangi maalum",
+    "themeColorRuby": "Nyekundu ya rubi",
+    "themeColorIndigo": "Indigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Washa/zima huduma ya macho",

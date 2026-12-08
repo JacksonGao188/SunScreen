@@ -59,6 +59,31 @@ pub fn apply_display_state(
     Ok(())
 }
 
+/// Applies a temporary preview without overwriting the saved display settings.
+/// Recovery metadata is still recorded so a crash during preview is safe.
+#[tauri::command]
+pub fn preview_display_state(
+    state: State<'_, AppState>,
+    display_id: String,
+    platform_id: String,
+    config: ColorConfig,
+) -> AppResult<()> {
+    let config = config.clamped();
+    state.adapter.apply(&platform_id, &config)?;
+    let original_state = serde_json::json!({
+        "platform": state.adapter.platform(),
+        "captured": true,
+        "note": "Temporary preset preview; captured for crash-safe restore.",
+        "capturedAt": Utc::now().to_rfc3339(),
+    })
+    .to_string();
+    let applied_state = serde_json::to_string(&config)?;
+    state
+        .db
+        .upsert_recovery(&display_id, &original_state, &applied_state)?;
+    Ok(())
+}
+
 #[tauri::command]
 pub fn reset_display(
     state: State<'_, AppState>,

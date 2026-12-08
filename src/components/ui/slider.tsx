@@ -9,7 +9,6 @@ interface SliderProps
   trackClassName?: string;
   rangeClassName?: string;
   thumbClassName?: string;
-  showThumbGlow?: boolean;
   trackStyle?: React.CSSProperties;
 }
 
@@ -23,7 +22,6 @@ const Slider = React.forwardRef<
       trackClassName,
       rangeClassName,
       thumbClassName,
-      showThumbGlow = true,
       trackStyle,
       ...props
     },
@@ -54,8 +52,7 @@ const Slider = React.forwardRef<
       </SliderPrimitive.Track>
       <SliderPrimitive.Thumb
         className={cn(
-          "block h-4 w-4 rounded-full border border-white/50 bg-white shadow transition-transform duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50",
-          showThumbGlow && "slider-thumb-glow",
+          "block h-4 w-4 rounded-full border border-white bg-white shadow-[0_0_0_4px_hsl(var(--foreground)/0.1)] transition-transform duration-150 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 dark:shadow-[0_0_0_4px_rgba(255,255,255,0.16)]",
           thumbClassName,
         )}
       />

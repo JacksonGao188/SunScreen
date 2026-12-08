@@ -310,7 +310,8 @@
     "transitionUnit": "నిమి",
     "sunsetHint": "రాత్రి ప్రీసెట్‌కు మార్పిడి సూర్యాస్తమయానికి {{minutes}} నిమిషాల ముందు ప్రారంభమవుతుంది.",
     "invalidLocation": "చెల్లుబాటు అయ్యే కోఆర్డినేట్‌లను నమోదు చేయండి (అక్షాంశం -90–90, రేఖాంశం -180–180).",
-    "locationSaved": "లొకేషన్ సేవ్ అయింది"
+    "locationSaved": "లొకేషన్ సేవ్ అయింది",
+    "useCurrentLocation": "ప్రస్తుత స్థానాన్ని ఉపయోగించండి"
   },
   "breaks": {
     "title": "విరామ రిమైండర్",
@@ -443,7 +444,18 @@
     "aboutTagline": "తేలికైన, స్థానిక, సౌకర్యంపై దృష్టి పెట్టిన స్క్రీన్ మేనేజర్.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "వాడుక గణాంకాలను నమోదు చేయి",
-    "usageRecordingHint": "కంటి సంరక్షణ సమయం మరియు మోడ్ పంపిణీని స్థానికంగా నిల్వ చేస్తుంది, స్క్రీన్ కంటెంట్‌ను ఎప్పుడూ నిల్వ చేయదు."
+    "usageRecordingHint": "కంటి సంరక్షణ సమయం మరియు మోడ్ పంపిణీని స్థానికంగా నిల్వ చేస్తుంది, స్క్రీన్ కంటెంట్‌ను ఎప్పుడూ నిల్వ చేయదు.",
+    "themeColor": "థీమ్ రంగు",
+    "themeColorHint": "బటన్లు, హైలైట్లు మరియు చార్ట్ల కోసం యాక్సెంట్ రంగు.",
+    "themeColorAmber": "అంబర్",
+    "themeColorOcean": "సముద్ర నీలం",
+    "themeColorViolet": "వైలెట్",
+    "themeColorEmerald": "పచ్చ",
+    "themeColorRose": "గులాబీ",
+    "themeColorCyan": "సియాన్",
+    "themeColorCustom": "అనుకూల రంగు",
+    "themeColorRuby": "రూబీ ఎరుపు",
+    "themeColorIndigo": "ఇండిగో"
   },
   "shortcutActions": {
     "toggle_eye_care": "కంటి సంరక్షణను టోగుల్ చేయి",

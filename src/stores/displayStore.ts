@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { displayService } from "@/services/displayService";
 import { settingsService } from "@/services/settingsService";
+import { displaySupportsControl } from "@/lib/display";
 import { call, normalizeError } from "@/services/backend";
 import {
   DEFAULT_COLOR_CONFIG,
@@ -13,7 +14,26 @@ import {
 
 type SharedConfigMap = Record<string, ColorConfig>;
 
+export type DisplayConfigMap = SharedConfigMap;
+
+export interface DisplayPreviewSnapshot {
+  configs: DisplayConfigMap;
+  enabled: boolean;
+}
+
 const applyTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const previewTimers = new Map<string, ReturnType<typeof setTimeout>>();
+let previewEpoch = 0;
+
+function clearApplyTimers() {
+  applyTimers.forEach((timer) => clearTimeout(timer));
+  applyTimers.clear();
+}
+
+function clearPreviewTimers() {
+  previewTimers.forEach((timer) => clearTimeout(timer));
+  previewTimers.clear();
+}
 
 function configFromSettings(saved: DisplaySettings): ColorConfig {
   return clampConfig({
@@ -38,12 +58,17 @@ interface DisplayStore {
   initialized: boolean;
   applying: Record<string, boolean>;
   lastManualEditAt: number | null;
+  previewing: boolean;
   error: AppErrorShape | null;
   load: () => Promise<void>;
   refreshDisplays: () => Promise<void>;
   setActiveDisplay: (id: string) => Promise<void>;
   updateConfig: (displayId: string, patch: Partial<ColorConfig>) => void;
   applyConfigToAll: (config: ColorConfig) => Promise<void>;
+  beginPreview: () => void;
+  previewConfig: (config: ColorConfig) => void;
+  restorePreview: (snapshot: DisplayPreviewSnapshot) => Promise<void>;
+  endPreview: () => void;
   setEnabled: (enabled: boolean) => Promise<void>;
   setSyncDisplays: (sync: boolean) => Promise<void>;
   applyDisplay: (displayId: string, immediate?: boolean) => Promise<boolean>;
@@ -59,6 +84,9 @@ async function pushConfig(
   config: ColorConfig,
   enabled: boolean,
 ): Promise<boolean> {
+  if (!displaySupportsControl(display.capabilities)) {
+    return true;
+  }
   useDisplayStore.setState((state) => ({
     applying: { ...state.applying, [display.id]: true },
   }));
@@ -87,6 +115,7 @@ export const useDisplayStore = create<DisplayStore>((set, get) => ({
   initialized: false,
   applying: {},
   lastManualEditAt: null,
+  previewing: false,
   error: null,
 
   load: async () => {
@@ -185,10 +214,14 @@ export const useDisplayStore = create<DisplayStore>((set, get) => ({
 
   updateConfig: (displayId, patch) => {
     const state = get();
+    const display = state.displays.find((item) => item.id === displayId);
+    if (!display || !displaySupportsControl(display.capabilities)) return;
     const base = state.configs[displayId] ?? DEFAULT_COLOR_CONFIG;
     const next = clampConfig({ ...base, ...patch });
     const targets = state.syncDisplays
-      ? state.displays.map((display) => display.id)
+      ? state.displays
+          .filter((item) => displaySupportsControl(item.capabilities))
+          .map((item) => item.id)
       : [displayId];
     const configs = { ...state.configs };
     for (const target of targets) {
@@ -209,16 +242,86 @@ export const useDisplayStore = create<DisplayStore>((set, get) => ({
     }
   },
 
+  beginPreview: () => {
+    clearApplyTimers();
+    clearPreviewTimers();
+    previewEpoch += 1;
+    set({ previewing: true });
+  },
+
+  previewConfig: (config) => {
+    const state = get();
+    const normalized = clampConfig(config);
+    const targets = state.displays.filter((display) =>
+      displaySupportsControl(display.capabilities),
+    );
+    if (targets.length === 0) return;
+    const configs = { ...state.configs };
+    for (const display of targets) {
+      configs[display.id] = normalized;
+    }
+    set({ configs, previewing: true });
+    const epoch = previewEpoch;
+    for (const display of targets) {
+      const existing = previewTimers.get(display.id);
+      if (existing) clearTimeout(existing);
+      previewTimers.set(
+        display.id,
+        setTimeout(() => {
+          previewTimers.delete(display.id);
+          if (previewEpoch !== epoch || !get().previewing) return;
+          void displayService
+            .preview(display.id, display.platformId, normalized)
+            .catch((error) => {
+              set({ error: normalizeError(error) });
+            });
+        }, 60),
+      );
+    }
+  },
+
+  endPreview: () => {
+    clearPreviewTimers();
+    previewEpoch += 1;
+    set({ previewing: false });
+  },
+
+  restorePreview: async (snapshot) => {
+    clearPreviewTimers();
+    previewEpoch += 1;
+    const state = get();
+    const configs: SharedConfigMap = {
+      ...state.configs,
+      ...snapshot.configs,
+    };
+    set({ configs, enabled: snapshot.enabled, previewing: false });
+    const targets = state.displays.filter((display) =>
+      displaySupportsControl(display.capabilities),
+    );
+    await Promise.all(
+      targets.map((display) =>
+        pushConfig(
+          display,
+          snapshot.configs[display.id] ?? DEFAULT_COLOR_CONFIG,
+          snapshot.enabled,
+        ),
+      ),
+    );
+  },
+
   applyConfigToAll: async (config) => {
     const state = get();
     const normalized = clampConfig(config);
+    const controllable = state.displays.filter((display) =>
+      displaySupportsControl(display.capabilities),
+    );
     const configs = { ...state.configs };
-    for (const display of state.displays) {
+    for (const display of controllable) {
       configs[display.id] = { ...normalized };
     }
     set({ configs });
     const results = await Promise.all(
-      state.displays.map((display) => get().applyDisplay(display.id, true)),
+      controllable.map((display) => get().applyDisplay(display.id, true)),
     );
     if (results.some((ok) => !ok)) {
       throw (
@@ -291,24 +394,28 @@ export const useDisplayStore = create<DisplayStore>((set, get) => ({
   applyAll: async (immediate) => {
     const state = get();
     const results = await Promise.all(
-      state.displays.map(async (display) => {
+      state.displays
+        .filter((display) => displaySupportsControl(display.capabilities))
+        .map(async (display) => {
         if (!immediate) {
           void get().applyDisplay(display.id);
           return true;
         }
-        return pushConfig(
-          display,
-          state.configs[display.id] ?? DEFAULT_COLOR_CONFIG,
-          state.enabled,
-        );
-      }),
+          return pushConfig(
+            display,
+            state.configs[display.id] ?? DEFAULT_COLOR_CONFIG,
+            state.enabled,
+          );
+        }),
     );
     return results.every(Boolean);
   },
 
   reapply: async () => {
     const state = get();
-    if (!state.enabled || state.displays.length === 0) return;
+    if (state.previewing || !state.enabled || state.displays.length === 0) {
+      return;
+    }
     await state.applyAll(true);
   },
 

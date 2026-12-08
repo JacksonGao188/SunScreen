@@ -310,7 +310,8 @@
     "transitionUnit": "мин",
     "sunsetHint": "Переход к ночному пресету начинается за {{minutes}} минут до заката.",
     "invalidLocation": "Введите допустимые координаты (широта от -90 до 90, долгота от -180 до 180).",
-    "locationSaved": "Местоположение сохранено"
+    "locationSaved": "Местоположение сохранено",
+    "useCurrentLocation": "Использовать текущее местоположение"
   },
   "breaks": {
     "title": "Напоминание о перерывах",
@@ -443,7 +444,18 @@
     "aboutTagline": "Лёгкий локальный менеджер экрана с упором на комфорт.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Записывать статистику использования",
-    "usageRecordingHint": "Хранит время защиты зрения и распределение режимов локально, но никогда — содержимое экрана."
+    "usageRecordingHint": "Хранит время защиты зрения и распределение режимов локально, но никогда — содержимое экрана.",
+    "themeColor": "Цвет темы",
+    "themeColorHint": "Акцентный цвет кнопок, выделений и графиков.",
+    "themeColorAmber": "Янтарный",
+    "themeColorOcean": "Океанский синий",
+    "themeColorViolet": "Фиолетовый",
+    "themeColorEmerald": "Изумрудный",
+    "themeColorRose": "Розовый",
+    "themeColorCyan": "Голубой",
+    "themeColorCustom": "Свой цвет",
+    "themeColorRuby": "Рубиновый",
+    "themeColorIndigo": "Индиго"
   },
   "shortcutActions": {
     "toggle_eye_care": "Переключить защиту зрения",

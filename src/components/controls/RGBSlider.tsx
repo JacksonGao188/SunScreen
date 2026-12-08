@@ -14,19 +14,16 @@ const CHANNELS = [
     key: "red" as const,
     labelKey: "displays.red",
     rangeClassName: "bg-[#ef6a6a]",
-    thumbClassName: "border-[#ff9d9d]",
   },
   {
     key: "green" as const,
     labelKey: "displays.green",
     rangeClassName: "bg-[#5fd39a]",
-    thumbClassName: "border-[#9aebc2]",
   },
   {
     key: "blue" as const,
     labelKey: "displays.blue",
     rangeClassName: "bg-[#6fa8ff]",
-    thumbClassName: "border-[#a9c9ff]",
   },
 ];
 
@@ -64,7 +61,6 @@ export function RGBSliders({
           onChange={(next) => onChange({ [channel.key]: Math.round(next) })}
           disabled={disabled}
           rangeClassName={channel.rangeClassName}
-          thumbClassName={channel.thumbClassName}
         />
       ))}
     </div>

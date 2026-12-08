@@ -43,6 +43,16 @@ pub fn get_app_info(state: State<'_, AppState>) -> AppResult<AppInfo> {
         arch: std::env::consts::ARCH.to_string(),
         database_path: state.db.path().to_string_lossy().to_string(),
         local_only: true,
+        supports_location: {
+            #[cfg(target_os = "macos")]
+            {
+                crate::platform::location::is_supported()
+            }
+            #[cfg(not(target_os = "macos"))]
+            {
+                false
+            }
+        },
     })
 }
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -8,8 +8,16 @@ import { PresetCard } from "@/components/presets/PresetCard";
 import { PresetEditorDialog } from "@/components/presets/PresetEditorDialog";
 import { Button } from "@/components/ui/button";
 import { usePresetStore } from "@/stores/presetStore";
-import { useDisplayStore } from "@/stores/displayStore";
-import { isSameConfig, type ColorConfig, type Preset } from "@/types";
+import {
+  useDisplayStore,
+  type DisplayPreviewSnapshot,
+} from "@/stores/displayStore";
+import {
+  DEFAULT_COLOR_CONFIG,
+  isSameConfig,
+  type ColorConfig,
+  type Preset,
+} from "@/types";
 import { toastError, toastSuccess } from "@/lib/toast";
 
 export function EyeCarePage() {
@@ -24,10 +32,27 @@ export function EyeCarePage() {
   const enabled = useDisplayStore((state) => state.enabled);
   const displays = useDisplayStore((state) => state.displays);
   const configs = useDisplayStore((state) => state.configs);
+  const previewConfig = useDisplayStore((state) => state.previewConfig);
 
   const [editorOpen, setEditorOpen] = useState(false);
   const [editing, setEditing] = useState<Preset | null>(null);
   const [deleting, setDeleting] = useState<Preset | null>(null);
+  const previewSnapshot = useRef<
+    (DisplayPreviewSnapshot & { activePresetId: string | null }) | null
+  >(null);
+  const previewCommitted = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      const snapshot = previewSnapshot.current;
+      if (!snapshot || previewCommitted.current) return;
+      previewSnapshot.current = null;
+      void (async () => {
+        await useDisplayStore.getState().restorePreview(snapshot);
+        usePresetStore.setState({ activePresetId: snapshot.activePresetId });
+      })();
+    };
+  }, []);
 
   const activeId =
     activeDisplayId ?? displays.find((display) => display.isPrimary)?.id;
@@ -89,14 +114,47 @@ export function EyeCarePage() {
     }
   };
 
+  const startPreview = (preset: Preset | null) => {
+    const display = useDisplayStore.getState();
+    const initialConfig =
+      preset?.config ?? activeConfig ?? DEFAULT_COLOR_CONFIG;
+    previewSnapshot.current = {
+      configs: { ...display.configs },
+      enabled: display.enabled,
+      activePresetId: usePresetStore.getState().activePresetId,
+    };
+    previewCommitted.current = false;
+    display.beginPreview();
+    display.previewConfig(initialConfig);
+  };
+
   const openCreate = () => {
+    startPreview(null);
     setEditing(null);
     setEditorOpen(true);
   };
 
   const openEdit = (preset: Preset) => {
+    startPreview(preset);
     setEditing(preset);
     setEditorOpen(true);
+  };
+
+  const handleEditorOpenChange = (open: boolean) => {
+    if (open) {
+      setEditorOpen(true);
+      return;
+    }
+    const snapshot = previewSnapshot.current;
+    const committed = previewCommitted.current;
+    previewSnapshot.current = null;
+    setEditorOpen(false);
+    if (!committed && snapshot) {
+      void (async () => {
+        await useDisplayStore.getState().restorePreview(snapshot);
+        usePresetStore.setState({ activePresetId: snapshot.activePresetId });
+      })();
+    }
   };
 
   const handleSave = async (values: {
@@ -112,6 +170,14 @@ export function EyeCarePage() {
       const error = usePresetStore.getState().error;
       if (error) toastError(error);
       return false;
+    }
+    previewCommitted.current = true;
+    previewSnapshot.current = null;
+    useDisplayStore.getState().endPreview();
+    try {
+      await usePresetStore.getState().applyPreset(saved);
+    } catch {
+      // Reported by the global error toast.
     }
     toastSuccess(
       wasEditing
@@ -146,7 +212,7 @@ export function EyeCarePage() {
             </span>
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {systemPresets.map((preset) => (
             <PresetCard
               key={preset.id}
@@ -200,9 +266,10 @@ export function EyeCarePage() {
 
       <PresetEditorDialog
         open={editorOpen}
-        onOpenChange={setEditorOpen}
+        onOpenChange={handleEditorOpenChange}
         preset={editing}
         initialConfig={activeConfig}
+        onPreview={previewConfig}
         onSave={handleSave}
       />
 

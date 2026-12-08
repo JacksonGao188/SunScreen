@@ -149,6 +149,7 @@ export interface AppInfo {
   arch: string;
   databasePath: string;
   localOnly: boolean;
+  supportsLocation: boolean;
 }
 
 export interface RecoveryState {
@@ -284,6 +285,7 @@ export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
 
 export interface SettingsSnapshot {
   theme: ThemeMode;
+  themeColor: string;
   language: Language;
   minimizeToTray: boolean;
   startAtLogin: boolean;
@@ -296,6 +298,7 @@ export interface SettingsSnapshot {
 
 export const DEFAULT_SETTINGS: SettingsSnapshot = {
   theme: "dark",
+  themeColor: "#F4A65D",
   language: "zh-CN",
   minimizeToTray: true,
   startAtLogin: false,

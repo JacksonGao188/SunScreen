@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>SunScreen uses your approximate location only to calculate local sunrise and sunset times. 晴幕仅使用大致位置计算当地日出日落时间。</string>
+  <key>NSLocationUsageDescription</key>
+  <string>SunScreen uses your approximate location only to calculate local sunrise and sunset times.</string>
+</dict>
+</plist>

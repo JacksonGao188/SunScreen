@@ -1,16 +1,17 @@
 {
-  "name": "sunscreen",
+  "name": "SunScreen",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "SunScreen (\u6674\u5e55) \u2014 Smart Screen Comfort & Color Manager",
+  "description": "SunScreen (晴幕) — Smart Screen Comfort & Color Manager",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "validate:locales": "node scripts/validate-locales.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",

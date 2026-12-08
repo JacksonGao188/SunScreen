@@ -1,5 +1,5 @@
 [package]
-name = "sunscreen"
+name = "SunScreen"
 version = "1.0.0"
 description = "SunScreen - Smart Screen Comfort & Color Manager"
 authors = ["SunScreen"]
@@ -27,6 +27,11 @@ uuid = { version = "1", features = ["v4"] }
 chrono = { version = "0.4", features = ["serde"] }
 thiserror = "2"
 log = "0.4"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-core-location = "0.3"
 
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { version = "0.58", features = [

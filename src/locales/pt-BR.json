@@ -310,7 +310,8 @@
     "transitionUnit": "min",
     "sunsetHint": "O esmaecimento para a predefinição noturna começa {{minutes}} minutos antes do pôr do sol.",
     "invalidLocation": "Insira coordenadas válidas (latitude -90–90, longitude -180–180).",
-    "locationSaved": "Local salvo"
+    "locationSaved": "Local salvo",
+    "useCurrentLocation": "Usar localização atual"
   },
   "breaks": {
     "title": "Lembrete de pausa",
@@ -443,7 +444,18 @@
     "aboutTagline": "Um gerenciador de tela leve, local e focado no conforto.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Registrar estatísticas de uso",
-    "usageRecordingHint": "Armazena localmente o tempo de cuidado ocular e a distribuição por modo, nunca o conteúdo da tela."
+    "usageRecordingHint": "Armazena localmente o tempo de cuidado ocular e a distribuição por modo, nunca o conteúdo da tela.",
+    "themeColor": "Cor do tema",
+    "themeColorHint": "Cor de destaque para botões, realces e gráficos.",
+    "themeColorAmber": "Âmbar",
+    "themeColorOcean": "Azul oceano",
+    "themeColorViolet": "Violeta",
+    "themeColorEmerald": "Esmeralda",
+    "themeColorRose": "Rosa",
+    "themeColorCyan": "Ciano",
+    "themeColorCustom": "Cor personalizada",
+    "themeColorRuby": "Vermelho-rubi",
+    "themeColorIndigo": "Anil"
   },
   "shortcutActions": {
     "toggle_eye_care": "Alternar cuidado ocular",

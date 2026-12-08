@@ -310,7 +310,8 @@
     "transitionUnit": "دقيقة",
     "sunsetHint": "يبدأ التلاشي إلى إعداد الليل قبل الغروب بـ{{minutes}} دقيقة.",
     "invalidLocation": "أدخل إحداثيات صالحة (خط العرض -90–90، خط الطول -180–180).",
-    "locationSaved": "تم حفظ الموقع"
+    "locationSaved": "تم حفظ الموقع",
+    "useCurrentLocation": "استخدام الموقع الحالي"
   },
   "breaks": {
     "title": "تذكير بالاستراحة",
@@ -443,7 +444,18 @@
     "aboutTagline": "مدير شاشات خفيف ومحلي يركز على الراحة.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "تسجيل إحصائيات الاستخدام",
-    "usageRecordingHint": "يخزّن زمن العناية بالعين وتوزيع الأوضاع محليًا، دون محتوى الشاشة."
+    "usageRecordingHint": "يخزّن زمن العناية بالعين وتوزيع الأوضاع محليًا، دون محتوى الشاشة.",
+    "themeColor": "لون السمة",
+    "themeColorHint": "لون مميز للأزرار والإبرازات والرسوم البيانية.",
+    "themeColorAmber": "كهرماني",
+    "themeColorOcean": "أزرق محيطي",
+    "themeColorViolet": "بنفسجي",
+    "themeColorEmerald": "أخضر زمردي",
+    "themeColorRose": "وردي",
+    "themeColorCyan": "سماوي",
+    "themeColorCustom": "لون مخصص",
+    "themeColorRuby": "ياقوتي",
+    "themeColorIndigo": "نيلي"
   },
   "shortcutActions": {
     "toggle_eye_care": "تبديل العناية بالعين",

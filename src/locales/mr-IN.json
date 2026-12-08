@@ -310,7 +310,8 @@
     "transitionUnit": "मिनिटे",
     "sunsetHint": "रात्रीच्या प्रीसेटकडे फेड सूर्यास्ताच्या {{minutes}} मिनिटे आधी सुरू होते.",
     "invalidLocation": "वैध निर्देशांक प्रविष्ट करा (अक्षांश -90–90, रेखांश -180–180).",
-    "locationSaved": "स्थान जतन केले"
+    "locationSaved": "स्थान जतन केले",
+    "useCurrentLocation": "वर्तमान स्थान वापरा"
   },
   "breaks": {
     "title": "विराम स्मरण",
@@ -443,7 +444,18 @@
     "aboutTagline": "एक हलके, स्थानिक, आराम-केंद्रित स्क्रीन व्यवस्थापक.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "वापर आकडेवारी नोंदवा",
-    "usageRecordingHint": "डोळ्यांची काळजी वेळ आणि मोड वितरण स्थानिकपणे साठवते, स्क्रीन सामग्री कधीही नाही."
+    "usageRecordingHint": "डोळ्यांची काळजी वेळ आणि मोड वितरण स्थानिकपणे साठवते, स्क्रीन सामग्री कधीही नाही.",
+    "themeColor": "थीम रंग",
+    "themeColorHint": "बटणे, ठळक रंग आणि आलेखांसाठी ॲक्सेंट रंग.",
+    "themeColorAmber": "अंबर",
+    "themeColorOcean": "समुद्री निळा",
+    "themeColorViolet": "जांभळा",
+    "themeColorEmerald": "पन्ना हिरवा",
+    "themeColorRose": "गुलाबी",
+    "themeColorCyan": "सायन",
+    "themeColorCustom": "सानुकूल रंग",
+    "themeColorRuby": "रुबी लाल",
+    "themeColorIndigo": "इंडिगो"
   },
   "shortcutActions": {
     "toggle_eye_care": "डोळ्यांची काळजी टॉगल करा",

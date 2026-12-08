@@ -310,7 +310,8 @@
     "transitionUnit": "min",
     "sunsetHint": "The fade to the night preset begins {{minutes}} minutes before sunset.",
     "invalidLocation": "Enter valid coordinates (latitude -90–90, longitude -180–180).",
-    "locationSaved": "Location saved"
+    "locationSaved": "Location saved",
+    "useCurrentLocation": "Use current location"
   },
   "breaks": {
     "title": "Break Reminder",
@@ -443,7 +444,18 @@
     "aboutTagline": "A lightweight, local, comfort-focused screen manager.",
     "copyright": "© 2026 SunScreen",
     "usageRecording": "Record usage statistics",
-    "usageRecordingHint": "Stores eye-care time and mode distribution locally, never screen content."
+    "usageRecordingHint": "Stores eye-care time and mode distribution locally, never screen content.",
+    "themeColor": "Theme color",
+    "themeColorHint": "Accent used by buttons, highlights, and charts.",
+    "themeColorAmber": "Amber",
+    "themeColorOcean": "Ocean blue",
+    "themeColorViolet": "Violet",
+    "themeColorEmerald": "Emerald",
+    "themeColorRose": "Rose",
+    "themeColorCyan": "Cyan",
+    "themeColorCustom": "Custom color",
+    "themeColorRuby": "Ruby red",
+    "themeColorIndigo": "Indigo"
   },
   "shortcutActions": {
     "toggle_eye_care": "Toggle eye care",
