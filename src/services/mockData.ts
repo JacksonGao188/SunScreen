@@ -1,0 +1,243 @@
+import {
+  DEFAULT_SHORTCUTS,
+  type ColorConfig,
+  type DisplayCapabilities,
+  type DisplayInfo,
+  type Preset,
+} from "@/types";
+
+const desktopCapabilities: DisplayCapabilities = {
+  hardwareBrightness: false,
+  softwareBrightness: true,
+  colorTemperature: true,
+  rgb: true,
+  gamma: true,
+  saturation: true,
+  contrast: true,
+  externalDisplayControl: true,
+  multiDisplay: true,
+  backgroundRun: true,
+  systemWide: true,
+  softwareOnly: true,
+  notes: [
+    "Browser preview mode: changes are simulated locally and never touch a real display.",
+  ],
+};
+
+export const MOCK_DISPLAYS: DisplayInfo[] = [
+  {
+    id: "mac-0610-AE01-00000001",
+    platformId: "1",
+    name: "Built-in Display",
+    model: "0610:AE01",
+    displayType: "builtin",
+    isPrimary: true,
+    resolution: { width: 3024, height: 1964 },
+    refreshRate: 120,
+    scaleFactor: 2,
+    capabilities: desktopCapabilities,
+    connected: true,
+  },
+  {
+    id: "mac-1E6D-AE0F-0000A1B2",
+    platformId: "2",
+    name: "LG Display",
+    model: "1E6D:AE0F",
+    displayType: "external",
+    isPrimary: false,
+    resolution: { width: 5120, height: 2880 },
+    refreshRate: 60,
+    scaleFactor: 2,
+    capabilities: desktopCapabilities,
+    connected: true,
+  },
+  {
+    id: "mac-09D1-B0C1-00000333",
+    platformId: "3",
+    name: "BenQ Display",
+    model: "09D1:B0C1",
+    displayType: "external",
+    isPrimary: false,
+    resolution: { width: 2560, height: 1440 },
+    refreshRate: 60,
+    scaleFactor: 1,
+    capabilities: desktopCapabilities,
+    connected: true,
+  },
+];
+
+interface SystemPresetSeed {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  config: ColorConfig;
+}
+
+export const SYSTEM_PRESET_SEEDS: SystemPresetSeed[] = [
+  {
+    id: "sys-day",
+    name: "Daylight",
+    description: "Standard daylight color for everyday use.",
+    icon: "sun",
+    config: {
+      brightness: 100,
+      colorTemperature: 6500,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 100,
+      contrast: 1,
+    },
+  },
+  {
+    id: "sys-warm",
+    name: "Warm Light",
+    description: "Softer warm tone that reduces cool blue light.",
+    icon: "sunset",
+    config: {
+      brightness: 90,
+      colorTemperature: 4000,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 100,
+      contrast: 1,
+    },
+  },
+  {
+    id: "sys-night",
+    name: "Night",
+    description: "Gentle, dim display for evening work.",
+    icon: "moon",
+    config: {
+      brightness: 70,
+      colorTemperature: 3000,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 100,
+      contrast: 1,
+    },
+  },
+  {
+    id: "sys-reading",
+    name: "Reading",
+    description: "Paper-like warmth with slightly reduced intensity.",
+    icon: "book-open",
+    config: {
+      brightness: 85,
+      colorTemperature: 4500,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 90,
+      contrast: 1,
+    },
+  },
+  {
+    id: "sys-coding",
+    name: "Coding",
+    description: "Balanced tone for long development sessions.",
+    icon: "code",
+    config: {
+      brightness: 95,
+      colorTemperature: 5500,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 100,
+      contrast: 1,
+    },
+  },
+  {
+    id: "sys-design",
+    name: "Design",
+    description: "Neutral color with filters minimized for accuracy.",
+    icon: "palette",
+    config: {
+      brightness: 100,
+      colorTemperature: 6500,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 100,
+      contrast: 1,
+    },
+  },
+  {
+    id: "sys-movie",
+    name: "Movie",
+    description: "Slightly richer contrast for video.",
+    icon: "clapperboard",
+    config: {
+      brightness: 80,
+      colorTemperature: 5500,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 110,
+      contrast: 1.1,
+    },
+  },
+  {
+    id: "sys-sleep",
+    name: "Before Sleep",
+    description: "Very warm, low brightness for winding down.",
+    icon: "bed",
+    config: {
+      brightness: 45,
+      colorTemperature: 2500,
+      red: 100,
+      green: 100,
+      blue: 100,
+      gamma: 2.2,
+      saturation: 100,
+      contrast: 1,
+    },
+  },
+];
+
+export function buildSystemPresets(now: string): Preset[] {
+  return SYSTEM_PRESET_SEEDS.map((seed) => ({
+    ...seed,
+    isSystem: true,
+    createdAt: now,
+    updatedAt: now,
+  }));
+}
+
+export const DEFAULT_SETTINGS_MAP: Record<string, string> = {
+  theme: "dark",
+  language: "zh-CN",
+  eye_care_enabled: "false",
+  sync_displays: "false",
+  active_display: "",
+  minimize_to_tray: "true",
+  start_at_login: "false",
+  auto_restore: "true",
+  auto_enabled: "false",
+  auto_sun_enabled: "false",
+  auto_tasks_enabled: "true",
+  auto_day_preset: "sys-day",
+  auto_night_preset: "sys-sleep",
+  location_lat: "",
+  location_lon: "",
+  location_label: "",
+  transition_minutes: "30",
+  reminder_enabled: "true",
+  reminder_work_minutes: "20",
+  reminder_break_seconds: "20",
+  reminder_notify: "true",
+  reminder_sound: "true",
+  reminder_fullscreen: "false",
+  shortcuts: JSON.stringify(DEFAULT_SHORTCUTS),
+  usage_recording: "true",
+};

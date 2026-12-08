@@ -1,0 +1,452 @@
+import { useEffect, useRef, useState } from "react";
+import { HashRouter, Navigate, Route, Routes } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { Toaster } from "sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { AppShell } from "@/components/layout/AppShell";
+import { BreakOverlay } from "@/components/common/BreakOverlay";
+import { ErrorBoundary } from "@/components/common/ErrorBoundary";
+import { DashboardPage } from "@/pages/Dashboard";
+import { DisplaysPage } from "@/pages/Displays";
+import { EyeCarePage } from "@/pages/EyeCare";
+import { AutomationPage } from "@/pages/Automation";
+import { BreaksPage } from "@/pages/Breaks";
+import { StatisticsPage } from "@/pages/Statistics";
+import { SettingsPage } from "@/pages/Settings";
+import { useSettingsStore } from "@/stores/settingsStore";
+import { useDisplayStore } from "@/stores/displayStore";
+import { usePresetStore } from "@/stores/presetStore";
+import { useSchedulerStore } from "@/stores/schedulerStore";
+import { useReminderStore } from "@/stores/reminderStore";
+import { useAppStore } from "@/stores/appStore";
+import { applyTheme, watchSystemTheme } from "@/lib/theme";
+import { isTauri } from "@/services/backend";
+import { refreshMenus } from "@/services/menuService";
+import { normalizeAccelerator } from "@/lib/shortcut";
+import { useUsageTracking } from "@/hooks/useUsageTracking";
+import { toastError, toastInfo, toastSuccess } from "@/lib/toast";
+import {
+  DEFAULT_COLOR_CONFIG,
+  isRtlLanguage,
+  isSameConfig,
+  MAX_COLOR_TEMPERATURE,
+  MIN_COLOR_TEMPERATURE,
+} from "@/types";
+import i18n from "@/locales";
+import { clamp } from "@/lib/utils";
+
+interface TrayPayload {
+  action: "toggle-eye-care" | "apply-preset";
+  presetId?: string;
+}
+
+export default function App() {
+  const { t } = useTranslation();
+  const [initialized, setInitialized] = useState(false);
+  const started = useRef(false);
+  const theme = useSettingsStore((state) => state.theme);
+  const language = useSettingsStore((state) => state.language);
+  const settingsLoaded = useSettingsStore((state) => state.loaded);
+  const reminder = useSettingsStore((state) => state.reminder);
+  const usageRecording = useSettingsStore((state) => state.usageRecording);
+  const displayError = useDisplayStore((state) => state.error);
+  const presetError = usePresetStore((state) => state.error);
+  const presets = usePresetStore((state) => state.presets);
+  const scheduleError = useSchedulerStore((state) => state.error);
+  const settingsError = useSettingsStore((state) => state.error);
+  const breakSignal = useReminderStore((state) => state.breakSignal);
+  const lastBreakSignal = useRef(breakSignal);
+
+  useUsageTracking(usageRecording, initialized);
+
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    void (async () => {
+      try {
+        await useSettingsStore.getState().load();
+        const settings = useSettingsStore.getState();
+        await i18n.changeLanguage(settings.language);
+        applyTheme(settings.theme);
+        await useAppStore.getState().load();
+        await usePresetStore.getState().load();
+        await Promise.all([
+          useDisplayStore.getState().load(),
+          useSchedulerStore.getState().load(),
+        ]);
+        useReminderStore.getState().configure();
+      } finally {
+        setInitialized(true);
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
+    applyTheme(theme);
+    if (theme !== "system") return;
+    return watchSystemTheme(() => applyTheme(theme));
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = isRtlLanguage(language) ? "rtl" : "ltr";
+    void i18n.changeLanguage(language);
+  }, [language]);
+
+  useEffect(() => {
+    if (!initialized) return;
+    // Keep the native app/tray menus in sync with language and presets.
+    void refreshMenus(language);
+  }, [initialized, language, presets]);
+
+  useEffect(() => {
+    if (!settingsLoaded) return;
+    useReminderStore.getState().configure();
+  }, [reminder, settingsLoaded]);
+
+  useEffect(() => {
+    if (breakSignal <= lastBreakSignal.current) {
+      lastBreakSignal.current = breakSignal;
+      return;
+    }
+    lastBreakSignal.current = breakSignal;
+    toastInfo(t("breaks.breakToast"));
+  }, [breakSignal, t]);
+
+  useEffect(() => {
+    if (displayError) {
+      toastError(displayError);
+      useDisplayStore.getState().clearError();
+    }
+  }, [displayError]);
+
+  useEffect(() => {
+    if (presetError) {
+      toastError(presetError);
+      usePresetStore.getState().clearError();
+    }
+  }, [presetError]);
+
+  useEffect(() => {
+    if (scheduleError) {
+      toastError(scheduleError);
+      useSchedulerStore.getState().clearError();
+    }
+  }, [scheduleError]);
+
+  useEffect(() => {
+    if (settingsError) {
+      toastError(settingsError);
+      useSettingsStore.getState().clearError();
+    }
+  }, [settingsError]);
+
+  // Automation engine
+  useEffect(() => {
+    if (!initialized) return;
+    const run = () => {
+      void useSchedulerStore.getState().runEngine();
+    };
+    run();
+    const timer = setInterval(run, 30_000);
+    return () => clearInterval(timer);
+  }, [initialized]);
+
+  // Hot-plug safety net: some platforms have no reliable display event.
+  useEffect(() => {
+    if (!initialized) return;
+    const timer = setInterval(() => {
+      void useDisplayStore.getState().refreshDisplays();
+    }, 5 * 60_000);
+    return () => clearInterval(timer);
+  }, [initialized]);
+
+  // A display plugged in while the window was unfocused should appear as soon
+  // as the user comes back.
+  useEffect(() => {
+    if (!initialized || !isTauri()) return;
+    let dispose: (() => void) | undefined;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const { getCurrentWindow } = await import("@tauri-apps/api/window");
+        const unlisten = await getCurrentWindow().onFocusChanged((event) => {
+          if (event.payload) {
+            void useDisplayStore.getState().refreshDisplays();
+          }
+        });
+        if (cancelled) {
+          unlisten();
+        } else {
+          dispose = unlisten;
+        }
+      } catch {
+        // Window API unavailable: the polling interval still covers hot-plug.
+      }
+    })();
+    return () => {
+      cancelled = true;
+      dispose?.();
+    };
+  }, [initialized]);
+
+  // Low-frequency heartbeat: recover gamma after wake without hammering the
+  // native API (a display event is handled separately).
+  useEffect(() => {
+    if (!initialized) return;
+    const timer = setInterval(() => {
+      void useDisplayStore.getState().reapply();
+    }, 5 * 60_000);
+    return () => clearInterval(timer);
+  }, [initialized]);
+
+  // Tauri events: display changes, tray actions, global shortcuts.
+  useEffect(() => {
+    if (!isTauri()) return;
+    let disposed = false;
+    const unlisteners: Array<() => void> = [];
+    let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const isMac = navigator.userAgent.includes("Mac");
+    const handleShortcut = (accelerator: string) => {
+      const normalized = normalizeAccelerator(accelerator, isMac);
+      const shortcut = useSettingsStore
+        .getState()
+        .shortcuts.find(
+          (item) =>
+            item.enabled &&
+            normalizeAccelerator(item.accelerator, isMac) === normalized,
+        );
+      if (!shortcut) return;
+
+      const display = useDisplayStore.getState();
+      const activeId = display.activeDisplayId;
+      const activeConfig = activeId
+        ? display.configs[activeId] ?? DEFAULT_COLOR_CONFIG
+        : DEFAULT_COLOR_CONFIG;
+
+      switch (shortcut.action) {
+        case "toggle_eye_care": {
+          void display
+            .setEnabled(!display.enabled)
+            .then(() => {
+              toastSuccess(
+                useDisplayStore.getState().enabled
+                  ? t("toasts.eyeCareOn")
+                  : t("toasts.eyeCareOff"),
+              );
+            })
+            .catch(() => undefined);
+          break;
+        }
+        case "next_preset": {
+          const presetState = usePresetStore.getState();
+          const presets = presetState.presets.filter(
+            (preset) => preset.isSystem,
+          );
+          if (presets.length === 0) break;
+          const selected = presets.find(
+            (preset) =>
+              preset.id === presetState.activePresetId &&
+              isSameConfig(preset.config, activeConfig),
+          );
+          const index = selected
+            ? presets.findIndex((preset) => preset.id === selected.id)
+            : presets.findIndex((preset) =>
+                isSameConfig(preset.config, activeConfig),
+              );
+          const next = presets[(index + 1) % presets.length];
+          void usePresetStore
+            .getState()
+            .applyPreset(next)
+            .then(() => {
+              const name = next.isSystem
+                ? t(`modes.${next.id}.name`, { defaultValue: next.name })
+                : next.name;
+              toastSuccess(t("toasts.presetApplied", { name }));
+            })
+            .catch(() => undefined);
+          break;
+        }
+        case "reset_all_displays": {
+          void useDisplayStore
+            .getState()
+            .resetAll()
+            .then(() => toastSuccess(t("toasts.allRestored")))
+            .catch(() => undefined);
+          break;
+        }
+        case "brightness_up":
+        case "brightness_down":
+        case "temperature_up":
+        case "temperature_down": {
+          if (!activeId) break;
+          if (
+            shortcut.action === "brightness_up" ||
+            shortcut.action === "brightness_down"
+          ) {
+            const delta = shortcut.action === "brightness_up" ? 5 : -5;
+            display.updateConfig(activeId, {
+              brightness: clamp(activeConfig.brightness + delta, 0, 100),
+            });
+          } else {
+            const delta = shortcut.action === "temperature_up" ? 250 : -250;
+            display.updateConfig(activeId, {
+              colorTemperature: Math.round(
+                clamp(
+                  activeConfig.colorTemperature + delta,
+                  MIN_COLOR_TEMPERATURE,
+                  MAX_COLOR_TEMPERATURE,
+                ),
+              ),
+            });
+          }
+          break;
+        }
+        default:
+          break;
+      }
+    };
+
+    const handleTray = (payload: TrayPayload) => {
+      if (payload.action === "toggle-eye-care") {
+        const display = useDisplayStore.getState();
+        void display
+          .setEnabled(!display.enabled)
+          .then(() => {
+            toastSuccess(
+              useDisplayStore.getState().enabled
+                ? t("toasts.eyeCareOn")
+                : t("toasts.eyeCareOff"),
+            );
+          })
+          .catch(() => undefined);
+      } else if (payload.action === "apply-preset" && payload.presetId) {
+        const preset = usePresetStore
+          .getState()
+          .presets.find((item) => item.id === payload.presetId);
+        if (!preset) return;
+        void usePresetStore
+          .getState()
+          .applyPreset(preset)
+          .then(() => {
+            const name = preset.isSystem
+              ? t(`modes.${preset.id}.name`, { defaultValue: preset.name })
+              : preset.name;
+            toastSuccess(t("toasts.presetApplied", { name }));
+          })
+          .catch(() => undefined);
+      }
+    };
+
+    void (async () => {
+      try {
+        const { listen } = await import("@tauri-apps/api/event");
+        const displayUnlisten = await listen("displays-changed", () => {
+          if (refreshTimer) clearTimeout(refreshTimer);
+          refreshTimer = setTimeout(() => {
+            void (async () => {
+              await useDisplayStore.getState().refreshDisplays();
+              // A resolution change or hot-plug can reset the gamma tables;
+              // reapply the current state after refreshing.
+              await useDisplayStore.getState().reapply();
+            })();
+          }, 600);
+        });
+        const trayUnlisten = await listen<TrayPayload>("tray-action", (event) =>
+          handleTray(event.payload),
+        );
+        const shortcutUnlisten = await listen<string>(
+          "shortcut-action",
+          (event) => handleShortcut(event.payload),
+        );
+        const menuUnlisten = await listen<string>("app-menu-action", (event) => {
+          if (event.payload === "settings") {
+            window.location.hash = "#/settings";
+          }
+        });
+        if (disposed) {
+          displayUnlisten();
+          trayUnlisten();
+          shortcutUnlisten();
+          menuUnlisten();
+          return;
+        }
+        unlisteners.push(
+          displayUnlisten,
+          trayUnlisten,
+          shortcutUnlisten,
+          menuUnlisten,
+        );
+      } catch {
+        // Event API is unavailable outside Tauri; the UI still works.
+      }
+    })();
+
+    return () => {
+      disposed = true;
+      if (refreshTimer) clearTimeout(refreshTimer);
+      unlisteners.forEach((unlisten) => unlisten());
+    };
+  }, [t]);
+
+  if (!initialized) {
+    return (
+      <div className="flex h-screen w-screen flex-col items-center justify-center gap-4 bg-background">
+        <div className="flex h-16 w-16 animate-pulse-soft items-center justify-center rounded-2xl bg-gradient-to-br from-brand-200 to-brand-500 text-ink-900 shadow-glow">
+          <svg
+            viewBox="0 0 24 24"
+            className="h-7 w-7"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          >
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none" />
+            <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6" />
+          </svg>
+        </div>
+        <div className="text-[13px] font-medium tracking-wide text-muted-foreground">
+          SunScreen · 晴幕
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <TooltipProvider delayDuration={220}>
+      <ErrorBoundary>
+        <HashRouter>
+          <Routes>
+          <Route element={<AppShell />}>
+            <Route index element={<DashboardPage />} />
+            <Route path="displays" element={<DisplaysPage />} />
+            <Route path="eye-care" element={<EyeCarePage />} />
+            <Route path="automation" element={<AutomationPage />} />
+            <Route path="breaks" element={<BreaksPage />} />
+            <Route path="statistics" element={<StatisticsPage />} />
+            <Route path="settings" element={<SettingsPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+          </Routes>
+        </HashRouter>
+      </ErrorBoundary>
+      <BreakOverlay />
+      <Toaster
+        theme={theme === "system" ? "system" : theme}
+        position="bottom-right"
+        closeButton
+        gap={8}
+        toastOptions={{
+          style: {
+            background: "hsl(var(--popover))",
+            color: "hsl(var(--popover-foreground))",
+            border: "1px solid hsl(var(--border))",
+            borderRadius: "12px",
+            fontSize: "12.5px",
+          },
+        }}
+      />
+    </TooltipProvider>
+  );
+}
