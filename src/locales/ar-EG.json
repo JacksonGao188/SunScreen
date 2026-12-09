@@ -200,7 +200,21 @@
     "systemPresetNote": "الإعدادات المدمجة متظبطة للمواقف الشائعة؛ اعمل نسخة عشان تخصصها.",
     "nameRequired": "لو سمحت اكتب اسم للإعداد المسبق",
     "savedToast": "الإعداد المسبق «{{name}}» اتحفظ",
-    "copyName": "{{name}} نسخة"
+    "copyName": "{{name}} نسخة",
+    "smartBrightness": {
+      "title": "السطوع الذكي",
+      "description": "بيجمع متوسط السطوع ونسبة المناطق الفاتحة واللمعان والتباين، وبعدين بيظبط سطوع الوضع الحالي بهدوء.",
+      "openSettings": "افتح إعدادات النظام",
+      "permissionDenied": "الإذن مااتمنحش. فعّل «تسجيل الشاشة» لـ SunScreen في إعدادات النظام.",
+      "unsupported": "السطوع الذكي مش متاح على المنصة دي.",
+      "waitingEyeCare": "شغّل العناية بالعين عشان السطوع التلقائي يشتغل.",
+      "privacyNote": "بياخد عينة كل 1.5 ثواني. البكسلات بتتحلل في الذاكرة بس؛ مفيش لقطة شاشة بتتحفظ أو بتترفع.",
+      "about": "عن السطوع الذكي",
+      "appliesToAll": "بيتطبق على كل أوضاع العناية بالعين.",
+      "rangeNote": "تقدر تظبط أقل وأعلى سطوع من الإعدادات.",
+      "sampleFailed": "أخذ العينة فشل",
+      "grantPermission": "اسمح بتسجيل الشاشة"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "دقيقة",
     "sunsetHint": "التلاشي لإعداد الليل بيبدأ قبل الغروب بـ{{minutes}} دقيقة.",
     "invalidLocation": "اكتب إحداثيات صحيحة (خط العرض -90–90، خط الطول -180–180).",
+    "fieldRequired": "حقل {{field}} مطلوب.",
     "locationSaved": "الموقع اتحفظ",
     "useCurrentLocation": "استخدم موقعي الحالي",
     "openLocationSettings": "افتح الإعدادات…"
@@ -462,7 +477,13 @@
     "updateChecking": "بيتحقق…",
     "updateInStore": "حدّث من App Store",
     "updateUnavailable": "معلومات التحديث لسه مش متاحة.",
-    "upToDate": "انت على أحدث إصدار"
+    "upToDate": "انت على أحدث إصدار",
+    "smartBrightnessHint": "بيتظبط السطوع بس. حرارة اللون وRGB والتباين وباقي إعدادات العناية بالعين بتفضل زي ما هي.",
+    "smartBrightnessMin": "أقل سطوع",
+    "smartBrightnessMax": "أعلى سطوع",
+    "smartBrightnessRangeHint": "السطوع الذكي مش بيتعدى سطوع الوضع الحالي؛ الحدود دي بتضيّق النطاق أكتر.",
+    "smartBrightnessStrength": "قوة التعديل",
+    "smartBrightnessStrengthHint": "0 معناه مفيش تعديل، 5 توازن افتراضي، 10 الأقوى."
   },
   "shortcutActions": {
     "toggle_eye_care": "شغّل/اقفل راحة العين",

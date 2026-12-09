@@ -6,5 +6,7 @@
   <string>SunScreen uses your approximate location only to calculate local sunrise and sunset times. 晴幕仅使用大致位置计算当地日出日落时间。</string>
   <key>NSLocationUsageDescription</key>
   <string>SunScreen uses your approximate location only to calculate local sunrise and sunset times.</string>
+  <key>NSScreenCaptureUsageDescription</key>
+  <string>SunScreen samples only the overall light/dark ratio of your screen to adjust brightness for comfort. No screenshot is saved or uploaded. 晴幕仅采样屏幕整体的明暗比例以调节亮度，不保存或上传任何画面。</string>
 </dict>
 </plist>

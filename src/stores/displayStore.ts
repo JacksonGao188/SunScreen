@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { displayService } from "@/services/displayService";
 import { settingsService } from "@/services/settingsService";
+import { useSmartBrightnessStore } from "@/stores/smartBrightnessStore";
 import { displaySupportsControl } from "@/lib/display";
 import { call, normalizeError } from "@/services/backend";
 import {
@@ -64,6 +65,14 @@ interface DisplayStore {
   refreshDisplays: () => Promise<void>;
   setActiveDisplay: (id: string) => Promise<void>;
   updateConfig: (displayId: string, patch: Partial<ColorConfig>) => void;
+  /**
+   * Applies a temporary brightness override without changing the saved preset.
+   * Used by smart brightness; re-applying the base config restores it.
+   */
+  applyAdaptiveBrightness: (
+    displayId: string,
+    brightness: number,
+  ) => Promise<boolean>;
   applyConfigToAll: (config: ColorConfig) => Promise<void>;
   beginPreview: () => void;
   previewConfig: (config: ColorConfig) => void;
@@ -229,6 +238,15 @@ export const useDisplayStore = create<DisplayStore>((set, get) => ({
     }
     set({ configs, lastManualEditAt: Date.now() });
 
+    // A manual brightness change is applied immediately; keep the animated
+    // "effective brightness" display in sync until the next sample.
+    if (patch.brightness !== undefined) {
+      const smart = useSmartBrightnessStore.getState();
+      for (const target of targets) {
+        smart.updateAppliedBrightness(target, next.brightness);
+      }
+    }
+
     for (const target of targets) {
       const timer = applyTimers.get(target);
       if (timer) clearTimeout(timer);
@@ -239,6 +257,23 @@ export const useDisplayStore = create<DisplayStore>((set, get) => ({
           get().applyDisplay(target);
         }, 80),
       );
+    }
+  },
+
+  applyAdaptiveBrightness: async (displayId, brightness) => {
+    const state = get();
+    const display = state.displays.find((item) => item.id === displayId);
+    if (!display || !displaySupportsControl(display.capabilities)) return false;
+    const base = state.configs[displayId] ?? DEFAULT_COLOR_CONFIG;
+    const config = clampConfig({ ...base, brightness });
+    try {
+      // Transient apply: the saved preset and its crash-safe recovery record
+      // stay untouched. Transitions call this several times per second.
+      await displayService.applyBrightness(display.platformId, config);
+      return true;
+    } catch (error) {
+      set({ error: normalizeError(error) });
+      return false;
     }
   },
 

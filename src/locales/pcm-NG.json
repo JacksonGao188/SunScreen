@@ -200,7 +200,21 @@
     "systemPresetNote": "Built-in presets dey set for common situations; copy am to customize.",
     "nameRequired": "Abeg put preset name",
     "savedToast": "Preset \"{{name}}\" don save",
-    "copyName": "{{name}} Copy"
+    "copyName": "{{name}} Copy",
+    "smartBrightness": {
+      "title": "Smart brightness",
+      "description": "E de join average brightness, light/highlight area and contrast, den e de adjust di current mode brightness small small.",
+      "openSettings": "Open System Settings",
+      "permissionDenied": "Permission no gree. Turn on Screen Recording for SunScreen inside System Settings.",
+      "unsupported": "Smart brightness no dey for dis platform.",
+      "waitingEyeCare": "Turn on eye care so automatic brightness go work.",
+      "privacyNote": "E de sample every 1.5 seconds. Pixel dey only inside memory; no screenshot dey saved or uploaded.",
+      "about": "About smart brightness",
+      "appliesToAll": "E de work for every eye care mode.",
+      "rangeNote": "You fit change di low and high brightness for Settings.",
+      "sampleFailed": "Sampling fail",
+      "grantPermission": "Give Screen Recording permission"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "min",
     "sunsetHint": "The fade to night preset go start {{minutes}} minutes before sunset.",
     "invalidLocation": "Put correct coordinates (latitude -90–90, longitude -180–180).",
+    "fieldRequired": "{{field}} dey required.",
     "locationSaved": "Location don save",
     "useCurrentLocation": "Use my location",
     "openLocationSettings": "Open Settings…"
@@ -462,7 +477,13 @@
     "updateChecking": "Dey check…",
     "updateInStore": "Update for App Store",
     "updateUnavailable": "Update info no dey available yet.",
-    "upToDate": "You dey on di latest version"
+    "upToDate": "You dey on di latest version",
+    "smartBrightnessHint": "Na only brightness e de change. Color temperature, RGB, contrast and oda eye-care settings no change.",
+    "smartBrightnessMin": "Lowest brightness",
+    "smartBrightnessMax": "Highest brightness",
+    "smartBrightnessRangeHint": "Smart brightness no go pass di current mode brightness; these limits make di range smaller.",
+    "smartBrightnessStrength": "Adjustment strength",
+    "smartBrightnessStrengthHint": "0 mean no adjustment, 5 na di default balance, 10 na di strongest."
   },
   "shortcutActions": {
     "toggle_eye_care": "Toggle eye care",

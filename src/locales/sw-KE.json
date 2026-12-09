@@ -200,7 +200,21 @@
     "systemPresetNote": "Mipangilio ya ndani imerekebishwa kwa hali za kawaida; nakili ili kuibinafsisha.",
     "nameRequired": "Tafadhali weka jina la mpangilio",
     "savedToast": "Mpangilio \"{{name}}\" umehifadhiwa",
-    "copyName": "{{name}} Nakala"
+    "copyName": "{{name}} Nakala",
+    "smartBrightness": {
+      "title": "Mwangaza mahiri",
+      "description": "Huchanganya mwangaza wa wastani, sehemu za mwanga na mwangaza mkali, na utofautishaji ili kurekebisha mwangaza wa hali ya sasa kwa upole.",
+      "openSettings": "Fungua Mipangilio ya Mfumo",
+      "permissionDenied": "Ruhusa haikutolewa. Washa Kurekodi Skrini kwa SunScreen kwenye Mipangilio ya Mfumo.",
+      "unsupported": "Mwangaza mahiri haupatikani kwenye jukwaa hili.",
+      "waitingEyeCare": "Washa utunzaji wa macho ili mwangaza otomatiki uanze kutumika.",
+      "privacyNote": "Huchukua sampuli kila sekunde 1.5. Pikseli huchambuliwa kwenye kumbukumbu pekee; hakuna picha ya skrini inayohifadhiwa au kupakiwa.",
+      "about": "Kuhusu mwangaza mahiri",
+      "appliesToAll": "Inatumika kwa hali zote za utunzaji wa macho.",
+      "rangeNote": "Rekebisha kikomo cha chini na cha juu cha mwangaza kwenye Mipangilio.",
+      "sampleFailed": "Uchukuzi wa sampuli umeshindikana",
+      "grantPermission": "Toa ruhusa ya kurekodi skrini"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "dak",
     "sunsetHint": "Mpito kuelekea mpangilio wa usiku huanza dakika {{minutes}} kabla ya kutua kwa jua.",
     "invalidLocation": "Weka viwianishi sahihi (latitudo -90–90, longitudo -180–180).",
+    "fieldRequired": "{{field}} inahitajika.",
     "locationSaved": "Eneo limehifadhiwa",
     "useCurrentLocation": "Tumia eneo la sasa",
     "openLocationSettings": "Fungua Mipangilio…"
@@ -462,7 +477,13 @@
     "updateChecking": "Inaangalia…",
     "updateInStore": "Sasisha kwenye App Store",
     "updateUnavailable": "Taarifa za sasisho bado hazipatikani.",
-    "upToDate": "Uko kwenye toleo la hivi punde"
+    "upToDate": "Uko kwenye toleo la hivi punde",
+    "smartBrightnessHint": "Mwangaza pekee ndio hurekebishwa. Joto la rangi, RGB, utofautishaji na mipangilio mingine ya utunzaji wa macho hubaki vile vile.",
+    "smartBrightnessMin": "Mwangaza wa chini",
+    "smartBrightnessMax": "Mwangaza wa juu",
+    "smartBrightnessRangeHint": "Mwangaza mahiri hauzidi mwangaza wa hali ya sasa; mipaka hii hupunguza zaidi masafa.",
+    "smartBrightnessStrength": "Kiwango cha marekebisho",
+    "smartBrightnessStrengthHint": "0 hakuna marekebisho, 5 ni usawa wa kawaida, 10 ndiyo kikubwa zaidi."
   },
   "shortcutActions": {
     "toggle_eye_care": "Washa/zima huduma ya macho",

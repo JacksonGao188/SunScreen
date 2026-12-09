@@ -27,6 +27,7 @@ import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { useDisplayStore } from "@/stores/displayStore";
 import { usePresetStore } from "@/stores/presetStore";
 import { useSettingsStore } from "@/stores/settingsStore";
+import { useEffectiveBrightness } from "@/hooks/useEffectiveBrightness";
 import { useSchedulerStore } from "@/stores/schedulerStore";
 import { formatKelvin, formatPercent, cn } from "@/lib/utils";
 import { solarTimes } from "@/lib/solar";
@@ -67,6 +68,10 @@ export function DashboardPage() {
   const config = activeDisplay
     ? configs[activeDisplay.id]
     : undefined;
+  const effectiveBrightness = useEffectiveBrightness(
+    activeDisplay?.id,
+    config?.brightness ?? 100,
+  );
 
   const matchingPreset = useMemo<Preset | undefined>(() => {
     if (!config) return undefined;
@@ -255,7 +260,7 @@ export function DashboardPage() {
                     {formatKelvin(config.colorTemperature)}
                   </Badge>
                   <Badge variant="secondary" className="tabular-nums">
-                    {formatPercent(config.brightness)}
+                    {formatPercent(effectiveBrightness)}
                   </Badge>
                   {config.saturation !== 100 ? (
                     <Badge variant="secondary" className="tabular-nums">
@@ -271,7 +276,7 @@ export function DashboardPage() {
 
             <div className="mt-6 grid gap-x-6 gap-y-4 sm:grid-cols-2">
               <BrightnessSlider
-                value={config?.brightness ?? 100}
+                value={effectiveBrightness}
                 onChange={(brightness) => handleUpdate({ brightness })}
                 disabled={
                   !config ||
@@ -330,7 +335,7 @@ export function DashboardPage() {
             </div>
             {config ? (
               <span className="font-mono text-[10.5px] text-muted-foreground/70">
-                {config.colorTemperature}K · {Math.round(config.brightness)}%
+                {config.colorTemperature}K · {Math.round(effectiveBrightness)}%
               </span>
             ) : null}
           </div>

@@ -1,11 +1,25 @@
+use std::fs::OpenOptions;
+use std::io::Write;
+use std::path::Path;
+
 use chrono::Utc;
 use tauri::State;
 
 use crate::error::{AppError, AppResult};
 use crate::models::{
-    ColorConfig, DisplayCapabilities, DisplayInfo, DisplaySettings, RecoveryState,
+    ColorConfig, DisplayCapabilities, DisplayInfo, DisplaySettings, RecoveryState, ScreenSample,
 };
 use crate::state::AppState;
+
+/// Appends smart-brightness diagnostics to the app data directory. The file
+/// stays local and is only used to explain sampling failures to the user.
+fn log_smart_brightness(db_path: &Path, message: &str) {
+    let dir = db_path.parent().unwrap_or_else(|| Path::new("."));
+    let path = dir.join("smart-brightness.log");
+    if let Ok(mut file) = OpenOptions::new().create(true).append(true).open(path) {
+        let _ = writeln!(file, "{} {}", Utc::now().to_rfc3339(), message);
+    }
+}
 
 #[tauri::command]
 pub fn get_displays(state: State<'_, AppState>) -> AppResult<Vec<DisplayInfo>> {
@@ -120,4 +134,78 @@ pub fn get_display_settings(state: State<'_, AppState>) -> AppResult<Vec<Display
 #[tauri::command]
 pub fn get_recovery_states(state: State<'_, AppState>) -> AppResult<Vec<RecoveryState>> {
     state.db.list_active_recoveries()
+}
+
+/// True while the OS lets this process read screen content.
+#[tauri::command]
+pub fn check_screen_capture_permission(state: State<'_, AppState>) -> bool {
+    state.adapter.has_screen_capture_permission()
+}
+
+/// Asks the OS for screen capture permission. May display a system prompt.
+#[tauri::command]
+pub fn request_screen_capture_permission(state: State<'_, AppState>) -> AppResult<bool> {
+    state.adapter.request_screen_capture_permission()
+}
+
+/// Opens the macOS Screen Recording privacy pane.
+#[tauri::command]
+pub fn open_screen_capture_settings() -> AppResult<()> {
+    #[cfg(target_os = "macos")]
+    {
+        crate::platform::macos::open_url(
+            "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture",
+        )
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        Err(AppError::unsupported(
+            "Screen capture settings are not available on this platform.",
+        ))
+    }
+}
+
+/// Samples aggregate light/dark ratios for one display.
+///
+/// Runs off the main thread because ScreenCaptureKit completion handlers are
+/// asynchronous, and the main thread must stay responsive.
+#[tauri::command(async)]
+pub fn sample_screen(
+    state: State<'_, AppState>,
+    platform_id: String,
+) -> AppResult<ScreenSample> {
+    match state.adapter.sample_screen(&platform_id) {
+        Ok(sample) => Ok(sample),
+        Err(err) => {
+            log_smart_brightness(
+                state.db.path(),
+                &format!("sample error display={platform_id}: {err}"),
+            );
+            Err(err)
+        }
+    }
+}
+
+/// Applies a brightness override for smart brightness transitions.
+///
+/// Unlike `preview_display_state` this neither saves display settings nor
+/// writes recovery rows: the transition may update several times per second,
+/// and the active recovery record created when eye care was enabled is already
+/// sufficient for crash-safe restore.
+#[tauri::command]
+pub fn apply_display_brightness(
+    state: State<'_, AppState>,
+    platform_id: String,
+    config: ColorConfig,
+) -> AppResult<()> {
+    match state.adapter.apply(&platform_id, &config.clamped()) {
+        Ok(()) => Ok(()),
+        Err(err) => {
+            log_smart_brightness(
+                state.db.path(),
+                &format!("apply error display={platform_id}: {err}"),
+            );
+            Err(err)
+        }
+    }
 }

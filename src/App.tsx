@@ -24,6 +24,7 @@ import { isTauri } from "@/services/backend";
 import { refreshMenus } from "@/services/menuService";
 import { normalizeAccelerator } from "@/lib/shortcut";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
+import { useSmartBrightness } from "@/hooks/useSmartBrightness";
 import {
   toastError,
   toastInfo,
@@ -70,6 +71,7 @@ export default function App() {
   const lastBreakSignal = useRef(breakSignal);
 
   useUsageTracking(usageRecording, initialized);
+  useSmartBrightness();
 
   useEffect(() => {
     if (started.current) return;

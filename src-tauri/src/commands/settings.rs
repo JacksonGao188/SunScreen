@@ -56,6 +56,7 @@ pub fn get_app_info(app: AppHandle, state: State<'_, AppState>) -> AppResult<App
                 false
             }
         },
+        supports_screen_sampling: state.adapter.screen_capture_supported(),
     })
 }
 

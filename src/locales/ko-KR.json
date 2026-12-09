@@ -200,7 +200,21 @@
     "systemPresetNote": "기본 프리셋은 일반적인 상황에 맞춰져 있습니다. 복제하여 사용자 설정으로 바꾸세요.",
     "nameRequired": "프리셋 이름을 입력하세요",
     "savedToast": "\"{{name}}\" 프리셋이 저장되었습니다",
-    "copyName": "{{name}} 복사본"
+    "copyName": "{{name}} 복사본",
+    "smartBrightness": {
+      "title": "스마트 밝기",
+      "description": "평균 밝기, 밝은 영역과 하이라이트 비율, 대비를 종합해 현재 모드의 밝기를 부드럽게 조정합니다.",
+      "openSettings": "시스템 설정 열기",
+      "permissionDenied": "권한이 허용되지 않았습니다. 시스템 설정에서 SunScreen의 화면 기록을 켜세요.",
+      "unsupported": "이 플랫폼에서는 스마트 밝기를 사용할 수 없습니다.",
+      "waitingEyeCare": "자동 밝기를 적용하려면 아이 케어를 켜세요.",
+      "privacyNote": "1.5초마다 샘플링합니다. 픽셀은 메모리에서만 분석되며 스크린샷은 저장되거나 전송되지 않습니다.",
+      "about": "스마트 밝기 정보",
+      "appliesToAll": "모든 아이 케어 모드에 적용됩니다.",
+      "rangeNote": "설정에서 밝기의 최솟값과 최댓값을 조정할 수 있습니다.",
+      "sampleFailed": "샘플링 실패",
+      "grantPermission": "화면 기록 권한 허용"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "분",
     "sunsetHint": "일몰 {{minutes}}분 전부터 야간 프리셋으로 전환이 시작됩니다.",
     "invalidLocation": "올바른 좌표를 입력하세요 (위도 -90~90, 경도 -180~180).",
+    "fieldRequired": "{{field}} 항목을 입력하세요.",
     "locationSaved": "위치가 저장되었습니다",
     "useCurrentLocation": "현재 위치 사용",
     "openLocationSettings": "설정 열기…"
@@ -462,7 +477,13 @@
     "updateChecking": "확인 중…",
     "updateInStore": "App Store에서 업데이트",
     "updateUnavailable": "업데이트 정보를 아직 사용할 수 없습니다.",
-    "upToDate": "최신 버전을 사용 중입니다"
+    "upToDate": "최신 버전을 사용 중입니다",
+    "smartBrightnessHint": "밝기만 조정됩니다. 색온도, RGB, 대비 및 기타 아이 케어 설정은 그대로 유지됩니다.",
+    "smartBrightnessMin": "최소 밝기",
+    "smartBrightnessMax": "최대 밝기",
+    "smartBrightnessRangeHint": "스마트 밝기는 현재 모드의 밝기를 넘지 않습니다. 이 한도는 범위를 더 좁힙니다.",
+    "smartBrightnessStrength": "조정 강도",
+    "smartBrightnessStrengthHint": "0은 조정 없음, 5는 기본 균형, 10은 최대입니다."
   },
   "shortcutActions": {
     "toggle_eye_care": "눈 보호 전환",

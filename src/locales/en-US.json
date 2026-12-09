@@ -200,7 +200,21 @@
     "systemPresetNote": "Built-in presets are tuned for common scenarios; duplicate to customize.",
     "nameRequired": "Please enter a preset name",
     "savedToast": "Preset \"{{name}}\" saved",
-    "copyName": "{{name}} Copy"
+    "copyName": "{{name}} Copy",
+    "smartBrightness": {
+      "title": "Smart brightness",
+      "description": "Scores average brightness, light/highlight coverage and contrast, then gently fine-tunes the current mode's brightness for comfort.",
+      "openSettings": "Open System Settings",
+      "permissionDenied": "Permission was not granted. Enable Screen Recording for SunScreen in System Settings.",
+      "unsupported": "Smart brightness is not available on this platform.",
+      "waitingEyeCare": "Turn on eye care for automatic brightness to take effect.",
+      "privacyNote": "Samples every 1.5 seconds. Pixels are analyzed in memory only; no screenshot is saved or uploaded.",
+      "about": "About smart brightness",
+      "appliesToAll": "Applies to every eye care mode.",
+      "rangeNote": "Adjust the brightness floor and ceiling in Settings.",
+      "sampleFailed": "Sampling failed",
+      "grantPermission": "Grant Screen Recording permission"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "min",
     "sunsetHint": "The fade to the night preset begins {{minutes}} minutes before sunset.",
     "invalidLocation": "Enter valid coordinates (latitude -90–90, longitude -180–180).",
+    "fieldRequired": "{{field}} is required.",
     "locationSaved": "Location saved",
     "useCurrentLocation": "Use current location",
     "openLocationSettings": "Open Settings…"
@@ -462,7 +477,13 @@
     "updateChecking": "Checking…",
     "updateInStore": "Update in App Store",
     "updateUnavailable": "Update information is not available yet.",
-    "upToDate": "You're on the latest version"
+    "upToDate": "You're on the latest version",
+    "smartBrightnessHint": "Only brightness is adjusted. Color temperature, RGB, contrast and other eye-care parameters stay unchanged.",
+    "smartBrightnessMin": "Minimum brightness",
+    "smartBrightnessMax": "Maximum brightness",
+    "smartBrightnessRangeHint": "Smart brightness never exceeds the current mode's brightness; these limits narrow the range further.",
+    "smartBrightnessStrength": "Adjustment strength",
+    "smartBrightnessStrengthHint": "0 disables dimming, 5 is balanced, 10 is strongest."
   },
   "shortcutActions": {
     "toggle_eye_care": "Toggle eye care",

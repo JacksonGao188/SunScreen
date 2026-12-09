@@ -200,7 +200,21 @@
     "systemPresetNote": "Cài đặt sẵn tích hợp được điều chỉnh cho các tình huống phổ biến; hãy nhân bản để tùy chỉnh.",
     "nameRequired": "Vui lòng nhập tên cài đặt sẵn",
     "savedToast": "Đã lưu cài đặt sẵn \"{{name}}\"",
-    "copyName": "{{name}} Bản sao"
+    "copyName": "{{name}} Bản sao",
+    "smartBrightness": {
+      "title": "Độ sáng thông minh",
+      "description": "Kết hợp độ sáng trung bình, tỷ lệ vùng sáng và điểm nhấn, cùng độ tương phản để nhẹ nhàng điều chỉnh độ sáng của chế độ hiện tại.",
+      "openSettings": "Mở Cài đặt Hệ thống",
+      "permissionDenied": "Chưa được cấp quyền. Bật Ghi màn hình cho SunScreen trong Cài đặt Hệ thống.",
+      "unsupported": "Độ sáng thông minh không khả dụng trên nền tảng này.",
+      "waitingEyeCare": "Bật chế độ bảo vệ mắt để độ sáng tự động có hiệu lực.",
+      "privacyNote": "Lấy mẫu mỗi 1.5 giây. Pixel chỉ được phân tích trong bộ nhớ; không lưu hay tải lên ảnh chụp màn hình nào.",
+      "about": "Giới thiệu độ sáng thông minh",
+      "appliesToAll": "Áp dụng cho mọi chế độ bảo vệ mắt.",
+      "rangeNote": "Điều chỉnh giới hạn trên và dưới của độ sáng trong Cài đặt.",
+      "sampleFailed": "Lấy mẫu thất bại",
+      "grantPermission": "Cấp quyền ghi màn hình"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "phút",
     "sunsetHint": "Quá trình chuyển dần sang cài đặt sẵn ban đêm bắt đầu {{minutes}} phút trước khi mặt trời lặn.",
     "invalidLocation": "Nhập tọa độ hợp lệ (vĩ độ -90–90, kinh độ -180–180).",
+    "fieldRequired": "{{field}} là bắt buộc.",
     "locationSaved": "Đã lưu vị trí",
     "useCurrentLocation": "Dùng vị trí hiện tại",
     "openLocationSettings": "Mở Cài đặt…"
@@ -462,7 +477,13 @@
     "updateChecking": "Đang kiểm tra…",
     "updateInStore": "Cập nhật trong App Store",
     "updateUnavailable": "Thông tin cập nhật chưa có.",
-    "upToDate": "Bạn đang dùng phiên bản mới nhất"
+    "upToDate": "Bạn đang dùng phiên bản mới nhất",
+    "smartBrightnessHint": "Chỉ độ sáng được điều chỉnh. Nhiệt độ màu, RGB, độ tương phản và các thông số bảo vệ mắt khác giữ nguyên.",
+    "smartBrightnessMin": "Độ sáng tối thiểu",
+    "smartBrightnessMax": "Độ sáng tối đa",
+    "smartBrightnessRangeHint": "Độ sáng thông minh không bao giờ vượt quá độ sáng của chế độ hiện tại; các giới hạn này thu hẹp phạm vi hơn nữa.",
+    "smartBrightnessStrength": "Cường độ điều chỉnh",
+    "smartBrightnessStrengthHint": "0 là không điều chỉnh, 5 là cân bằng mặc định, 10 là mạnh nhất."
   },
   "shortcutActions": {
     "toggle_eye_care": "Bật/tắt chăm sóc mắt",

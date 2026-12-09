@@ -1,0 +1,3 @@
+- [run-codegraph-index-after-changes](run-codegraph-index-after-changes.md) — 代码变更并编译通过后执行 `codegraph index --force` 的时机与原因
+- [app-store-only-distribution](app-store-only-distribution.md) — 仅通过 Apple App Store 分发 macOS + iPad，不自更新、不走 DMG 渠道
+- [commit-directly-on-master](commit-directly-on-master.md) — 不建功能分支，直接提交到 master

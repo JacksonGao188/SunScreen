@@ -200,7 +200,21 @@
     "systemPresetNote": "Les préréglages intégrés sont pensés pour des cas courants ; dupliquez-en un pour le personnaliser.",
     "nameRequired": "Saisissez un nom de préréglage",
     "savedToast": "Préréglage « {{name}} » enregistré",
-    "copyName": "{{name}} (copie)"
+    "copyName": "{{name}} (copie)",
+    "smartBrightness": {
+      "title": "Luminosité intelligente",
+      "description": "Combine la luminosité moyenne, la part de zones claires et de reflets, et le contraste pour ajuster doucement la luminosité du mode actuel.",
+      "openSettings": "Ouvrir Réglages Système",
+      "permissionDenied": "Autorisation refusée. Activez l'enregistrement d'écran pour SunScreen dans Réglages Système.",
+      "unsupported": "La luminosité intelligente n'est pas disponible sur cette plateforme.",
+      "waitingEyeCare": "Activez le mode protection des yeux pour appliquer la luminosité automatique.",
+      "privacyNote": "Échantillonnage toutes les 1.5 secondes. Les pixels sont analysés uniquement en mémoire ; aucune capture n'est enregistrée ni envoyée.",
+      "about": "À propos de la luminosité intelligente",
+      "appliesToAll": "S'applique à tous les modes de protection des yeux.",
+      "rangeNote": "Réglez la luminosité minimale et maximale dans Réglages.",
+      "sampleFailed": "Échec de l'échantillonnage",
+      "grantPermission": "Autoriser l'enregistrement d'écran"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "min",
     "sunsetHint": "Le fondu vers le préréglage de nuit commence {{minutes}} minutes avant le coucher du soleil.",
     "invalidLocation": "Saisissez des coordonnées valides (latitude -90–90, longitude -180–180).",
+    "fieldRequired": "{{field}} est obligatoire.",
     "locationSaved": "Position enregistrée",
     "useCurrentLocation": "Utiliser la position actuelle",
     "openLocationSettings": "Ouvrir les réglages…"
@@ -462,7 +477,13 @@
     "updateChecking": "Vérification…",
     "updateInStore": "Mettre à jour dans l'App Store",
     "updateUnavailable": "Les informations de mise à jour ne sont pas encore disponibles.",
-    "upToDate": "Vous utilisez la dernière version"
+    "upToDate": "Vous utilisez la dernière version",
+    "smartBrightnessHint": "Seule la luminosité est ajustée. La température de couleur, les RGB, le contraste et les autres paramètres restent inchangés.",
+    "smartBrightnessMin": "Luminosité minimale",
+    "smartBrightnessMax": "Luminosité maximale",
+    "smartBrightnessRangeHint": "La luminosité intelligente ne dépasse jamais celle du mode actuel ; ces limites restreignent encore la plage.",
+    "smartBrightnessStrength": "Intensité du réglage",
+    "smartBrightnessStrengthHint": "0 désactive le réglage, 5 est l'équilibre par défaut, 10 est le maximum."
   },
   "shortcutActions": {
     "toggle_eye_care": "Activer/désactiver le confort visuel",

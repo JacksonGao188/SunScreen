@@ -200,7 +200,21 @@
     "systemPresetNote": "An daidaita saitunan ciki don yanayi na yau da kullum; kwafi don keɓancewa.",
     "nameRequired": "Don Allah shigar da sunan saiti",
     "savedToast": "An ajiye saitin \"{{name}}\"",
-    "copyName": "Kwafin {{name}}"
+    "copyName": "Kwafin {{name}}",
+    "smartBrightness": {
+      "title": "Haske mai wayo",
+      "description": "Yana haɗa matsakaicin haske, rabon wurare masu haske da haske mai ƙarfi, da bambancin haske don daidaita hasken yanayin yanzu a hankali.",
+      "openSettings": "Buɗe Saitunan Tsarin",
+      "permissionDenied": "Ba a ba da izini ba. Kunna Rikodin Allo ga SunScreen a Saitunan Tsarin.",
+      "unsupported": "Haske mai wayo ba ya samuwa a wannan dandali.",
+      "waitingEyeCare": "Kunna kulawar ido domin hasken atomatik ya fara aiki.",
+      "privacyNote": "Ana ɗaukar samfur kowane daƙiƙa 1.5. Ana nazarin pixels a cikin ƙwaƙwalwar ajiya kawai; ba a adana ko loda hoton allo.",
+      "about": "Game da haske mai wayo",
+      "appliesToAll": "Yana aiki ga kowane yanayin kulawar ido.",
+      "rangeNote": "Gyara ƙaramin da mafi girman haske a Saituna.",
+      "sampleFailed": "Samfurin ya kasa",
+      "grantPermission": "Ba da izinin rikodin allo"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "minti",
     "sunsetHint": "Canji zuwa saitin dare yana farawa minti {{minutes}} kafin faɗuwar rana.",
     "invalidLocation": "Shigar da ingantaccen ma'aunin wuri (latitude -90–90, longitude -180–180).",
+    "fieldRequired": "Ana bukatar {{field}}.",
     "locationSaved": "An ajiye wuri",
     "useCurrentLocation": "Yi amfani da wurin yanzu",
     "openLocationSettings": "Buɗe Saituna…"
@@ -462,7 +477,13 @@
     "updateChecking": "Ana dubawa…",
     "updateInStore": "Sabunta a App Store",
     "updateUnavailable": "Bayanin sabuntawa bai samu ba tukuna.",
-    "upToDate": "Kana kan sabon sigar"
+    "upToDate": "Kana kan sabon sigar",
+    "smartBrightnessHint": "Haske ne kawai ake daidaitawa. Yanayin launi, RGB, bambancin haske da sauran saitunan kulawar ido ba sa canzawa.",
+    "smartBrightnessMin": "Ƙaramin haske",
+    "smartBrightnessMax": "Mafi girman haske",
+    "smartBrightnessRangeHint": "Haske mai wayo ba ya wuce hasken yanayin yanzu; waɗannan iyakoki suna ƙara taƙaita kewayon.",
+    "smartBrightnessStrength": "Ƙarfin daidaitawa",
+    "smartBrightnessStrengthHint": "0 ba daidaitawa, 5 shine daidaiton tsoho, 10 shine mafi ƙarfi."
   },
   "shortcutActions": {
     "toggle_eye_care": "Kunna/kashe kula da idanu",

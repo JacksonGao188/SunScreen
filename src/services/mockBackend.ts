@@ -105,6 +105,29 @@ export async function mockInvoke<T>(
     case "get_displays":
       return MOCK_DISPLAYS as T;
 
+    case "sample_screen": {
+      // Browser preview: synthesize plausible content so the whole smart
+      // brightness flow can be exercised without touching a real display.
+      const seconds = Date.now() / 1000;
+      const whiteRatio = 0.28 + 0.22 * Math.abs(Math.sin(seconds / 24));
+      const blackRatio = 0.18 + 0.14 * Math.abs(Math.cos(seconds / 31));
+      return {
+        whiteRatio,
+        blackRatio,
+        meanLuminance: Math.min(1, 0.3 + whiteRatio - blackRatio),
+        highlightRatio: Math.max(0, whiteRatio - 0.25) * 0.8,
+        contrast: Math.min(1, Math.abs(whiteRatio - blackRatio) + 0.1),
+        sampleCount: 16000,
+      } as T;
+    }
+
+    case "check_screen_capture_permission":
+    case "request_screen_capture_permission":
+      return true as T;
+
+    case "open_screen_capture_settings":
+      return undefined as T;
+
     case "get_display_capabilities": {
       const display = MOCK_DISPLAYS.find((d) => d.id === arg<string>("displayId"));
       if (!display) fail("DEVICE_NOT_FOUND", "The selected display is not connected.");
@@ -157,6 +180,20 @@ export async function mockInvoke<T>(
         updatedAt: now(),
       };
       save();
+      return undefined as T;
+    }
+
+    case "apply_display_brightness": {
+      const config = clampConfig(arg<ColorConfig>("config"));
+      const display = MOCK_DISPLAYS.find(
+        (item) => item.platformId === arg<string>("platformId"),
+      );
+      if (!display) {
+        fail("DEVICE_NOT_FOUND", "The selected display is not connected.");
+      }
+      // Transient only: touch neither saved settings nor recovery rows. No
+      // `save()` here because transitions may update many times per second.
+      db.applied[display.id] = config;
       return undefined as T;
     }
 
@@ -320,6 +357,7 @@ export async function mockInvoke<T>(
         databasePath: `localStorage://${STORAGE_KEY}`,
         localOnly: true,
         supportsLocation: false,
+        supportsScreenSampling: true,
       } as T;
 
     case "log_usage": {
