@@ -84,6 +84,10 @@ interface SettingsStore {
   auto: AutoSettings;
   shortcuts: ShortcutDef[];
   usageRecording: boolean;
+  smartBrightness: boolean;
+  smartBrightnessStrength: number;
+  smartBrightnessMin: number;
+  smartBrightnessMax: number;
   loaded: boolean;
   error: AppErrorShape | null;
   load: () => Promise<void>;
@@ -97,6 +101,9 @@ interface SettingsStore {
   setAuto: (patch: Partial<AutoSettings>) => Promise<void>;
   setShortcuts: (shortcuts: ShortcutDef[]) => Promise<void>;
   setUsageRecording: (value: boolean) => Promise<void>;
+  setSmartBrightness: (value: boolean) => Promise<void>;
+  setSmartBrightnessStrength: (value: number) => Promise<void>;
+  setSmartBrightnessRange: (min: number, max: number) => Promise<void>;
   clearError: () => void;
 }
 
@@ -136,6 +143,10 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
   auto: { ...DEFAULT_SETTINGS.auto },
   shortcuts: DEFAULT_SHORTCUTS,
   usageRecording: true,
+  smartBrightness: DEFAULT_SETTINGS.smartBrightness,
+  smartBrightnessStrength: DEFAULT_SETTINGS.smartBrightnessStrength,
+  smartBrightnessMin: DEFAULT_SETTINGS.smartBrightnessMin,
+  smartBrightnessMax: DEFAULT_SETTINGS.smartBrightnessMax,
   loaded: false,
   error: null,
 
@@ -181,6 +192,42 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
         dayPresetId: raw.auto_day_preset || "sys-day",
         nightPresetId: raw.auto_night_preset || "sys-sleep",
       };
+      const smartStrength = Math.min(
+        10,
+        Math.max(
+          0,
+          Math.round(
+            parseNumber(
+              raw.smart_brightness_strength,
+              DEFAULT_SETTINGS.smartBrightnessStrength,
+            ),
+          ),
+        ),
+      );
+      const smartMin = Math.min(
+        100,
+        Math.max(
+          0,
+          Math.round(
+            parseNumber(
+              raw.smart_brightness_min,
+              DEFAULT_SETTINGS.smartBrightnessMin,
+            ),
+          ),
+        ),
+      );
+      const smartMax = Math.min(
+        100,
+        Math.max(
+          0,
+          Math.round(
+            parseNumber(
+              raw.smart_brightness_max,
+              DEFAULT_SETTINGS.smartBrightnessMax,
+            ),
+          ),
+        ),
+      );
       const startAtLogin = parseBool(raw.start_at_login, false);
       const shortcuts = parseShortcuts(raw.shortcuts);
       if (shortcutsNeedUpgrade(raw.shortcuts)) {
@@ -198,6 +245,13 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
         auto,
         shortcuts,
         usageRecording: parseBool(raw.usage_recording, true),
+        smartBrightness: parseBool(
+          raw.smart_brightness,
+          DEFAULT_SETTINGS.smartBrightness,
+        ),
+        smartBrightnessStrength: smartStrength,
+        smartBrightnessMin: Math.min(smartMin, smartMax),
+        smartBrightnessMax: Math.max(smartMin, smartMax),
         loaded: true,
       });
       void syncAutostart(startAtLogin);
@@ -288,6 +342,32 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
   setUsageRecording: async (value) => {
     set({ usageRecording: value });
     await persist("usage_recording", value ? "true" : "false");
+  },
+
+  setSmartBrightness: async (value) => {
+    set({ smartBrightness: value });
+    await persist("smart_brightness", value ? "true" : "false");
+  },
+
+  setSmartBrightnessStrength: async (value) => {
+    const smartBrightnessStrength = Math.min(
+      10,
+      Math.max(0, Math.round(value)),
+    );
+    set({ smartBrightnessStrength });
+    await persist("smart_brightness_strength", String(smartBrightnessStrength));
+  },
+
+  setSmartBrightnessRange: async (min, max) => {
+    const low = Math.min(100, Math.max(0, Math.round(min)));
+    const high = Math.min(100, Math.max(0, Math.round(max)));
+    const smartBrightnessMin = Math.min(low, high);
+    const smartBrightnessMax = Math.max(low, high);
+    set({ smartBrightnessMin, smartBrightnessMax });
+    await Promise.all([
+      persist("smart_brightness_min", String(smartBrightnessMin)),
+      persist("smart_brightness_max", String(smartBrightnessMax)),
+    ]);
   },
 
   clearError: () => set({ error: null }),

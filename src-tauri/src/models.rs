@@ -150,6 +150,25 @@ impl DisplayCapabilities {
     }
 }
 
+/// Aggregate light/dark statistics for a display capture.
+///
+/// Ratios are in `0..=1`; no pixel data is retained after sampling.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ScreenSample {
+    /// Weighted white / light-area ratio.
+    pub white_ratio: f64,
+    /// Weighted black / dark-area ratio.
+    pub black_ratio: f64,
+    /// Mean perceptual luminance, 0..=1.
+    pub mean_luminance: f64,
+    /// Fraction of pixels at or above highlight luminance.
+    pub highlight_ratio: f64,
+    /// RMS contrast normalised to 0..=1 (std-dev × 2).
+    pub contrast: f64,
+    pub sample_count: u32,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DisplayInfo {
@@ -279,6 +298,8 @@ pub struct AppInfo {
     pub local_only: bool,
     /// True when the current build can request a system location.
     pub supports_location: bool,
+    /// True when the platform can sample screen luminance for smart brightness.
+    pub supports_screen_sampling: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

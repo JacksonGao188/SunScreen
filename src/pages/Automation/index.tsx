@@ -47,6 +47,8 @@ import { normalizeError } from "@/services/backend";
 import { locationService } from "@/services/locationService";
 import { toast } from "sonner";
 
+type LocationField = "latitude" | "longitude" | "label";
+
 function formatSolar(minutes: number | undefined): string {
   if (minutes == null) return "--:--";
   const h = Math.floor(minutes / 60) % 24;
@@ -74,6 +76,15 @@ export function AutomationPage() {
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
   const [locationLabel, setLocationLabel] = useState("");
+  const [locationErrors, setLocationErrors] = useState<
+    Partial<Record<LocationField, boolean>>
+  >({});
+
+  const clearLocationError = (field: LocationField) => {
+    setLocationErrors((current) =>
+      current[field] ? { ...current, [field]: false } : current,
+    );
+  };
 
   useEffect(() => {
     setLatitude(auto.latitude?.toString() ?? "");
@@ -154,17 +165,18 @@ export function AutomationPage() {
   };
 
   const handleSaveLocation = async () => {
-    const lat = latitude.trim() ? Number.parseFloat(latitude) : null;
-    const lon = longitude.trim() ? Number.parseFloat(longitude) : null;
-    if (lat == null && lon == null) {
-      await setAuto({ latitude: null, longitude: null, locationLabel: "" });
-      toastSuccess(t("auto.locationSaved"));
-      return;
-    }
-    if (lat == null || lon == null) {
-      toast.error(t("auto.invalidLocation"));
-      return;
-    }
+    const latText = latitude.trim();
+    const lonText = longitude.trim();
+    const label = locationLabel.trim();
+    const errors = {
+      latitude: !latText,
+      longitude: !lonText,
+      label: !label,
+    };
+    setLocationErrors(errors);
+    if (errors.latitude || errors.longitude || errors.label) return;
+    const lat = Number.parseFloat(latText);
+    const lon = Number.parseFloat(lonText);
     if (
       !Number.isFinite(lat) ||
       !Number.isFinite(lon) ||
@@ -176,7 +188,8 @@ export function AutomationPage() {
       toast.error(t("auto.invalidLocation"));
       return;
     }
-    await setAuto({ latitude: lat, longitude: lon, locationLabel });
+    setLocationErrors({});
+    await setAuto({ latitude: lat, longitude: lon, locationLabel: label });
     toastSuccess(t("auto.locationSaved"));
   };
 
@@ -191,6 +204,7 @@ export function AutomationPage() {
       setLatitude(latText);
       setLongitude(lonText);
       setLocationLabel(nextLabel);
+      setLocationErrors({});
       await setAuto({
         latitude: location.latitude,
         longitude: location.longitude,
@@ -448,28 +462,56 @@ export function AutomationPage() {
                 <div className="space-y-1">
                   <Label htmlFor="lat" className="text-[10.5px] text-muted-foreground">
                     {t("auto.latitude")}
+                    <span className="ml-0.5 text-red-400/80">*</span>
                   </Label>
                   <Input
                     id="lat"
                     inputMode="decimal"
                     value={latitude}
-                    onChange={(event) => setLatitude(event.target.value)}
+                    aria-invalid={locationErrors.latitude || undefined}
+                    onChange={(event) => {
+                      setLatitude(event.target.value);
+                      clearLocationError("latitude");
+                    }}
                     placeholder="30.2741"
-                    className="h-8 rounded-lg font-mono text-[12px]"
+                    className={cn(
+                      "h-8 rounded-lg font-mono text-[12px]",
+                      locationErrors.latitude &&
+                        "border-red-400/50 focus-visible:border-red-400/60 focus-visible:ring-red-400/15",
+                    )}
                   />
+                  {locationErrors.latitude ? (
+                    <p className="text-[10px] leading-none text-red-300">
+                      {t("auto.fieldRequired", { field: t("auto.latitude") })}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="space-y-1">
                   <Label htmlFor="lon" className="text-[10.5px] text-muted-foreground">
                     {t("auto.longitude")}
+                    <span className="ml-0.5 text-red-400/80">*</span>
                   </Label>
                   <Input
                     id="lon"
                     inputMode="decimal"
                     value={longitude}
-                    onChange={(event) => setLongitude(event.target.value)}
+                    aria-invalid={locationErrors.longitude || undefined}
+                    onChange={(event) => {
+                      setLongitude(event.target.value);
+                      clearLocationError("longitude");
+                    }}
                     placeholder="120.1551"
-                    className="h-8 rounded-lg font-mono text-[12px]"
+                    className={cn(
+                      "h-8 rounded-lg font-mono text-[12px]",
+                      locationErrors.longitude &&
+                        "border-red-400/50 focus-visible:border-red-400/60 focus-visible:ring-red-400/15",
+                    )}
                   />
+                  {locationErrors.longitude ? (
+                    <p className="text-[10px] leading-none text-red-300">
+                      {t("auto.fieldRequired", { field: t("auto.longitude") })}
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <div className="space-y-1">
@@ -478,14 +520,28 @@ export function AutomationPage() {
                   className="text-[10.5px] text-muted-foreground"
                 >
                   {t("auto.locationLabel")}
+                  <span className="ml-0.5 text-red-400/80">*</span>
                 </Label>
                 <Input
                   id="location-label"
                   value={locationLabel}
-                  onChange={(event) => setLocationLabel(event.target.value)}
+                  aria-invalid={locationErrors.label || undefined}
+                  onChange={(event) => {
+                    setLocationLabel(event.target.value);
+                    clearLocationError("label");
+                  }}
                   placeholder={t("auto.locationLabelPlaceholder")}
-                  className="h-8 rounded-lg text-[12px]"
+                  className={cn(
+                    "h-8 rounded-lg text-[12px]",
+                    locationErrors.label &&
+                      "border-red-400/50 focus-visible:border-red-400/60 focus-visible:ring-red-400/15",
+                  )}
                 />
+                {locationErrors.label ? (
+                  <p className="text-[10px] leading-none text-red-300">
+                    {t("auto.fieldRequired", { field: t("auto.locationLabel") })}
+                  </p>
+                ) : null}
               </div>
               <div className="flex items-center justify-between gap-2">
                 <p className="text-[10px] leading-relaxed text-muted-foreground/70">

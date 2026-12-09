@@ -200,7 +200,21 @@
     "systemPresetNote": "الإعدادات المدمجة مضبوطة لسيناريوهات شائعة؛ كرّرها لتخصيصها.",
     "nameRequired": "يرجى إدخال اسم للإعداد المسبق",
     "savedToast": "تم حفظ الإعداد «{{name}}»",
-    "copyName": "{{name}} نسخة"
+    "copyName": "{{name}} نسخة",
+    "smartBrightness": {
+      "title": "السطوع الذكي",
+      "description": "يجمع متوسط السطوع ونسبة المناطق الفاتحة واللمعان والتباين، ثم يضبط سطوع الوضع الحالي بلطف.",
+      "openSettings": "فتح إعدادات النظام",
+      "permissionDenied": "لم يُمنح الإذن. فعّل «تسجيل الشاشة» لـ SunScreen في إعدادات النظام.",
+      "unsupported": "السطوع الذكي غير متاح على هذه المنصة.",
+      "waitingEyeCare": "شغّل العناية بالعين ليطبَّق السطوع التلقائي.",
+      "privacyNote": "تُؤخذ عينة كل 1.5 ثوانٍ. تُحلَّل البكسلات في الذاكرة فقط، ولا تُحفظ أي لقطة شاشة أو تُرفع.",
+      "about": "حول السطوع الذكي",
+      "appliesToAll": "يُطبَّق على جميع أوضاع العناية بالعين.",
+      "rangeNote": "يمكنك ضبط الحد الأدنى والأعلى للسطوع من الإعدادات.",
+      "sampleFailed": "فشل أخذ العينة",
+      "grantPermission": "منح إذن تسجيل الشاشة"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "دقيقة",
     "sunsetHint": "يبدأ التلاشي إلى إعداد الليل قبل الغروب بـ{{minutes}} دقيقة.",
     "invalidLocation": "أدخل إحداثيات صالحة (خط العرض -90–90، خط الطول -180–180).",
+    "fieldRequired": "حقل {{field}} مطلوب.",
     "locationSaved": "تم حفظ الموقع",
     "useCurrentLocation": "استخدام الموقع الحالي",
     "openLocationSettings": "فتح الإعدادات…"
@@ -462,7 +477,13 @@
     "updateChecking": "جارٍ التحقق…",
     "updateInStore": "التحديث من App Store",
     "updateUnavailable": "معلومات التحديث غير متاحة بعد.",
-    "upToDate": "أنت تستخدم أحدث إصدار"
+    "upToDate": "أنت تستخدم أحدث إصدار",
+    "smartBrightnessHint": "يُعدَّل السطوع فقط؛ تبقى حرارة اللون وRGB والتباين وبقية إعدادات العناية بالعين دون تغيير.",
+    "smartBrightnessMin": "الحد الأدنى للسطوع",
+    "smartBrightnessMax": "الحد الأعلى للسطوع",
+    "smartBrightnessRangeHint": "لا يتجاوز السطوع الذكي سطوع الوضع الحالي؛ وهذه الحدود تضيّق النطاق أكثر.",
+    "smartBrightnessStrength": "قوة التعديل",
+    "smartBrightnessStrengthHint": "0 يعطّل التعديل، و5 هو التوازن الافتراضي، و10 هو الأقوى."
   },
   "shortcutActions": {
     "toggle_eye_care": "تبديل العناية بالعين",

@@ -151,6 +151,31 @@ export interface AppInfo {
   databasePath: string;
   localOnly: boolean;
   supportsLocation: boolean;
+  supportsScreenSampling: boolean;
+}
+
+/**
+ * Aggregate light/dark statistics from a downscaled display capture.
+ * Ratios are 0..1. No pixel data leaves the Rust core.
+ */
+export interface ScreenSample {
+  whiteRatio: number;
+  blackRatio: number;
+  meanLuminance: number;
+  highlightRatio: number;
+  contrast: number;
+  sampleCount: number;
+}
+
+export interface SmartBrightnessMetrics {
+  displayId: string;
+  whiteRatio: number;
+  blackRatio: number;
+  baseBrightness: number;
+  targetBrightness: number;
+  appliedBrightness: number;
+  score: number;
+  updatedAt: number;
 }
 
 export interface RecoveryState {
@@ -295,6 +320,10 @@ export interface SettingsSnapshot {
   auto: AutoSettings;
   shortcuts: ShortcutDef[];
   usageRecording: boolean;
+  smartBrightness: boolean;
+  smartBrightnessStrength: number;
+  smartBrightnessMin: number;
+  smartBrightnessMax: number;
 }
 
 export const DEFAULT_SETTINGS: SettingsSnapshot = {
@@ -318,6 +347,10 @@ export const DEFAULT_SETTINGS: SettingsSnapshot = {
   },
   shortcuts: DEFAULT_SHORTCUTS,
   usageRecording: true,
+  smartBrightness: false,
+  smartBrightnessStrength: 5,
+  smartBrightnessMin: 0,
+  smartBrightnessMax: 100,
 };
 
 export function isSameConfig(a: ColorConfig, b: ColorConfig): boolean {

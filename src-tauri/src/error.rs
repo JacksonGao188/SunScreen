@@ -48,6 +48,10 @@ impl AppError {
         Self::new(codes::SYSTEM_API_ERROR, message)
     }
 
+    pub fn permission_denied(message: impl Into<String>) -> Self {
+        Self::new(codes::PERMISSION_DENIED, message)
+    }
+
     pub fn restore(message: impl Into<String>) -> Self {
         Self::new(codes::RESTORE_FAILED, message)
     }

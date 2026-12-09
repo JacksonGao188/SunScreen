@@ -25,6 +25,7 @@ import { GammaSlider } from "@/components/controls/GammaSlider";
 import { SliderRow } from "@/components/controls/SliderRow";
 import { CapabilityBadges } from "./CapabilityBadges";
 import { displaySupportsControl } from "@/lib/display";
+import { useEffectiveBrightness } from "@/hooks/useEffectiveBrightness";
 import { StatusIndicator } from "@/components/common/StatusIndicator";
 import { cn } from "@/lib/utils";
 
@@ -58,6 +59,10 @@ export function DisplayCard({
   const Icon = display.displayType === "builtin" ? Laptop : Monitor;
   const controlAvailable = displaySupportsControl(display.capabilities);
   const filterActive = enabled && controlAvailable;
+  const effectiveBrightness = useEffectiveBrightness(
+    display.id,
+    config.brightness,
+  );
 
   const typeLabel =
     display.displayType === "builtin"
@@ -158,7 +163,7 @@ export function DisplayCard({
 
         <div className="mt-5 space-y-4">
           <BrightnessSlider
-            value={config.brightness}
+            value={effectiveBrightness}
             onChange={(brightness) => onChange({ brightness })}
             disabled={brightnessDisabled}
           />

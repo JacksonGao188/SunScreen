@@ -240,4 +240,8 @@ export const DEFAULT_SETTINGS_MAP: Record<string, string> = {
   reminder_fullscreen: "false",
   shortcuts: JSON.stringify(DEFAULT_SHORTCUTS),
   usage_recording: "true",
+  smart_brightness: "false",
+  smart_brightness_strength: "5",
+  smart_brightness_min: "0",
+  smart_brightness_max: "100",
 };

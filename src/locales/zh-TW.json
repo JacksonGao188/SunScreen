@@ -200,7 +200,21 @@
     "systemPresetNote": "內建預設基於標準情境調校，可隨時複製修改。",
     "nameRequired": "請填寫預設名稱",
     "savedToast": "預設「{{name}}」已儲存",
-    "copyName": "{{name}} 副本"
+    "copyName": "{{name}} 副本",
+    "smartBrightness": {
+      "title": "智慧亮度",
+      "description": "綜合畫面平均亮度、淺色與高光區域佔比以及對比度，溫和地微調目前模式的亮度。",
+      "openSettings": "開啟系統設定",
+      "permissionDenied": "未取得權限。請在系統設定的「隱私權與安全性」中為晴幕開啟「螢幕錄製」。",
+      "unsupported": "目前平台暫不支援智慧亮度。",
+      "waitingEyeCare": "開啟護眼模式後，自動亮度才會生效。",
+      "privacyNote": "每 1.5 秒取樣一次，僅在本機記憶體中統計明暗比例，不儲存或上傳任何畫面。",
+      "about": "瞭解智慧亮度",
+      "appliesToAll": "對所有護眼模式生效。",
+      "rangeNote": "可在設定中調整亮度上下限。",
+      "sampleFailed": "取樣失敗",
+      "grantPermission": "授予螢幕錄製權限"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "分鐘",
     "sunsetHint": "日落前 {{minutes}} 分鐘開始漸變為夜間預設。",
     "invalidLocation": "請填寫有效的經緯度（緯度 -90～90，經度 -180～180）。",
+    "fieldRequired": "{{field}}為必填項。",
     "locationSaved": "位置已儲存",
     "useCurrentLocation": "使用目前位置",
     "openLocationSettings": "打開設定…"
@@ -462,7 +477,13 @@
     "updateChecking": "正在檢查…",
     "updateInStore": "前往 App Store 更新",
     "updateUnavailable": "暫時無法取得更新資訊。",
-    "upToDate": "已是最新版本"
+    "upToDate": "已是最新版本",
+    "smartBrightnessHint": "只調整亮度；色溫、RGB、對比度等其他護眼參數保持不變。",
+    "smartBrightnessMin": "最低亮度",
+    "smartBrightnessMax": "最高亮度",
+    "smartBrightnessRangeHint": "智慧亮度不會超過目前模式的亮度；上下限用於進一步收窄調整範圍。",
+    "smartBrightnessStrength": "調節力度",
+    "smartBrightnessStrengthHint": "0 為不調節，5 為預設平衡，10 為最強。"
   },
   "shortcutActions": {
     "toggle_eye_care": "開啟 / 關閉護眼",

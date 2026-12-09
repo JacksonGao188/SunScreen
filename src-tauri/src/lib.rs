@@ -6,6 +6,8 @@ mod i18n;
 mod menu;
 mod models;
 mod platform;
+#[cfg(target_os = "macos")]
+mod screen;
 mod state;
 mod storage;
 mod tray;
@@ -168,6 +170,11 @@ pub fn run() {
             commands::display::reset_all_displays,
             commands::display::get_display_settings,
             commands::display::get_recovery_states,
+            commands::display::check_screen_capture_permission,
+            commands::display::request_screen_capture_permission,
+            commands::display::open_screen_capture_settings,
+            commands::display::sample_screen,
+            commands::display::apply_display_brightness,
             commands::presets::list_presets,
             commands::presets::create_preset,
             commands::presets::update_preset,

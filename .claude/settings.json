@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__codegraph__*",
+      "Bash(codegraph index --force)",
+      "Bash(codegraph status)",
+      "Bash(codegraph sync)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "codegraph prompt-hook"
+          }
+        ]
+      }
+    ]
+  }
+}

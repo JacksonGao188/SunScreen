@@ -200,7 +200,21 @@
     "systemPresetNote": "Los preajustes integrados están pensados para casos habituales; duplica uno para personalizarlo.",
     "nameRequired": "Introduce un nombre para el preajuste",
     "savedToast": "Preajuste «{{name}}» guardado",
-    "copyName": "{{name}} copia"
+    "copyName": "{{name}} copia",
+    "smartBrightness": {
+      "title": "Brillo inteligente",
+      "description": "Combina el brillo medio, la proporción de zonas claras y brillos, y el contraste para ajustar suavemente el brillo del modo actual.",
+      "openSettings": "Abrir Ajustes del Sistema",
+      "permissionDenied": "No se concedió el permiso. Activa Grabación de pantalla para SunScreen en Ajustes del Sistema.",
+      "unsupported": "El brillo inteligente no está disponible en esta plataforma.",
+      "waitingEyeCare": "Activa el cuidado visual para que se aplique el brillo automático.",
+      "privacyNote": "Se muestrea cada 1.5 segundos. Los píxeles se analizan solo en memoria; no se guarda ni se sube ninguna captura.",
+      "about": "Acerca del brillo inteligente",
+      "appliesToAll": "Se aplica a todos los modos de cuidado visual.",
+      "rangeNote": "Ajusta el brillo mínimo y máximo en Ajustes.",
+      "sampleFailed": "Error de muestreo",
+      "grantPermission": "Conceder permiso de grabación de pantalla"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "min",
     "sunsetHint": "El fundido al preajuste de noche comienza {{minutes}} minutos antes del atardecer.",
     "invalidLocation": "Introduce coordenadas válidas (latitud -90–90, longitud -180–180).",
+    "fieldRequired": "{{field}} es obligatorio.",
     "locationSaved": "Ubicación guardada",
     "useCurrentLocation": "Usar ubicación actual",
     "openLocationSettings": "Abrir ajustes…"
@@ -462,7 +477,13 @@
     "updateChecking": "Comprobando…",
     "updateInStore": "Actualizar en el App Store",
     "updateUnavailable": "La información de actualización aún no está disponible.",
-    "upToDate": "Estás en la última versión"
+    "upToDate": "Estás en la última versión",
+    "smartBrightnessHint": "Solo se ajusta el brillo. La temperatura de color, RGB, el contraste y los demás parámetros visuales no cambian.",
+    "smartBrightnessMin": "Brillo mínimo",
+    "smartBrightnessMax": "Brillo máximo",
+    "smartBrightnessRangeHint": "El brillo inteligente nunca supera el brillo del modo actual; estos límites reducen aún más el rango.",
+    "smartBrightnessStrength": "Intensidad del ajuste",
+    "smartBrightnessStrengthHint": "0 desactiva el ajuste, 5 es el equilibrio predeterminado y 10 la intensidad máxima."
   },
   "shortcutActions": {
     "toggle_eye_care": "Alternar cuidado visual",

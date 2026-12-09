@@ -200,7 +200,21 @@
     "systemPresetNote": "Integrierte Voreinstellungen sind für gängige Szenarien abgestimmt; duplizieren Sie sie zum Anpassen.",
     "nameRequired": "Bitte geben Sie einen Namen für die Voreinstellung ein",
     "savedToast": "Voreinstellung „{{name}}“ gespeichert",
-    "copyName": "{{name}} Kopie"
+    "copyName": "{{name}} Kopie",
+    "smartBrightness": {
+      "title": "Intelligente Helligkeit",
+      "description": "Kombiniert mittlere Helligkeit, Anteil heller Flächen und Lichter sowie Kontrast und passt die Helligkeit des aktuellen Modus sanft an.",
+      "openSettings": "Systemeinstellungen öffnen",
+      "permissionDenied": "Berechtigung nicht erteilt. Aktiviere die Bildschirmaufnahme für SunScreen in den Systemeinstellungen.",
+      "unsupported": "Intelligente Helligkeit ist auf dieser Plattform nicht verfügbar.",
+      "waitingEyeCare": "Aktiviere den Augenschutz, damit die automatische Helligkeit wirkt.",
+      "privacyNote": "Messung alle 1.5 Sekunden. Pixel werden nur im Arbeitsspeicher analysiert; es wird kein Screenshot gespeichert oder hochgeladen.",
+      "about": "Über intelligente Helligkeit",
+      "appliesToAll": "Gilt für alle Augenschutz-Modi.",
+      "rangeNote": "Untere und obere Helligkeitsgrenze in den Einstellungen anpassen.",
+      "sampleFailed": "Messung fehlgeschlagen",
+      "grantPermission": "Bildschirmaufnahme erlauben"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "Min.",
     "sunsetHint": "Die Überblendung zur Nacht-Voreinstellung beginnt {{minutes}} Minuten vor Sonnenuntergang.",
     "invalidLocation": "Geben Sie gültige Koordinaten ein (Breitengrad -90–90, Längengrad -180–180).",
+    "fieldRequired": "{{field}} ist erforderlich.",
     "locationSaved": "Standort gespeichert",
     "useCurrentLocation": "Aktuellen Standort verwenden",
     "openLocationSettings": "Einstellungen öffnen…"
@@ -462,7 +477,13 @@
     "updateChecking": "Wird geprüft…",
     "updateInStore": "Im App Store aktualisieren",
     "updateUnavailable": "Update-Informationen sind noch nicht verfügbar.",
-    "upToDate": "Sie verwenden die neueste Version"
+    "upToDate": "Sie verwenden die neueste Version",
+    "smartBrightnessHint": "Nur die Helligkeit wird angepasst. Farbtemperatur, RGB, Kontrast und andere Augenschutz-Parameter bleiben unverändert.",
+    "smartBrightnessMin": "Minimale Helligkeit",
+    "smartBrightnessMax": "Maximale Helligkeit",
+    "smartBrightnessRangeHint": "Intelligente Helligkeit überschreitet nie die Helligkeit des aktuellen Modus; diese Grenzen schränken den Bereich weiter ein.",
+    "smartBrightnessStrength": "Anpassungsstärke",
+    "smartBrightnessStrengthHint": "0 deaktiviert die Anpassung, 5 ist der Standardausgleich, 10 ist am stärksten."
   },
   "shortcutActions": {
     "toggle_eye_care": "Augenschutz umschalten",

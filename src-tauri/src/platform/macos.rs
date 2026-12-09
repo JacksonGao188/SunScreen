@@ -8,16 +8,23 @@
 
 use std::collections::HashMap;
 use std::ffi::c_void;
+use std::sync::mpsc;
 use std::sync::{Mutex, OnceLock};
+use std::time::Duration;
 
+use block2::RcBlock;
+use objc2::encode::{Encode, Encoding};
+use objc2::msg_send;
+use objc2::runtime::{AnyClass, AnyObject};
 use tauri::{AppHandle, Emitter};
 
 use crate::color::build_transfer_tables;
 use crate::display::DisplayAdapter;
 use crate::error::{AppError, AppResult};
 use crate::models::{
-    ColorConfig, DisplayCapabilities, DisplayInfo, Resolution,
+    ColorConfig, DisplayCapabilities, DisplayInfo, Resolution, ScreenSample,
 };
+use crate::screen::analyze_bgra8;
 
 const SIDECAR_VENDOR: u32 = 0x6161_706C;
 const SIDECAR_MODEL: u32 = 0x6950_6164;
@@ -92,6 +99,14 @@ mod ffi {
             user_info: *mut c_void,
         ) -> CGError;
         pub fn CGDisplayRestoreColorSyncSettings();
+        pub fn CGPreflightScreenCaptureAccess() -> bool;
+        pub fn CGRequestScreenCaptureAccess() -> bool;
+        pub fn CGImageGetWidth(image: *mut c_void) -> usize;
+        pub fn CGImageGetHeight(image: *mut c_void) -> usize;
+        pub fn CGImageGetBytesPerRow(image: *mut c_void) -> usize;
+        pub fn CGImageGetBitsPerPixel(image: *mut c_void) -> usize;
+        pub fn CGImageGetDataProvider(image: *mut c_void) -> *mut c_void;
+        pub fn CGDataProviderCopyData(provider: *mut c_void) -> *mut c_void;
     }
 
     pub type CFStringRef = *const c_void;
@@ -110,11 +125,19 @@ mod ffi {
             url_string: CFStringRef,
             base_url: CFURLRef,
         ) -> CFURLRef;
+        pub fn CFDataGetLength(data: *const c_void) -> isize;
+        pub fn CFDataGetBytePtr(data: *const c_void) -> *const u8;
     }
 
     #[link(name = "CoreServices", kind = "framework")]
     extern "C" {
         pub fn LSOpenCFURLRef(url: CFURLRef, launched_url: *mut CFURLRef) -> i32;
+    }
+
+    // Loaded lazily so the app still starts on macOS versions that predate
+    // ScreenCaptureKit (the framework is not strongly linked).
+    extern "C" {
+        pub fn dlopen(path: *const std::os::raw::c_char, mode: i32) -> *mut c_void;
     }
 }
 
@@ -155,6 +178,262 @@ pub fn open_url(url: &str) -> AppResult<()> {
     }
 
     Ok(())
+}
+
+/// A raw Objective-C/CF object pointer that can be passed through blocks.
+///
+/// A transparent wrapper is needed because `objc2` 0.6 no longer implements
+/// `Encode` for raw pointers.
+#[repr(transparent)]
+#[derive(Clone, Copy)]
+struct ObjPtr(*mut c_void);
+
+// SAFETY: transparent over a pointer, encoded as a generic C pointer.
+unsafe impl Encode for ObjPtr {
+    const ENCODING: Encoding = Encoding::Object;
+}
+
+/// A CoreFoundation / raw C pointer (for example a `CGImageRef`).
+///
+/// Kept separate from [`ObjPtr`] so blocks advertise the correct signature.
+#[repr(transparent)]
+#[derive(Clone, Copy)]
+struct CFPtr(*mut c_void);
+
+// SAFETY: transparent over a pointer, encoded as a generic C pointer.
+unsafe impl Encode for CFPtr {
+    const ENCODING: Encoding = Encoding::Pointer(&Encoding::Void);
+}
+
+fn obj_arg<T>(ptr: *const T) -> ObjPtr {
+    ObjPtr(ptr as *mut c_void)
+}
+
+/// Size of the downscaled capture, in pixels. Large enough to keep layout
+/// information, small enough to stay cheap.
+const SAMPLE_WIDTH: usize = 160;
+const SAMPLE_HEIGHT: usize = 100;
+const SAMPLE_TIMEOUT: Duration = Duration::from_secs(5);
+
+fn screen_capture_permission() -> bool {
+    unsafe { ffi::CGPreflightScreenCaptureAccess() }
+}
+
+fn request_screen_capture_permission() -> AppResult<bool> {
+    // Shows the macOS Screen Recording prompt when access has not been granted.
+    Ok(unsafe { ffi::CGRequestScreenCaptureAccess() })
+}
+
+/// Loads ScreenCaptureKit on demand.
+///
+/// The framework only exists on macOS 12.3+ and `SCScreenshotManager` only on
+/// macOS 14+, so it is loaded at runtime instead of being strongly linked: a
+/// strong link would prevent SunScreen from launching on older systems.
+fn ensure_screen_capture_kit() -> bool {
+    static LOADED: OnceLock<bool> = OnceLock::new();
+    *LOADED.get_or_init(|| unsafe {
+        let path = c"/System/Library/Frameworks/ScreenCaptureKit.framework/ScreenCaptureKit";
+        // RTLD_LAZY
+        !ffi::dlopen(path.as_ptr(), 0x1).is_null()
+    })
+}
+
+fn screen_capture_available() -> bool {
+    ensure_screen_capture_kit()
+        && AnyClass::get(c"SCShareableContent").is_some()
+        && AnyClass::get(c"SCScreenshotManager").is_some()
+}
+
+fn screen_capture_class(name: &std::ffi::CStr) -> AppResult<&'static AnyClass> {
+    AnyClass::get(name).ok_or_else(|| {
+        AppError::unsupported("ScreenCaptureKit is not available on this version of macOS.")
+    })
+}
+
+/// Samples a downscaled capture of one display through ScreenCaptureKit.
+///
+/// The capture is analyzed immediately inside the completion handler; only the
+/// aggregate [`ScreenSample`] leaves the block.
+fn sample_screen(display_id: u32) -> AppResult<ScreenSample> {
+    if !ensure_screen_capture_kit() {
+        return Err(AppError::unsupported(
+            "Smart brightness requires macOS 12.3 or later (ScreenCaptureKit).",
+        ));
+    }
+    if !screen_capture_permission() {
+        return Err(AppError::permission_denied(
+            "Screen Recording permission is required to sample screen brightness.",
+        ));
+    }
+
+    objc2::rc::autoreleasepool(|_| unsafe {
+        let content_class = screen_capture_class(c"SCShareableContent")?;
+
+        // 1. Resolve the SCDisplay for this CGDirectDisplayID. The completion
+        //    block hands back autoreleased objects, so retain the display and
+        //    pass a +1 pointer out through the channel.
+        let (tx, rx) = mpsc::channel::<Result<usize, String>>();
+        let block = RcBlock::new(move |content: ObjPtr, error: ObjPtr| {
+            let result = (|| -> Result<usize, String> {
+                if content.0.is_null() {
+                    let detail = if error.0.is_null() {
+                        String::new()
+                    } else {
+                        error_description(error)
+                    };
+                    return Err(if detail.is_empty() {
+                        "ScreenCaptureKit returned no content.".to_string()
+                    } else {
+                        format!("ScreenCaptureKit returned no content: {detail}")
+                    });
+                }
+                let content = &*(content.0 as *const AnyObject);
+                let displays: ObjPtr = msg_send![content, displays];
+                if displays.0.is_null() {
+                    return Err("No displays are available for capture.".to_string());
+                }
+                let displays = &*(displays.0 as *const AnyObject);
+                let count: usize = msg_send![displays, count];
+                for index in 0..count {
+                    let display: ObjPtr = msg_send![displays, objectAtIndex: index];
+                    if display.0.is_null() {
+                        continue;
+                    }
+                    let display_ref = &*(display.0 as *const AnyObject);
+                    let found_id: u32 = msg_send![display_ref, displayID];
+                    if found_id == display_id {
+                        let retained = objc2::rc::Retained::retain(display_ref as *const _ as *mut AnyObject)
+                            .ok_or_else(|| "Failed to retain the display object.".to_string())?;
+                        return Ok(objc2::rc::Retained::into_raw(retained) as usize);
+                    }
+                }
+                Err("The selected display is not available for capture.".to_string())
+            })();
+            let _ = tx.send(result);
+        });
+        let _: () = msg_send![content_class, getShareableContentWithCompletionHandler: &*block];
+
+        let raw_display = rx
+            .recv_timeout(SAMPLE_TIMEOUT)
+            .map_err(|_| AppError::system("Timed out while reading the display list."))?
+            .map_err(AppError::system)?;
+        let display = objc2::rc::Retained::from_raw(raw_display as *mut AnyObject)
+            .ok_or_else(|| AppError::system("Could not retain the display object."))?;
+
+        // 2. Build a filter that captures the whole display.
+        let filter_class = screen_capture_class(c"SCContentFilter")?;
+        let array_class = screen_capture_class(c"NSArray")?;
+        let empty: ObjPtr = msg_send![array_class, array];
+        let allocated: ObjPtr = msg_send![filter_class, alloc];
+        let filter_ptr: ObjPtr = msg_send![
+            &*(allocated.0 as *const AnyObject),
+            initWithDisplay: obj_arg(objc2::rc::Retained::as_ptr(&display)),
+            excludingWindows: empty
+        ];
+        let filter = objc2::rc::Retained::from_raw(filter_ptr.0 as *mut AnyObject)
+            .ok_or_else(|| AppError::system("Could not create a display content filter."))?;
+
+        // 3. Ask for a small, cursor-free frame.
+        let config_class = screen_capture_class(c"SCStreamConfiguration")?;
+        let config_ptr: ObjPtr = msg_send![config_class, new];
+        let config = objc2::rc::Retained::from_raw(config_ptr.0 as *mut AnyObject)
+            .ok_or_else(|| AppError::system("Could not create a capture configuration."))?;
+        let config_ref = &*(objc2::rc::Retained::as_ptr(&config));
+        let _: () = msg_send![config_ref, setWidth: SAMPLE_WIDTH];
+        let _: () = msg_send![config_ref, setHeight: SAMPLE_HEIGHT];
+        let _: () = msg_send![config_ref, setShowsCursor: objc2::runtime::Bool::new(false)];
+        // Stretch to the sample size so no letterbox bars skew the ratios.
+        let _: () = msg_send![
+            config_ref,
+            setPreservesAspectRatio: objc2::runtime::Bool::new(false)
+        ];
+
+        // 4. Take one screenshot and reduce it to ratios.
+        let (tx, rx) = mpsc::channel::<AppResult<ScreenSample>>();
+        let block = RcBlock::new(move |image: CFPtr, error: ObjPtr| {
+            let sample = if image.0.is_null() {
+                let detail = if error.0.is_null() {
+                    String::new()
+                } else {
+                    error_description(error)
+                };
+                Err(AppError::system(if detail.is_empty() {
+                    "Screen capture returned no image.".to_string()
+                } else {
+                    detail
+                }))
+            } else {
+                analyze_cg_image(image)
+            };
+            let _ = tx.send(sample);
+        });
+        let screenshot_class = screen_capture_class(c"SCScreenshotManager")?;
+        let _: () = msg_send![
+            screenshot_class,
+            captureImageWithFilter: obj_arg(objc2::rc::Retained::as_ptr(&filter)),
+            configuration: obj_arg(objc2::rc::Retained::as_ptr(&config)),
+            completionHandler: &*block
+        ];
+
+        rx.recv_timeout(SAMPLE_TIMEOUT)
+            .map_err(|_| AppError::system("Screen sampling timed out."))?
+    })
+}
+
+unsafe fn error_description(error: ObjPtr) -> String {
+    if error.0.is_null() {
+        return String::new();
+    }
+    let error = &*(error.0 as *const AnyObject);
+    let description: ObjPtr = msg_send![error, localizedDescription];
+    if description.0.is_null() {
+        return String::new();
+    }
+    let utf8: *const std::os::raw::c_char =
+        msg_send![&*(description.0 as *const AnyObject), UTF8String];
+    if utf8.is_null() {
+        String::new()
+    } else {
+        std::ffi::CStr::from_ptr(utf8)
+            .to_string_lossy()
+            .into_owned()
+    }
+}
+
+unsafe fn analyze_cg_image(image: CFPtr) -> AppResult<ScreenSample> {
+    let image = image.0;
+    let width = ffi::CGImageGetWidth(image);
+    let height = ffi::CGImageGetHeight(image);
+    let bytes_per_row = ffi::CGImageGetBytesPerRow(image);
+    let bits_per_pixel = ffi::CGImageGetBitsPerPixel(image);
+    if width == 0 || height == 0 {
+        return Err(AppError::system("Screen capture returned an empty image."));
+    }
+    if bits_per_pixel != 32 {
+        return Err(AppError::system(
+            "Screen capture did not return an 8-bit BGRA image.",
+        ));
+    }
+
+    let provider = ffi::CGImageGetDataProvider(image);
+    if provider.is_null() {
+        return Err(AppError::system("Screen capture produced no pixel data."));
+    }
+    let data = ffi::CGDataProviderCopyData(provider);
+    if data.is_null() {
+        return Err(AppError::system("Could not copy the captured pixel data."));
+    }
+    let length = ffi::CFDataGetLength(data);
+    let bytes = ffi::CFDataGetBytePtr(data);
+    if length <= 0 || bytes.is_null() {
+        ffi::CFRelease(data);
+        return Err(AppError::system("The captured pixel data was empty."));
+    }
+
+    let slice = std::slice::from_raw_parts(bytes, length as usize);
+    let sample = analyze_bgra8(slice, width, height, bytes_per_row);
+    ffi::CFRelease(data);
+    Ok(sample)
 }
 
 struct OriginalTransfer {
@@ -507,6 +786,25 @@ impl DisplayAdapter for MacDisplayAdapter {
             eprintln!("[sunscreen] failed to install display watcher: CGError {err}");
         }
     }
+
+    fn screen_capture_supported(&self) -> bool {
+        screen_capture_available()
+    }
+
+    fn has_screen_capture_permission(&self) -> bool {
+        screen_capture_permission()
+    }
+
+    fn request_screen_capture_permission(&self) -> AppResult<bool> {
+        request_screen_capture_permission()
+    }
+
+    fn sample_screen(&self, platform_id: &str) -> AppResult<ScreenSample> {
+        let display: u32 = platform_id
+            .parse()
+            .map_err(|_| AppError::invalid("Invalid platform display identifier."))?;
+        sample_screen(display)
+    }
 }
 
 fn is_sidecar(vendor: u32, model: u32) -> bool {
@@ -540,6 +838,88 @@ mod tests {
         assert!(displays
             .iter()
             .all(|display| !display.model.contains("69506164")));
+    }
+
+    #[test]
+    fn objective_c_block_receives_object_argument() {
+        use block2::RcBlock;
+        use std::sync::mpsc;
+
+        unsafe {
+            objc2::rc::autoreleasepool(|_| {
+                let center_class = AnyClass::get(c"NSNotificationCenter").unwrap();
+                let center: ObjPtr = msg_send![center_class, defaultCenter];
+                let string_class = AnyClass::get(c"NSString").unwrap();
+                let name: ObjPtr = msg_send![
+                    string_class,
+                    stringWithUTF8String: c"sunscreen-block-test".as_ptr()
+                ];
+
+                let (tx, rx) = mpsc::channel::<usize>();
+                let block = RcBlock::new(move |notification: ObjPtr| {
+                    let _ = tx.send(notification.0 as usize);
+                });
+                let null = ObjPtr(std::ptr::null_mut());
+                let token: ObjPtr = msg_send![
+                    &*(center.0 as *const AnyObject),
+                    addObserverForName: name,
+                    object: null,
+                    queue: null,
+                    usingBlock: &*block
+                ];
+                let _: () = msg_send![
+                    &*(center.0 as *const AnyObject),
+                    postNotificationName: name,
+                    object: null
+                ];
+
+                let received = rx.recv_timeout(Duration::from_secs(2));
+                let _: () = msg_send![
+                    &*(center.0 as *const AnyObject),
+                    removeObserver: token
+                ];
+                assert!(
+                    matches!(received, Ok(pointer) if pointer != 0),
+                    "block did not receive an object argument: {received:?}"
+                );
+            });
+        }
+    }
+
+    #[test]
+    fn screen_capture_kit_can_be_loaded() {
+        assert!(
+            screen_capture_available(),
+            "ScreenCaptureKit / SCScreenshotManager could not be loaded"
+        );
+    }
+
+    /// Manual integration test: samples the real screen. Requires Screen
+    /// Recording permission and macOS 14+, so it is opt-in.
+    #[test]
+    #[ignore = "requires Screen Recording permission; run explicitly"]
+    fn samples_real_screen_ratios() {
+        let adapter = MacDisplayAdapter::new();
+        if !adapter.screen_capture_supported() {
+            eprintln!("skipped: ScreenCaptureKit is unavailable on this macOS version");
+            return;
+        }
+        if !adapter.has_screen_capture_permission() {
+            eprintln!("skipped: Screen Recording permission has not been granted");
+            return;
+        }
+        let displays = adapter.get_displays().expect("enumerate displays");
+        let display = displays.first().expect("at least one display");
+        let sample = adapter
+            .sample_screen(&display.platform_id)
+            .expect("sample screen");
+        eprintln!(
+            "sample: white={:.3} black={:.3} mean={:.3} pixels={}",
+            sample.white_ratio, sample.black_ratio, sample.mean_luminance, sample.sample_count
+        );
+        assert!(sample.sample_count > 0);
+        assert!((0.0..=1.0).contains(&sample.white_ratio));
+        assert!((0.0..=1.0).contains(&sample.black_ratio));
     }
 
     /// Manual integration test: exercises real Quartz calls with an identity

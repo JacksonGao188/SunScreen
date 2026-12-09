@@ -32,3 +32,6 @@ blob-report/
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Packaged installers
+release/

@@ -42,6 +42,11 @@ export const displayService = {
     });
   },
 
+  /** Transient brightness apply used by smart brightness transitions. */
+  applyBrightness(platformId: string, config: ColorConfig): Promise<void> {
+    return call("apply_display_brightness", { platformId, config });
+  },
+
   reset(displayId: string, platformId: string): Promise<void> {
     return call("reset_display", { displayId, platformId });
   },

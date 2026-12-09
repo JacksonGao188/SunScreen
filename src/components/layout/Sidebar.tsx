@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { useAppStore } from "@/stores/appStore";
+import { SmartBrightnessToggle } from "./SmartBrightnessToggle";
 import {
   Tooltip,
   TooltipContent,
@@ -149,6 +150,7 @@ export function Sidebar() {
             </div>
           </div>
         </div>
+        <SmartBrightnessToggle />
         <div className="flex items-center gap-2 px-1 text-[10px] text-muted-foreground/45">
           <span className="h-1 w-1 rounded-full bg-emerald-400/70" />
           {t("settings.localOnly")}

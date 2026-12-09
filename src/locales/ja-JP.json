@@ -200,7 +200,21 @@
     "systemPresetNote": "内蔵プリセットは一般的なシナリオ向けに調整されています。カスタマイズするには複製してください。",
     "nameRequired": "プリセット名を入力してください",
     "savedToast": "プリセット「{{name}}」を保存しました",
-    "copyName": "{{name}} のコピー"
+    "copyName": "{{name}} のコピー",
+    "smartBrightness": {
+      "title": "スマート明るさ",
+      "description": "平均の明るさ、明るい領域とハイライトの割合、コントラストを総合して、今のモードの明るさをゆるやかに調整します。",
+      "openSettings": "システム設定を開く",
+      "permissionDenied": "許可されませんでした。システム設定で SunScreen の画面収録を有効にしてください。",
+      "unsupported": "このプラットフォームではスマート明るさを利用できません。",
+      "waitingEyeCare": "自動明るさを反映するにはアイケアをオンにしてください。",
+      "privacyNote": "1.5 秒ごとにサンプリングします。ピクセルはメモリ内でのみ解析され、スクリーンショットは保存も送信もされません。",
+      "about": "スマート明るさについて",
+      "appliesToAll": "すべてのアイケアモードに適用されます。",
+      "rangeNote": "明るさの下限と上限は設定で変更できます。",
+      "sampleFailed": "サンプリングに失敗",
+      "grantPermission": "画面収録を許可"
+    }
   },
   "modes": {
     "sys-day": {
@@ -310,6 +324,7 @@
     "transitionUnit": "分",
     "sunsetHint": "夜のプリセットへのフェードは日の入りの {{minutes}} 分前に始まります。",
     "invalidLocation": "有効な座標を入力してください（緯度 -90〜90、経度 -180〜180）。",
+    "fieldRequired": "{{field}}を入力してください。",
     "locationSaved": "場所を保存しました",
     "useCurrentLocation": "現在地を使用",
     "openLocationSettings": "設定を開く…"
@@ -462,7 +477,13 @@
     "updateChecking": "確認中…",
     "updateInStore": "App Store でアップデート",
     "updateUnavailable": "アップデート情報はまだ取得できません。",
-    "upToDate": "最新バージョンです"
+    "upToDate": "最新バージョンです",
+    "smartBrightnessHint": "調整するのは明るさだけです。色温度、RGB、コントラストなどのアイケア設定は変わりません。",
+    "smartBrightnessMin": "最小の明るさ",
+    "smartBrightnessMax": "最大の明るさ",
+    "smartBrightnessRangeHint": "スマート明るさは現在のモードの明るさを超えません。上下限で範囲をさらに狭められます。",
+    "smartBrightnessStrength": "調整の強さ",
+    "smartBrightnessStrengthHint": "0 は調整なし、5 が標準のバランス、10 が最大です。"
   },
   "shortcutActions": {
     "toggle_eye_care": "アイケアの切り替え",

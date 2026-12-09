@@ -7,6 +7,7 @@ import {
   Download,
   Eye,
   FileJson,
+  Gauge,
   Keyboard,
   Languages,
   Loader2,
@@ -30,6 +31,8 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { SettingItem } from "@/components/common/SettingItem";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { ShortcutInput, formatShortcut } from "@/components/common/ShortcutInput";
+import { SliderRow } from "@/components/controls/SliderRow";
+import { StrengthSlider } from "@/components/controls/StrengthSlider";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
@@ -138,6 +141,21 @@ export function SettingsPage() {
   const setShortcuts = useSettingsStore((state) => state.setShortcuts);
   const usageRecording = useSettingsStore((state) => state.usageRecording);
   const setUsageRecording = useSettingsStore((state) => state.setUsageRecording);
+  const smartBrightnessStrength = useSettingsStore(
+    (state) => state.smartBrightnessStrength,
+  );
+  const setSmartBrightnessStrength = useSettingsStore(
+    (state) => state.setSmartBrightnessStrength,
+  );
+  const smartBrightnessMin = useSettingsStore(
+    (state) => state.smartBrightnessMin,
+  );
+  const smartBrightnessMax = useSettingsStore(
+    (state) => state.smartBrightnessMax,
+  );
+  const setSmartBrightnessRange = useSettingsStore(
+    (state) => state.setSmartBrightnessRange,
+  );
   const info = useAppStore((state) => state.info);
 
   const [draft, setDraft] = useState<ShortcutDef[]>(DEFAULT_SHORTCUTS);
@@ -557,6 +575,55 @@ export function SettingsPage() {
           ) : null}
         </Card>
       </div>
+
+      <Card className="mt-4 p-5">
+        <SectionTitle
+          icon={Gauge}
+          title={t("eyeCare.smartBrightness.title")}
+          subtitle={t("settings.smartBrightnessHint")}
+        />
+        <div className="space-y-5">
+          <StrengthSlider
+            label={t("settings.smartBrightnessStrength")}
+            value={smartBrightnessStrength}
+            min={0}
+            max={10}
+            onChange={(value) => void setSmartBrightnessStrength(value)}
+            hint={t("settings.smartBrightnessStrengthHint")}
+          />
+          <SliderRow
+            label={t("settings.smartBrightnessMin")}
+            value={smartBrightnessMin}
+            min={0}
+            max={100}
+            step={1}
+            unit="%"
+            onChange={(value) =>
+              void setSmartBrightnessRange(
+                Math.min(value, smartBrightnessMax),
+                smartBrightnessMax,
+              )
+            }
+          />
+          <SliderRow
+            label={t("settings.smartBrightnessMax")}
+            value={smartBrightnessMax}
+            min={0}
+            max={100}
+            step={1}
+            unit="%"
+            onChange={(value) =>
+              void setSmartBrightnessRange(
+                smartBrightnessMin,
+                Math.max(value, smartBrightnessMin),
+              )
+            }
+          />
+        </div>
+        <p className="mt-4 rounded-lg bg-white/[0.025] px-3 py-2 text-[10.5px] leading-relaxed text-muted-foreground/75">
+          {t("settings.smartBrightnessRangeHint")}
+        </p>
+      </Card>
 
       <Card className="mt-4 p-5">
         <SectionTitle
