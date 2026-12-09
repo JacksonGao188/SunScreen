@@ -304,13 +304,14 @@ pub fn setup_tray(
         .on_menu_event(|app, event| {
             let id = event.id().as_ref().to_string();
             match id.as_str() {
+                // Only the explicit "open" item brings the window back.
+                // Other actions run in the background so a window the user
+                // closed to the tray stays hidden.
                 "show" => show_main(app),
                 "toggle" => {
-                    show_main(app);
                     let _ = app.emit("tray-action", json!({ "action": "toggle-eye-care" }));
                 }
                 "smart-brightness" => {
-                    show_main(app);
                     let _ = app.emit(
                         "tray-action",
                         json!({ "action": "toggle-smart-brightness" }),
@@ -318,7 +319,6 @@ pub fn setup_tray(
                 }
                 "quit" => crate::restore_and_exit(app),
                 other if other.starts_with("preset:") => {
-                    show_main(app);
                     let preset_id = other.trim_start_matches("preset:").to_string();
                     let _ = app.emit(
                         "tray-action",
