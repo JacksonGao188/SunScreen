@@ -132,6 +132,7 @@ export function Sidebar() {
       </nav>
 
       <div className="mt-auto space-y-3 px-3 pb-4">
+        <SmartBrightnessToggle />
         <div className="rounded-xl border border-white/[0.055] bg-white/[0.025] p-2.5">
           <div className="mb-2 flex items-center gap-1.5 px-1 text-[10.5px] font-medium text-muted-foreground/80">
             <ShieldCheck className="h-3 w-3 text-emerald-400/80" />
@@ -150,7 +151,6 @@ export function Sidebar() {
             </div>
           </div>
         </div>
-        <SmartBrightnessToggle />
         <div className="flex items-center gap-2 px-1 text-[10px] text-muted-foreground/45">
           <span className="h-1 w-1 rounded-full bg-emerald-400/70" />
           {t("settings.localOnly")}
