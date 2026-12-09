@@ -20,13 +20,17 @@ import { useSchedulerStore } from "@/stores/schedulerStore";
 import { useReminderStore } from "@/stores/reminderStore";
 import { useAppStore } from "@/stores/appStore";
 import { applyAppearance, watchSystemTheme } from "@/lib/theme";
-import { isTauri } from "@/services/backend";
+import { isTauri, normalizeError } from "@/services/backend";
 import { refreshMenus } from "@/services/menuService";
+import { refreshTray } from "@/services/trayService";
+import { screenService } from "@/services/screenService";
+import { useSmartBrightnessStore } from "@/stores/smartBrightnessStore";
 import { normalizeAccelerator } from "@/lib/shortcut";
 import { useUsageTracking } from "@/hooks/useUsageTracking";
 import { useSmartBrightness } from "@/hooks/useSmartBrightness";
 import {
   toastError,
+  toastErrorWithAction,
   toastInfo,
   toastSuccess,
   toastUpdate,
@@ -48,7 +52,7 @@ import i18n from "@/locales";
 import { clamp } from "@/lib/utils";
 
 interface TrayPayload {
-  action: "toggle-eye-care" | "apply-preset";
+  action: "toggle-eye-care" | "toggle-smart-brightness" | "apply-preset";
   presetId?: string;
 }
 
@@ -160,6 +164,33 @@ export default function App() {
     // Keep the native app/tray menus in sync with language and presets.
     void refreshMenus(language);
   }, [initialized, language, presets]);
+
+  useEffect(() => {
+    if (!initialized) return;
+    // Rebuild the tray menu shortly after the applied colors or eye-care state
+    // change, so the active preset checkmark tracks manual edits too. The
+    // debounce keeps slider drags from rebuilding the native menu per frame.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        void refreshTray();
+      }, 250);
+    };
+    const unsubscribeDisplay = useDisplayStore.subscribe((state, prev) => {
+      if (state.configs !== prev.configs || state.enabled !== prev.enabled) {
+        schedule();
+      }
+    });
+    const unsubscribePreset = usePresetStore.subscribe((state, prev) => {
+      if (state.activePresetId !== prev.activePresetId) schedule();
+    });
+    return () => {
+      unsubscribeDisplay();
+      unsubscribePreset();
+      if (timer) clearTimeout(timer);
+    };
+  }, [initialized]);
 
   useEffect(() => {
     if (!settingsLoaded) return;
@@ -370,6 +401,46 @@ export default function App() {
       }
     };
 
+    const toggleSmartBrightnessFromTray = async () => {
+      const settings = useSettingsStore.getState();
+      if (settings.smartBrightness) {
+        await settings.setSmartBrightness(false);
+        return;
+      }
+      const supported =
+        useAppStore.getState().info?.supportsScreenSampling ?? false;
+      if (!supported) return;
+      const openSettings = () => {
+        void screenService.openSettings().catch(() => undefined);
+      };
+      try {
+        let granted = await screenService.checkPermission();
+        if (!granted) granted = await screenService.requestPermission();
+        if (!granted) {
+          useSmartBrightnessStore.getState().setPermission("denied");
+          toastErrorWithAction(
+            t("eyeCare.smartBrightness.permissionDenied"),
+            t("eyeCare.smartBrightness.openSettings"),
+            openSettings,
+          );
+          return;
+        }
+        useSmartBrightnessStore.getState().setPermission("granted");
+        await settings.setSmartBrightness(true);
+      } catch (error) {
+        useSmartBrightnessStore.getState().setPermission("denied");
+        toastErrorWithAction(
+          normalizeError(error),
+          t("eyeCare.smartBrightness.openSettings"),
+          openSettings,
+        );
+      } finally {
+        // Denied permission leaves the setting unchanged; rebuild the menu so
+        // the native checkmark matches the real state.
+        void refreshTray();
+      }
+    };
+
     const handleTray = (payload: TrayPayload) => {
       if (payload.action === "toggle-eye-care") {
         const display = useDisplayStore.getState();
@@ -398,6 +469,8 @@ export default function App() {
             toastSuccess(t("toasts.presetApplied", { name }));
           })
           .catch(() => undefined);
+      } else if (payload.action === "toggle-smart-brightness") {
+        void toggleSmartBrightnessFromTray();
       }
     };
 

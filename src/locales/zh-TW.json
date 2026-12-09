@@ -557,6 +557,7 @@
     "quit": "結束 SunScreen",
     "openSettings": "打開設定…",
     "tray": {
+      "smartBrightness": "智慧亮度",
       "statusOn": "狀態：護眼已開啟",
       "statusOff": "狀態：護眼已關閉",
       "open": "打開 SunScreen",

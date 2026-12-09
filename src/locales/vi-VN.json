@@ -557,6 +557,7 @@
     "quit": "Thoát SunScreen",
     "openSettings": "Mở Cài đặt…",
     "tray": {
+      "smartBrightness": "Độ sáng thông minh",
       "statusOn": "Trạng thái: chăm sóc mắt đang bật",
       "statusOff": "Trạng thái: chăm sóc mắt đang tắt",
       "open": "Mở SunScreen",

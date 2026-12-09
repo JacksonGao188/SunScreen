@@ -557,6 +557,7 @@
     "quit": "Keluar dari SunScreen",
     "openSettings": "Buka Pengaturan…",
     "tray": {
+      "smartBrightness": "Kecerahan Cerdas",
       "statusOn": "Status: perawatan mata aktif",
       "statusOff": "Status: perawatan mata nonaktif",
       "open": "Buka SunScreen",

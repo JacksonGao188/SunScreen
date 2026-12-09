@@ -557,6 +557,7 @@
     "quit": "إنهاء SunScreen",
     "openSettings": "فتح الإعدادات…",
     "tray": {
+      "smartBrightness": "السطوع الذكي",
       "statusOn": "الحالة: العناية بالعين مفعّلة",
       "statusOff": "الحالة: العناية بالعين معطّلة",
       "open": "فتح SunScreen",

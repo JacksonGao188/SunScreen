@@ -557,6 +557,7 @@
     "quit": "SunScreen छोड़ें",
     "openSettings": "सेटिंग्स खोलें…",
     "tray": {
+      "smartBrightness": "स्मार्ट चमक",
       "statusOn": "स्थिति: आँखों की देखभाल चालू",
       "statusOff": "स्थिति: आँखों की देखभाल बंद",
       "open": "SunScreen खोलें",

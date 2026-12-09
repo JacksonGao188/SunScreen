@@ -557,6 +557,7 @@
     "quit": "Toka SunScreen",
     "openSettings": "Fungua Mipangilio…",
     "tray": {
+      "smartBrightness": "Mwangaza Mahiri",
       "statusOn": "Hali: huduma ya macho imewashwa",
       "statusOff": "Hali: huduma ya macho imezimwa",
       "open": "Fungua SunScreen",

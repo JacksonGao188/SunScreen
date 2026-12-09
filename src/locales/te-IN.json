@@ -557,6 +557,7 @@
     "quit": "SunScreen నిష్క్రమించు",
     "openSettings": "సెట్టింగ్‌లను తెరువు…",
     "tray": {
+      "smartBrightness": "స్మార్ట్ ప్రకాశం",
       "statusOn": "స్థితి: కంటి సంరక్షణ ఆన్",
       "statusOff": "స్థితి: కంటి సంరక్షణ ఆఫ్",
       "open": "SunScreen తెరువు",

@@ -591,34 +591,36 @@ export function SettingsPage() {
             onChange={(value) => void setSmartBrightnessStrength(value)}
             hint={t("settings.smartBrightnessStrengthHint")}
           />
-          <SliderRow
-            label={t("settings.smartBrightnessMin")}
-            value={smartBrightnessMin}
-            min={0}
-            max={100}
-            step={1}
-            unit="%"
-            onChange={(value) =>
-              void setSmartBrightnessRange(
-                Math.min(value, smartBrightnessMax),
-                smartBrightnessMax,
-              )
-            }
-          />
-          <SliderRow
-            label={t("settings.smartBrightnessMax")}
-            value={smartBrightnessMax}
-            min={0}
-            max={100}
-            step={1}
-            unit="%"
-            onChange={(value) =>
-              void setSmartBrightnessRange(
-                smartBrightnessMin,
-                Math.max(value, smartBrightnessMin),
-              )
-            }
-          />
+          <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
+            <SliderRow
+              label={t("settings.smartBrightnessMin")}
+              value={smartBrightnessMin}
+              min={0}
+              max={100}
+              step={1}
+              unit="%"
+              onChange={(value) =>
+                void setSmartBrightnessRange(
+                  Math.min(value, smartBrightnessMax),
+                  smartBrightnessMax,
+                )
+              }
+            />
+            <SliderRow
+              label={t("settings.smartBrightnessMax")}
+              value={smartBrightnessMax}
+              min={0}
+              max={100}
+              step={1}
+              unit="%"
+              onChange={(value) =>
+                void setSmartBrightnessRange(
+                  smartBrightnessMin,
+                  Math.max(value, smartBrightnessMin),
+                )
+              }
+            />
+          </div>
         </div>
         <p className="mt-4 rounded-lg bg-white/[0.025] px-3 py-2 text-[10.5px] leading-relaxed text-muted-foreground/75">
           {t("settings.smartBrightnessRangeHint")}
