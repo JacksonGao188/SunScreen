@@ -557,6 +557,7 @@
     "quit": "Завершить SunScreen",
     "openSettings": "Открыть настройки…",
     "tray": {
+      "smartBrightness": "Умная яркость",
       "statusOn": "Статус: защита зрения включена",
       "statusOff": "Статус: защита зрения выключена",
       "open": "Открыть SunScreen",

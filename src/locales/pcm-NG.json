@@ -557,6 +557,7 @@
     "quit": "Quit SunScreen",
     "openSettings": "Open Settings…",
     "tray": {
+      "smartBrightness": "Smart Brightness",
       "statusOn": "Status: eye care on",
       "statusOff": "Status: eye care off",
       "open": "Open SunScreen",

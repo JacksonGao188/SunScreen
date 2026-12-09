@@ -557,6 +557,7 @@
     "quit": "SunScreen beenden",
     "openSettings": "Einstellungen öffnen…",
     "tray": {
+      "smartBrightness": "Intelligente Helligkeit",
       "statusOn": "Status: Augenschutz an",
       "statusOff": "Status: Augenschutz aus",
       "open": "SunScreen öffnen",

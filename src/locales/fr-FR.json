@@ -557,6 +557,7 @@
     "quit": "Quitter SunScreen",
     "openSettings": "Ouvrir les réglages…",
     "tray": {
+      "smartBrightness": "Luminosité intelligente",
       "statusOn": "État : confort visuel activé",
       "statusOff": "État : confort visuel désactivé",
       "open": "Ouvrir SunScreen",

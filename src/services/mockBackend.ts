@@ -339,6 +339,7 @@ export async function mockInvoke<T>(
       return undefined as T;
 
     case "update_tray_status":
+    case "refresh_tray":
       return undefined as T;
 
     case "open_update_page":

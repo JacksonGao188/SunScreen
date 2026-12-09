@@ -557,6 +557,7 @@
     "quit": "SunScreen を終了",
     "openSettings": "設定を開く…",
     "tray": {
+      "smartBrightness": "スマート明るさ",
       "statusOn": "ステータス：アイケア オン",
       "statusOff": "ステータス：アイケア オフ",
       "open": "SunScreen を開く",

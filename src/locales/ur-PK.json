@@ -557,6 +557,7 @@
     "quit": "SunScreen بند کریں",
     "openSettings": "ترتیبات کھولیں…",
     "tray": {
+      "smartBrightness": "سمارٹ چمک",
       "statusOn": "حالت: آنکھوں کی دیکھ بھال آن",
       "statusOff": "حالت: آنکھوں کی دیکھ بھال آف",
       "open": "SunScreen کھولیں",

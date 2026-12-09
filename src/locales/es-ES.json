@@ -557,6 +557,7 @@
     "quit": "Salir de SunScreen",
     "openSettings": "Abrir ajustes…",
     "tray": {
+      "smartBrightness": "Brillo inteligente",
       "statusOn": "Estado: cuidado visual activado",
       "statusOff": "Estado: cuidado visual desactivado",
       "open": "Abrir SunScreen",

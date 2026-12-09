@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { settingsService } from "@/services/settingsService";
 import { normalizeError, isTauri } from "@/services/backend";
 import { shortcutService } from "@/services/shortcutService";
+import { refreshTray } from "@/services/trayService";
 import { DEFAULT_THEME_COLOR, normalizeHexColor } from "@/lib/theme";
 import {
   DEFAULT_REMINDER_SETTINGS,
@@ -347,6 +348,9 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
   setSmartBrightness: async (value) => {
     set({ smartBrightness: value });
     await persist("smart_brightness", value ? "true" : "false");
+    // Keep the tray checkmark in sync, including when the OS declined the
+    // screen-recording permission and the value stayed unchanged.
+    void refreshTray();
   },
 
   setSmartBrightnessStrength: async (value) => {

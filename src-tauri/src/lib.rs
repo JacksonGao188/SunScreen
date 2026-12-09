@@ -115,7 +115,9 @@ pub fn run() {
 
             adapter.install_watcher(app.handle());
 
-            if let Err(err) = tray::setup_tray(app.handle(), &db) {
+            if let Err(err) =
+                tray::setup_tray(app.handle(), &db, adapter.screen_capture_supported())
+            {
                 eprintln!("[sunscreen] failed to create tray icon: {err}");
             }
 
@@ -188,6 +190,7 @@ pub fn run() {
             commands::settings::set_setting,
             commands::settings::get_app_info,
             commands::settings::update_tray_status,
+            commands::settings::refresh_tray,
             commands::settings::refresh_menus,
             commands::location::get_system_location,
             commands::location::open_location_settings,

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { presetService } from "@/services/presetService";
+import { settingsService } from "@/services/settingsService";
 import { normalizeError } from "@/services/backend";
 import type { AppErrorShape, ColorConfig, Preset } from "@/types";
 import { useDisplayStore } from "./displayStore";
@@ -45,6 +46,14 @@ export const usePresetStore = create<PresetStore>((set, get) => ({
     const display = useDisplayStore.getState();
     if (!display.enabled) {
       await display.setEnabled(true);
+    }
+    // Lets the tray highlight the exact preset the user picked even when two
+    // presets share identical parameters. Persist before applying so the next
+    // menu rebuild can already see it.
+    try {
+      await settingsService.set("active_preset_id", preset.id);
+    } catch {
+      // The highlight falls back to config matching.
     }
     await useDisplayStore.getState().applyConfigToAll(preset.config);
     set({ activePresetId: preset.id });

@@ -557,6 +557,7 @@
     "quit": "SunScreen 종료",
     "openSettings": "설정 열기…",
     "tray": {
+      "smartBrightness": "스마트 밝기",
       "statusOn": "상태: 눈 보호 켜짐",
       "statusOff": "상태: 눈 보호 꺼짐",
       "open": "SunScreen 열기",

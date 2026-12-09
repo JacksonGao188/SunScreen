@@ -74,6 +74,17 @@ pub fn update_tray_status(app: AppHandle, enabled: bool) -> AppResult<()> {
     Ok(())
 }
 
+/// Rebuilds the tray menu from persisted settings (smart brightness, active
+/// preset highlight, preset list). Called after the UI changes any of them.
+#[tauri::command]
+pub fn refresh_tray(app: AppHandle) -> AppResult<()> {
+    let state = app.state::<AppState>();
+    crate::tray::refresh_tray(&app, &state.db).map_err(|err| {
+        eprintln!("[sunscreen] failed to refresh tray menu: {err}");
+        AppError::system(format!("Failed to refresh tray: {err}"))
+    })
+}
+
 /// Rebuilds the native application menu and tray menu after a language change
 /// (or when the preset list changes).
 #[tauri::command]

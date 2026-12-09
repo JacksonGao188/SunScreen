@@ -557,6 +557,7 @@
     "quit": "Sair do SunScreen",
     "openSettings": "Abrir Configurações…",
     "tray": {
+      "smartBrightness": "Brilho inteligente",
       "statusOn": "Status: cuidado ocular ativado",
       "statusOff": "Status: cuidado ocular desativado",
       "open": "Abrir SunScreen",

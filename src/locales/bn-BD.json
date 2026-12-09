@@ -557,6 +557,7 @@
     "quit": "SunScreen বন্ধ করুন",
     "openSettings": "সেটিংস খুলুন…",
     "tray": {
+      "smartBrightness": "স্মার্ট উজ্জ্বলতা",
       "statusOn": "অবস্থা: চোখের যত্ন চালু",
       "statusOff": "অবস্থা: চোখের যত্ন বন্ধ",
       "open": "SunScreen খুলুন",
