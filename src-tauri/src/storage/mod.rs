@@ -170,6 +170,20 @@ impl Database {
             conn.execute_batch(SCHEMA_V1)?;
             conn.execute_batch("PRAGMA user_version = 1;")?;
         }
+        if version < 2 {
+            // One-time repair: older builds let users enable a schedule while
+            // the automation master switch stayed off, so the schedule showed
+            // as enabled but never fired. An enabled schedule is an explicit
+            // request for automation, so turn the master switch on.
+            conn.execute(
+                "UPDATE settings SET setting_value = 'true', updated_at = ?
+                 WHERE setting_key = 'auto_enabled'
+                   AND setting_value != 'true'
+                   AND EXISTS (SELECT 1 FROM schedules WHERE enabled = 1)",
+                params![now()],
+            )?;
+            conn.execute_batch("PRAGMA user_version = 2;")?;
+        }
         Ok(())
     }
 

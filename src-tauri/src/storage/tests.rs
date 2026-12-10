@@ -161,6 +161,42 @@ fn schedule_crud_and_validation() {
 }
 
 #[test]
+fn migration_enables_automation_when_a_schedule_is_enabled() {
+    let test = TestDb::new();
+    test.db.set_setting("auto_enabled", "false").unwrap();
+    test.db
+        .create_schedule("Morning", Some("sys-day"), "09:00", "12:00", &[1], true)
+        .unwrap();
+    // Simulate a database created before the v2 repair migration.
+    test.db
+        .lock()
+        .execute_batch("PRAGMA user_version = 1;")
+        .unwrap();
+    test.db.migrate().unwrap();
+    assert_eq!(
+        test.db.get_setting("auto_enabled").unwrap().as_deref(),
+        Some("true")
+    );
+
+    let other = TestDb::new();
+    other.db.set_setting("auto_enabled", "false").unwrap();
+    other
+        .db
+        .create_schedule("Off", Some("sys-day"), "09:00", "12:00", &[1], false)
+        .unwrap();
+    other
+        .db
+        .lock()
+        .execute_batch("PRAGMA user_version = 1;")
+        .unwrap();
+    other.db.migrate().unwrap();
+    assert_eq!(
+        other.db.get_setting("auto_enabled").unwrap().as_deref(),
+        Some("false")
+    );
+}
+
+#[test]
 fn display_settings_and_recovery_are_persisted() {
     let test = TestDb::new();
     let display = sample_display();

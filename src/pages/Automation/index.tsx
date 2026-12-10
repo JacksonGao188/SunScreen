@@ -111,6 +111,10 @@ export function AutomationPage() {
   };
 
   const activeScheduleId = (() => {
+    // Only a schedule that can actually run should be highlighted. The
+    // automation master switch pauses every schedule, so an enabled task in
+    // its time window is not "running" while that switch is off.
+    if (!auto.enabled || !auto.tasksEnabled) return null;
     const weekday = isoWeekday(now);
     const minutes =
       now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
@@ -134,6 +138,14 @@ export function AutomationPage() {
     setEditorOpen(true);
   };
 
+  /** Enabling a task expresses intent to automate, so make sure the master
+   * switch cannot leave it silently paused. */
+  const ensureAutomationOn = async () => {
+    if (!useSettingsStore.getState().auto.enabled) {
+      await setAuto({ enabled: true });
+    }
+  };
+
   const handleSave = async (input: ScheduleInput) => {
     const isEditing = Boolean(editing);
     const result = await saveSchedule(editing?.id ?? null, input);
@@ -142,6 +154,7 @@ export function AutomationPage() {
       if (error) toastError(error);
       return false;
     }
+    if (input.enabled) await ensureAutomationOn();
     toastSuccess(isEditing ? t("auto.updated") : t("auto.created"));
     return true;
   };
@@ -155,6 +168,7 @@ export function AutomationPage() {
       weekdays: schedule.weekdays,
       enabled,
     });
+    if (enabled) await ensureAutomationOn();
   };
 
   const handleDelete = async () => {

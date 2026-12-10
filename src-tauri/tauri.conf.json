@@ -26,7 +26,8 @@
         "hiddenTitle": true,
         "transparent": false,
         "visible": true,
-        "focus": true
+        "focus": true,
+        "backgroundThrottling": "disabled"
       }
     ],
     "security": {
