@@ -217,6 +217,7 @@ export function BreaksPage() {
             <SettingItem
               icon={Bell}
               title={t("breaks.notify")}
+              className="!py-3.5"
               control={
                 <Switch
                   checked={reminder.notify}
@@ -228,6 +229,7 @@ export function BreaksPage() {
             <SettingItem
               icon={Volume2}
               title={t("breaks.sound")}
+              className="!py-3.5"
               control={
                 <Switch
                   checked={reminder.sound}
@@ -239,6 +241,7 @@ export function BreaksPage() {
             <SettingItem
               icon={Maximize}
               title={t("breaks.fullscreen")}
+              className="!py-3.5"
               control={
                 <Switch
                   checked={reminder.fullscreen}

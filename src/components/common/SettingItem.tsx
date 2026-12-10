@@ -26,11 +26,17 @@ export function SettingItem({
         className,
       )}
     >
-      <div className="flex min-w-0 items-start gap-3">
+      <div
+        className={cn(
+          "flex min-w-0 gap-3",
+          description ? "items-start" : "items-center",
+        )}
+      >
         {Icon ? (
           <span
             className={cn(
-              "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+              "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+              description && "mt-0.5",
               iconTone === "primary"
                 ? "bg-primary/10 text-primary"
                 : "bg-white/[0.05] text-muted-foreground",

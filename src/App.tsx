@@ -234,7 +234,9 @@ export default function App() {
     }
   }, [settingsError]);
 
-  // Automation engine
+  // Automation engine. Besides the periodic tick, run immediately when the
+  // schedule list or automation settings change, and when the window becomes
+  // visible again after being hidden to the tray.
   useEffect(() => {
     if (!initialized) return;
     const run = () => {
@@ -242,7 +244,24 @@ export default function App() {
     };
     run();
     const timer = setInterval(run, 30_000);
-    return () => clearInterval(timer);
+    const unsubscribeSchedules = useSchedulerStore.subscribe((state, prev) => {
+      if (state.schedules !== prev.schedules) run();
+    });
+    const unsubscribeSettings = useSettingsStore.subscribe((state, prev) => {
+      if (state.auto !== prev.auto) run();
+    });
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") run();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("focus", run);
+    return () => {
+      clearInterval(timer);
+      unsubscribeSchedules();
+      unsubscribeSettings();
+      document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("focus", run);
+    };
   }, [initialized]);
 
   // Hot-plug safety net: some platforms have no reliable display event.

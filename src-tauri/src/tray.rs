@@ -131,6 +131,10 @@ fn active_preset_id(db: &Database, presets: &[Preset]) -> Option<String> {
 }
 
 pub fn show_main(app: &AppHandle) {
+    // Restore the Dock icon and the app menu before ordering the window front.
+    // An accessory app cannot reliably become key, so switch first.
+    #[cfg(target_os = "macos")]
+    set_tray_only(app, false);
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.show();
         let _ = window.unminimize();
@@ -256,6 +260,25 @@ fn tray_icon() -> tauri::Result<Image<'static>> {
 #[cfg(not(target_os = "macos"))]
 fn tray_icon() -> tauri::Result<Image<'static>> {
     Image::from_bytes(include_bytes!("../icons/tray.png"))
+}
+
+/// Switches between a normal Dock app and a menu-bar-only (accessory) app.
+///
+/// macOS refuses to open a regular app's status item menu over another app's
+/// fullscreen Space: the menu flashes and closes, and its tracking loop leaves
+/// the system menu bar unresponsive. Accessory apps are allowed to show their
+/// menu there, so the app becomes accessory while its main window is hidden in
+/// the tray and returns to regular as soon as the window is shown again.
+#[cfg(target_os = "macos")]
+pub fn set_tray_only(app: &AppHandle, tray_only: bool) {
+    let policy = if tray_only {
+        tauri::ActivationPolicy::Accessory
+    } else {
+        tauri::ActivationPolicy::Regular
+    };
+    if let Err(err) = app.set_activation_policy(policy) {
+        eprintln!("[sunscreen] failed to set activation policy: {err}");
+    }
 }
 
 /// Rebuilds the tray menu and refreshes its status tooltip in place.

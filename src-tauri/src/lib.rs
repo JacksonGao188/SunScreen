@@ -18,6 +18,97 @@ use tauri_plugin_global_shortcut::ShortcutState;
 use state::AppState;
 use storage::Database;
 
+/// Keeps App Nap from suspending the process when the main window is hidden
+/// to the tray. Without this, macOS may stop JavaScript timers (schedules,
+/// break reminders and tray action handlers) while the app still looks alive.
+#[cfg(target_os = "macos")]
+fn prevent_app_nap() {
+    use objc2_foundation::{NSActivityOptions, NSProcessInfo, NSString};
+
+    let info = NSProcessInfo::processInfo();
+    let options = NSActivityOptions::UserInitiatedAllowingIdleSystemSleep
+        | NSActivityOptions::AutomaticTerminationDisabled;
+    let reason =
+        NSString::from_str("SunScreen keeps eye-care automation running in the background.");
+    let activity = info.beginActivityWithOptions_reason(options, &reason);
+    // The activity must live for the whole process. Leaking the retained
+    // object is intentional: there is no point at which it should end.
+    std::mem::forget(activity);
+}
+
+/// Set when the user closes a fullscreen window. The actual hide happens in
+/// the `NSWindowDidExitFullScreenNotification` observer below, i.e. only after
+/// macOS has left the fullscreen Space. Hiding earlier leaves a black Space.
+#[cfg(target_os = "macos")]
+static HIDE_AFTER_FULLSCREEN_EXIT: std::sync::atomic::AtomicBool =
+    std::sync::atomic::AtomicBool::new(false);
+
+/// Reads the native fullscreen bit straight from `NSWindow.styleMask`.
+/// Tauri's `is_fullscreen()` is updated at the start of the transition, which
+/// is too early to decide whether the window is still inside a fullscreen
+/// Space.
+#[cfg(target_os = "macos")]
+fn is_native_fullscreen(window: &tauri::WebviewWindow) -> bool {
+    use objc2::msg_send;
+    use objc2::runtime::AnyObject;
+
+    let Ok(ns_window) = window.ns_window() else {
+        return false;
+    };
+    unsafe {
+        let mask: u64 = msg_send![ns_window as *mut AnyObject, styleMask];
+        mask & (1 << 14) != 0
+    }
+}
+
+/// Observes the main window leaving native fullscreen. `is_fullscreen()` on
+/// the Tauri window flips as soon as the transition starts, so it cannot tell
+/// us when it is safe to hide the window.
+#[cfg(target_os = "macos")]
+fn install_fullscreen_exit_observer(window: &tauri::WebviewWindow) {
+    use block2::RcBlock;
+    use objc2::msg_send;
+    use objc2::runtime::{AnyClass, AnyObject};
+
+    let Ok(ns_window) = window.ns_window() else {
+        return;
+    };
+    let window = window.clone();
+
+    unsafe {
+        let Some(center_class) = AnyClass::get(c"NSNotificationCenter") else {
+            return;
+        };
+        let center: *mut AnyObject = msg_send![center_class, defaultCenter];
+        let Some(name_class) = AnyClass::get(c"NSString") else {
+            return;
+        };
+        let name: *mut AnyObject = msg_send![
+            name_class,
+            stringWithUTF8String: c"NSWindowDidExitFullScreenNotification".as_ptr()
+        ];
+
+        let block = RcBlock::new(move |_notification: *mut AnyObject| {
+            if HIDE_AFTER_FULLSCREEN_EXIT.swap(false, std::sync::atomic::Ordering::SeqCst) {
+                let _ = window.hide();
+                crate::tray::set_tray_only(window.app_handle(), true);
+            }
+        });
+        let observer: *mut AnyObject = msg_send![
+            center,
+            addObserverForName: name,
+            object: ns_window as *mut AnyObject,
+            queue: std::ptr::null_mut::<AnyObject>(),
+            usingBlock: &*block
+        ];
+        // The notification center and this observer live for the process.
+        if let Some(observer) = objc2::rc::Retained::retain(observer) {
+            std::mem::forget(observer);
+        }
+        std::mem::forget(block);
+    }
+}
+
 /// Restore every display this process has modified. Safe to call repeatedly.
 pub fn restore_displays(app: &tauri::AppHandle) {
     if let Some(state) = app.try_state::<AppState>() {
@@ -123,7 +214,13 @@ pub fn run() {
 
             app.manage(AppState { db, adapter });
 
+            #[cfg(target_os = "macos")]
+            prevent_app_nap();
+
             if let Some(window) = app.get_webview_window("main") {
+                #[cfg(target_os = "macos")]
+                install_fullscreen_exit_observer(&window);
+
                 let handle = app.handle().clone();
                 window.on_window_event(move |event| {
                     if let WindowEvent::CloseRequested { api, .. } = event {
@@ -141,7 +238,41 @@ pub fn run() {
                         if minimize {
                             api.prevent_close();
                             if let Some(window) = handle.get_webview_window("main") {
+                                // Hiding a native-fullscreen window leaves an
+                                // empty black Space behind on macOS. Request
+                                // the fullscreen exit now and let the
+                                // NSWindowDidExitFullScreen observer hide the
+                                // window only after the Space is gone.
+                                #[cfg(target_os = "macos")]
+                                if is_native_fullscreen(&window)
+                                    || window.is_fullscreen().unwrap_or(false)
+                                {
+                                    HIDE_AFTER_FULLSCREEN_EXIT
+                                        .store(true, std::sync::atomic::Ordering::SeqCst);
+                                    if window.set_fullscreen(false).is_ok() {
+                                        let fallback = window.clone();
+                                        std::thread::spawn(move || {
+                                            std::thread::sleep(std::time::Duration::from_millis(
+                                                1_500,
+                                            ));
+                                            if HIDE_AFTER_FULLSCREEN_EXIT
+                                                .swap(false, std::sync::atomic::Ordering::SeqCst)
+                                            {
+                                                let _ = fallback.hide();
+                                                crate::tray::set_tray_only(
+                                                    fallback.app_handle(),
+                                                    true,
+                                                );
+                                            }
+                                        });
+                                        return;
+                                    }
+                                    HIDE_AFTER_FULLSCREEN_EXIT
+                                        .store(false, std::sync::atomic::Ordering::SeqCst);
+                                }
                                 let _ = window.hide();
+                                #[cfg(target_os = "macos")]
+                                crate::tray::set_tray_only(&handle, true);
                             }
                         } else {
                             api.prevent_close();
@@ -157,6 +288,8 @@ pub fn run() {
             if std::env::args().any(|arg| arg == "--minimized") {
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.hide();
+                    #[cfg(target_os = "macos")]
+                    tray::set_tray_only(app.handle(), true);
                 }
             }
 
