@@ -1,5 +1,5 @@
 import { clamp } from "./utils";
-import type { ScreenSample } from "@/types";
+import type { ColorConfig, ScreenSample, SmartBrightnessMetrics } from "@/types";
 
 /** How often the screen is sampled while smart brightness is enabled. */
 export const SMART_BRIGHTNESS_INTERVAL_MS = 1500;
@@ -121,6 +121,31 @@ export function targetBrightness(
   // Keep one decimal so every strength step produces a real, if subtle,
   // change on the display instead of rounding to the same integer.
   return Math.round(clamp(base * (1 - dim), lower, upper) * 10) / 10;
+}
+
+/**
+ * Overlays the brightness that smart brightness currently has on screen onto a
+ * saved display configuration.
+ *
+ * Recovery paths (wake, display changes, the periodic heartbeat) replay the
+ * saved preset. Replaying the raw base brightness would visibly undo the
+ * dimming, and the sampler's debounce will not put it back until the on-screen
+ * content changes, so the effective value has to be replayed instead.
+ *
+ * Metrics are ignored when they were measured against a different preset;
+ * they become valid again after the next sample.
+ */
+export function withAppliedBrightness(
+  config: ColorConfig,
+  metrics: SmartBrightnessMetrics | undefined,
+): ColorConfig {
+  if (!metrics || !Number.isFinite(metrics.appliedBrightness)) {
+    return config;
+  }
+  if (Math.abs(metrics.baseBrightness - config.brightness) >= 0.5) {
+    return config;
+  }
+  return { ...config, brightness: clamp(metrics.appliedBrightness, 0, 100) };
 }
 
 /** Ease-out curve used by the visible transition. */
