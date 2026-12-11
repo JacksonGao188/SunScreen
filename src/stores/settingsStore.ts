@@ -112,13 +112,15 @@ async function syncAutostart(value: boolean) {
   if (!isTauri()) return;
   try {
     const autostart = await import("@tauri-apps/plugin-autostart");
-    const current = await autostart.isEnabled();
-    if (current !== value) {
-      if (value) {
-        await autostart.enable();
-      } else {
-        await autostart.disable();
-      }
+    if (value) {
+      // Always rewrite the login item with the current executable. On macOS
+      // `isEnabled()` only checks that the LaunchAgent plist exists, not which
+      // binary it launches, so an item registered by an older or dev build
+      // would otherwise keep starting that build forever (e.g. after moving
+      // the .app or switching between debug and release builds).
+      await autostart.enable();
+    } else if (await autostart.isEnabled()) {
+      await autostart.disable();
     }
   } catch {
     // Login items can be restricted by the OS; the setting is still stored.
