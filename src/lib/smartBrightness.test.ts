@@ -6,8 +6,13 @@ import {
   easeOutCubic,
   smoothstep,
   targetBrightness,
+  withAppliedBrightness,
 } from "./smartBrightness";
-import type { ScreenSample } from "@/types";
+import {
+  DEFAULT_COLOR_CONFIG,
+  type ScreenSample,
+  type SmartBrightnessMetrics,
+} from "@/types";
 
 const sample = (overrides: Partial<ScreenSample> = {}): ScreenSample => ({
   whiteRatio: 0.25,
@@ -143,6 +148,60 @@ describe("targetBrightness", () => {
 
   it("handles a zero base brightness", () => {
     expect(targetBrightness(0, whiteScreen())).toBe(0);
+  });
+});
+
+describe("withAppliedBrightness", () => {
+  const metrics = (
+    overrides: Partial<SmartBrightnessMetrics> = {},
+  ): SmartBrightnessMetrics => ({
+    displayId: "display-1",
+    whiteRatio: 0.5,
+    blackRatio: 0.1,
+    baseBrightness: 100,
+    targetBrightness: 80,
+    appliedBrightness: 80,
+    score: 0.6,
+    updatedAt: Date.now(),
+    ...overrides,
+  });
+
+  it("keeps the saved preset when smart brightness has no metrics", () => {
+    expect(withAppliedBrightness(DEFAULT_COLOR_CONFIG, undefined)).toEqual(
+      DEFAULT_COLOR_CONFIG,
+    );
+  });
+
+  it("replays the applied brightness instead of the base brightness", () => {
+    expect(withAppliedBrightness(DEFAULT_COLOR_CONFIG, metrics()).brightness).toBe(
+      80,
+    );
+  });
+
+  it("ignores metrics measured against another preset", () => {
+    const config = { ...DEFAULT_COLOR_CONFIG, brightness: 55 };
+    const stale = metrics({ baseBrightness: 100, appliedBrightness: 80 });
+    expect(withAppliedBrightness(config, stale).brightness).toBe(55);
+  });
+
+  it("clamps the applied brightness into the valid range", () => {
+    expect(
+      withAppliedBrightness(DEFAULT_COLOR_CONFIG, metrics({ appliedBrightness: 140 }))
+        .brightness,
+    ).toBe(100);
+    expect(
+      withAppliedBrightness(DEFAULT_COLOR_CONFIG, metrics({ appliedBrightness: -5 }))
+        .brightness,
+    ).toBe(0);
+  });
+
+  it("ignores non-finite values", () => {
+    expect(
+      withAppliedBrightness(
+        DEFAULT_COLOR_CONFIG,
+        metrics({ appliedBrightness: Number.NaN }),
+      ).brightness,
+    ).toBe(DEFAULT_COLOR_CONFIG.brightness);
   });
 });
 

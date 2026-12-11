@@ -3,6 +3,7 @@ import { displayService } from "@/services/displayService";
 import { settingsService } from "@/services/settingsService";
 import { useSmartBrightnessStore } from "@/stores/smartBrightnessStore";
 import { displaySupportsControl } from "@/lib/display";
+import { withAppliedBrightness } from "@/lib/smartBrightness";
 import { call, normalizeError } from "@/services/backend";
 import {
   DEFAULT_COLOR_CONFIG,
@@ -88,10 +89,9 @@ interface DisplayStore {
   clearError: () => void;
 }
 
-async function pushConfig(
+async function runApply(
   display: DisplayInfo,
-  config: ColorConfig,
-  enabled: boolean,
+  apply: () => Promise<void>,
 ): Promise<boolean> {
   if (!displaySupportsControl(display.capabilities)) {
     return true;
@@ -100,7 +100,7 @@ async function pushConfig(
     applying: { ...state.applying, [display.id]: true },
   }));
   try {
-    await displayService.apply(display.id, display.platformId, config, enabled);
+    await apply();
     useDisplayStore.setState((state) => ({
       applying: { ...state.applying, [display.id]: false },
     }));
@@ -112,6 +112,30 @@ async function pushConfig(
     }));
     return false;
   }
+}
+
+async function pushConfig(
+  display: DisplayInfo,
+  config: ColorConfig,
+  enabled: boolean,
+): Promise<boolean> {
+  return runApply(display, () =>
+    displayService.apply(display.id, display.platformId, config, enabled),
+  );
+}
+
+/**
+ * Applies a configuration without saving it as the display's preset. Used when
+ * replaying what is actually on screen (smart brightness, wake recovery) so
+ * the temporary override does not leak into the user's saved brightness.
+ */
+async function pushTransientConfig(
+  display: DisplayInfo,
+  config: ColorConfig,
+): Promise<boolean> {
+  return runApply(display, () =>
+    displayService.applyBrightness(display.platformId, config),
+  );
 }
 
 export const useDisplayStore = create<DisplayStore>((set, get) => ({
@@ -451,7 +475,25 @@ export const useDisplayStore = create<DisplayStore>((set, get) => ({
     if (state.previewing || !state.enabled || state.displays.length === 0) {
       return;
     }
-    await state.applyAll(true);
+    // Smart brightness keeps a temporary brightness override on top of the
+    // saved preset. Replaying the raw preset here (after wake or a display
+    // change) would undo the dimming, and the sampler's debounce would not
+    // restore it until the sampled content changes.
+    const smart = useSmartBrightnessStore.getState();
+    const metrics = smart.permission === "granted" ? smart.metrics : {};
+    await Promise.all(
+      state.displays
+        .filter((display) => displaySupportsControl(display.capabilities))
+        .map((display) =>
+          pushTransientConfig(
+            display,
+            withAppliedBrightness(
+              state.configs[display.id] ?? DEFAULT_COLOR_CONFIG,
+              metrics[display.id],
+            ),
+          ),
+        ),
+    );
   },
 
   resetDisplay: async (displayId) => {
