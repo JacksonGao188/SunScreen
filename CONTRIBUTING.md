@@ -57,7 +57,7 @@ cd src-tauri && cargo test   # Rust 单元测试
 
 ## 文档与截图
 
-- 中英文 README 分别在 [`README.md`](./README.md) 与 [`README.en.md`](./README.en.md)，更新功能或截图时请同步两者。
+- 中英文 README 分别在 [`README.zh-CN.md`](./README.zh-CN.md) 与 [`README.md`](./README.md)，更新功能或截图时请同步两者。
 - 更新项目截图可先运行 `pnpm preview --host 127.0.0.1 --port 4173`，再执行：
 
 ```bash

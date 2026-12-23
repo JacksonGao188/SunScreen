@@ -1,197 +1,197 @@
-# SunScreen（晴幕）
+# SunScreen
 
-> 让每一块屏幕，都更舒适。
+> Making every screen a little more comfortable.
 
-轻量、本地优先的屏幕护眼与色彩管理软件。基于 **Tauri 2 + React 19 + TypeScript + Rust + SQLite** 构建，无需注册、登录或联网，无遥测、无远端数据库。
+A lightweight, local-first screen comfort and color management app built with **Tauri 2 + React 19 + TypeScript + Rust + SQLite**. No sign-up, no login, no network required — no telemetry, no remote database.
 
-[English](./README.en.md) | 简体中文
+English | [简体中文](./README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](./CONTRIBUTING.en.md)
 
-![首页控制台](./docs/screenshots/dashboard-dark.png)
+![Dashboard](./docs/screenshots/en/dashboard-dark.png)
 
-## 功能特性
+## Features
 
-- **首页控制台**：护眼总开关、当前模式、亮度 / 色温实时调节、效果预览、快捷模式、自动调节状态
-- **多显示器管理**：每台显示器独立保存亮度、色温、RGB、Gamma、对比度、饱和度；支持同步所有显示器
-- **护眼模式与预设**：8 个内置模式（日间 / 暖光 / 夜间 / 阅读 / 编程 / 设计 / 观影 / 睡前），支持创建、编辑、复制、删除自定义预设；编辑预设时参数实时应用到屏幕，取消 / 关闭自动恢复原状态
-- **智能亮度**：通过本机屏幕明暗采样（ScreenCaptureKit）计算综合舒适度，在该模式亮度基础上向下微调；力度 0–10 可调，默认关闭，macOS 14+ 需要“屏幕录制”权限；采样仅在内存中统计，不保存、不上传画面
-- **自动调节**：按星期与时间段切换预设；支持手动经纬度或系统定位计算日出日落，并在过渡时间内平滑混合日间 / 夜间预设
-- **休息提醒**：20-20-20 计时、桌面通知、提示音、全屏休息提醒
-- **使用统计**：本地记录护眼时长与模式分布（近 7 天），可清除
-- **系统集成**：系统托盘、快速预设、全局快捷键（含“重置所有显示器”与冲突检测）、开机启动、关闭窗口驻留托盘
-- **完整离线**：SQLite 本地数据库，JSON 备份导入 / 导出，每日自动本地备份（保留最近 7 份）
+- **Dashboard**: master eye-care switch, current mode, real-time brightness / color temperature adjustment, live preview, quick modes, automation status
+- **Multi-display management**: each display stores its own brightness, color temperature, RGB, gamma, contrast and saturation; optional sync across all displays
+- **Eye-care modes & presets**: 8 built-in modes (Day / Warm / Night / Reading / Coding / Design / Movie / Sleep), plus create, edit, duplicate and delete custom presets; edits apply live and revert automatically on cancel/close
+- **Smart brightness**: measures on-screen luminance locally via ScreenCaptureKit, computes a comfort score and dials brightness down from the current mode's level; adjustable strength (0–10), off by default, requires Screen Recording permission on macOS 14+; sampling stays in memory and is never saved or uploaded
+- **Automation**: switch presets by day of week and time window; manual latitude/longitude or system location for sunrise/sunset with smooth daytime/night preset blending during the transition
+- **Break reminders**: 20-20-20 timer, desktop notifications, sound alert, full-screen break reminder
+- **Usage statistics**: local eye-care duration and mode distribution for the last 7 days, clearable
+- **System integration**: system tray, quick presets, global shortcuts (including "Reset all displays" with conflict detection), launch at login, stay in tray when window is closed
+- **Fully offline**: local SQLite database, JSON backup import/export, daily automatic local backup (last 7 kept)
 
-## 界面截图
+## Screenshots
 
-| 显示器管理 | 护眼模式 | 自动调节 |
+| Displays | Eye Care | Automation |
 | --- | --- | --- |
-| ![Displays](./docs/screenshots/displays-dark.png) | ![Eye Care](./docs/screenshots/eye-care-dark.png) | ![Automation](./docs/screenshots/automation-dark.png) |
+| ![Displays](./docs/screenshots/en/displays-dark.png) | ![Eye Care](./docs/screenshots/en/eye-care-dark.png) | ![Automation](./docs/screenshots/en/automation-dark.png) |
 
-| 休息提醒 | 使用统计 | 设置 |
+| Breaks | Statistics | Settings |
 | --- | --- | --- |
-| ![Breaks](./docs/screenshots/breaks-dark.png) | ![Statistics](./docs/screenshots/statistics-populated-dark.png) | ![Settings](./docs/screenshots/settings-dark.png) |
+| ![Breaks](./docs/screenshots/en/breaks-dark.png) | ![Statistics](./docs/screenshots/en/statistics-populated-dark.png) | ![Settings](./docs/screenshots/en/settings-dark.png) |
 
-更多深浅色与多语言 / RTL 截图见 [`docs/screenshots/`](./docs/screenshots/)。
+Light/dark and multilingual / RTL screenshots are available in [`docs/screenshots/`](./docs/screenshots/).
 
-## 支持平台
+## Platform support
 
-发布渠道为 **Apple App Store（macOS + iPad）**。仓库保留了 Windows 平台适配代码，但 Windows 不是当前发布目标。
+Distribution is **Apple App Store only (macOS + iPad)**. Windows platform code is kept in the repository, but Windows is not a current release target.
 
-| 能力 | macOS | Windows | iPadOS |
+| Capability | macOS | Windows | iPadOS |
 | --- | --- | --- | --- |
-| 系统级色彩调整 | ✅ Gamma 传输表 | ✅ Gamma Ramp | ❌ 仅应用内 |
-| 色温 / RGB / Gamma / 对比度 | ✅ 软件 LUT | ✅ 软件 LUT | ✅ 应用内 |
-| 硬件亮度 | ❌ 无公开 API | ✅ DDC/CI（显示器支持时） | ❌ |
-| 软件亮度 | ✅ | ✅ | ✅ 应用内 |
-| 饱和度 | ⚠️ 每通道近似 | ⚠️ 每通道近似 | ✅ 应用内 |
-| 系统定位（日出日落） | ✅ 打包版 + 系统授权 | ❌ 手动经纬度 | ❌ 手动经纬度 |
-| 智能亮度（画面明暗采样） | ✅ macOS 14+，需屏幕录制权限 | ❌ 当前版本 | ❌ |
-| 多显示器 | ✅ | ✅ | — |
-| 显示器热插拔 | ✅ CG 回调 | ⚠️ 前台刷新兜底 | — |
-| 托盘 / 全局快捷键 / 开机启动 | ✅ | ✅ | ❌ 系统不允许 |
+| System-level color adjustment | ✅ Gamma transfer table | ✅ Gamma ramp | ❌ In-app only |
+| Color temperature / RGB / gamma / contrast | ✅ Software LUT | ✅ Software LUT | ✅ In-app |
+| Hardware brightness | ❌ No public API | ✅ DDC/CI (when supported) | ❌ |
+| Software brightness | ✅ | ✅ | ✅ In-app |
+| Saturation | ⚠️ Per-channel approximation | ⚠️ Per-channel approximation | ✅ In-app |
+| System location (sunrise/sunset) | ✅ Packaged build + system permission | ❌ Manual lat/lon | ❌ Manual lat/lon |
+| Smart brightness (luminance sampling) | ✅ macOS 14+, Screen Recording permission | ❌ Not in this version | ❌ |
+| Multi-display | ✅ | ✅ | — |
+| Display hot-plug | ✅ CG callbacks | ⚠️ Foreground refresh fallback | — |
+| Tray / global shortcuts / launch at login | ✅ | ✅ | ❌ Not allowed by OS |
 
-说明：
+Notes:
 
-- **macOS** 首次修改前会读取并保存原始 1024 级 Gamma 传输表，退出、关闭护眼或重置时精确恢复；Sidecar / AirPlay 等虚拟显示器会被自动过滤。
-- **iPadOS** 仅提供应用内滤镜，界面会明确标注“仅应用内”，且不显示桌面级快捷键 / 托盘设置。
-- 灰度 / 黑白模式无法通过 Gamma 表真实实现，因此不提供该功能。
+- **macOS** saves the original 1024-entry gamma table before the first change and restores it precisely on quit, when eye care is turned off, or on reset. Sidecar / AirPlay virtual displays are filtered out automatically.
+- **iPadOS** provides in-app filters only; the UI clearly labels them "in-app only" and hides desktop-only features such as shortcuts and tray settings.
+- Grayscale / monochrome modes cannot be implemented honestly with gamma tables and are therefore not offered.
 
-## 技术栈
+## Tech stack
 
-| 层 | 技术 | 说明 |
+| Layer | Technology | Notes |
 | --- | --- | --- |
-| UI | React 19、TypeScript、Vite、Tailwind CSS、shadcn/ui 风格组件、Radix UI、Lucide、sonner | 前端界面 |
-| 状态 | Zustand | 客户端状态（`src/stores/`） |
-| 路由 / 国际化 | React Router、i18next | 22 种语言（含 RTL） |
-| 桌面 | Tauri 2、Rust | 桌面壳与原生能力 |
-| 数据库 | SQLite（rusqlite bundled，WAL、外键、版本化迁移） | 本地持久化 |
-| 原生能力 | Quartz Display Services（macOS）、DDC/CI + Gamma Ramp（Windows）、应用内滤镜（iPadOS） | 平台适配层 |
+| UI | React 19, TypeScript, Vite, Tailwind CSS, shadcn/ui-style components, Radix UI, Lucide, sonner | Frontend |
+| State | Zustand | Client state (`src/stores/`) |
+| Routing / i18n | React Router, i18next | 22 languages (incl. RTL) |
+| Desktop | Tauri 2, Rust | Shell and native capabilities |
+| Database | SQLite (rusqlite bundled, WAL, foreign keys, versioned migrations) | Local persistence |
+| Native | Quartz Display Services (macOS), DDC/CI + Gamma Ramp (Windows), in-app filters (iPadOS) | Platform adapter layer |
 
-## 支持语言
+## Languages
 
-简体中文、繁體中文、English、हिन्दी、Español、العربية、Français、বাংলা、Português (Brasil)、Bahasa Indonesia、اردو、Русский、Deutsch、日本語、Naijá (Nigerian Pidgin)、العربية المصرية、मराठी、Tiếng Việt、తెలుగు、Kiswahili、Hausa、한국어。
+简体中文, 繁體中文, English, हिन्दी, Español, العربية, Français, বাংলা, Português (Brasil), Bahasa Indonesia, اردو, Русский, Deutsch, 日本語, Naijá (Nigerian Pidgin), العربية المصرية, मराठी, Tiếng Việt, తెలుగు, Kiswahili, Hausa, 한국어.
 
-阿拉伯语、埃及阿拉伯语和乌尔都语启用 RTL 布局；原生应用菜单与托盘菜单会随语言即时切换。
+Arabic, Egyptian Arabic and Urdu use RTL layout. Native application menus and tray menus switch instantly with the language.
 
-## 快速开始
+## Getting started
 
-### 环境要求
+### Requirements
 
-- Node.js 20.19+（本项目在 22.x 上开发）
-- Rust 1.94+（本项目在 1.100 上构建）
-- macOS 构建需要 Xcode Command Line Tools
-- 包管理器：pnpm
+- Node.js 20.19+ (developed on 22.x)
+- Rust 1.94+ (built on 1.100)
+- Xcode Command Line Tools for macOS builds
+- Package manager: pnpm
 
-### 开发
+### Development
 
 ```bash
 pnpm install
-pnpm dev                  # 浏览器预览（自动使用 mock 后端，不操作真实显示器）
-pnpm tauri dev            # 启动桌面应用
+pnpm dev                  # browser preview (uses the mock backend, never touches real displays)
+pnpm tauri dev            # run the desktop app
 ```
 
-### 构建与测试
+### Build & test
 
 ```bash
 pnpm build                # tsc --noEmit + vite build
 pnpm test                 # Vitest
-cd src-tauri && cargo test   # Rust 单元测试
-pnpm validate:locales     # 校验 22 个语言文件键一致性
+cd src-tauri && cargo test   # Rust unit tests
+pnpm validate:locales     # verify key parity across all 22 locale files
 ```
 
-### 打包
+### Packaging
 
 ```bash
-pnpm tauri build              # 生成当前平台安装包（macOS 为 .app + .dmg）
-pnpm tauri build --bundles app        # 只生成 .app
-pnpm tauri build --debug --no-bundle  # 仅生成可执行文件
+pnpm tauri build              # build current-platform bundles (macOS: .app + .dmg)
+pnpm tauri build --bundles app        # .app only
+pnpm tauri build --debug --no-bundle  # binary only
 ```
 
-详细的签名、DMG 制作与 App Store 发布流程见 [`AGENTS.md`](./AGENTS.md)。
+See [`AGENTS.md`](./AGENTS.md) for signing, DMG creation and App Store release details.
 
-### 辅助脚本
+### Helper scripts
 
-以下脚本需先启动 `pnpm dev` 或 `pnpm preview`：
+Start `pnpm dev` or `pnpm preview` first:
 
-- `node scripts/screenshot.mjs [baseUrl]` — 生成全部页面深浅色截图到 `/tmp/sunscreen-shots`
-- `node scripts/smoke.mjs [baseUrl]` — 浏览器预览 + mock 后端的 UI 交互冒烟测试
-- `node scripts/i18n-shots.mjs` — 多语言 / RTL 截图
-- `node scripts/generate-icon.mjs` — 生成应用图标
+- `node scripts/screenshot.mjs [baseUrl]` — capture light/dark screenshots of all pages to `/tmp/sunscreen-shots`
+- `node scripts/smoke.mjs [baseUrl]` — UI interaction smoke test against the browser preview + mock backend
+- `node scripts/i18n-shots.mjs` — multilingual / RTL screenshots
+- `node scripts/generate-icon.mjs` — generate app icons
 
-### Crate 镜像
+### Crate mirror
 
-本项目的 `src-tauri/.cargo/config.toml` 固定使用 USTC 稀疏 crate 镜像，用于绕过部分网络下不可用的机器级 git 镜像。如果你的网络可直连 crates.io，可删除该文件或改为官方源。
+`src-tauri/.cargo/config.toml` pins the USTC sparse crate mirror to work around machine-level git mirrors that are unreachable on some networks. If you can reach crates.io directly, delete the file or point it at the official registry.
 
-## 目录结构
+## Project structure
 
 ```text
 sun-screen/
-├── src/                          # 前端（React + TS）
+├── src/                          # Frontend (React + TS)
 │   ├── components/
 │   │   ├── common/ controls/ display/ layout/ presets/ schedule/ ui/
 │   ├── hooks/                    # useNow / useUsageTracking / useSmartBrightness / useEffectiveBrightness
-│   ├── lib/                      # 纯逻辑（display / solar / shortcut / smartBrightness / theme / utils）+ Vitest
-│   ├── locales/                  # 22 个语言 JSON + index.ts 注册
+│   ├── lib/                      # Pure logic (display / solar / shortcut / smartBrightness / theme / utils) + Vitest
+│   ├── locales/                  # 22 language JSON files + index.ts registration
 │   ├── pages/                    # Dashboard / Displays / EyeCare / Automation / Breaks / Statistics / Settings
-│   ├── services/                 # 前端 Service 层，统一经 backend.call() 调用 Rust；含浏览器 mock 后端
+│   ├── services/                 # Service layer calling Rust via backend.call(); includes browser mock backend
 │   ├── stores/                   # Zustand stores
-│   ├── types/index.ts            # 共享类型
+│   ├── types/index.ts            # Shared types
 │   └── App.tsx / main.tsx / index.css
-├── src-tauri/                    # Rust 核心
+├── src-tauri/                    # Rust core
 │   ├── src/
-│   │   ├── commands/             # #[tauri::command] 入口
-│   │   ├── platform/             # macos / windows / ios / fallback 适配器
-│   │   ├── display/              # DisplayAdapter 抽象与状态恢复逻辑
-│   │   ├── screen/               # macOS 屏幕明暗采样（智能亮度）
-│   │   ├── color/                # 色温与传输表算法
-│   │   ├── storage/              # SQLite 迁移、预设、任务、统计、备份
+│   │   ├── commands/             # #[tauri::command] entry points
+│   │   ├── platform/             # macos / windows / ios / fallback adapters
+│   │   ├── display/              # DisplayAdapter abstraction and state restoration
+│   │   ├── screen/               # macOS luminance sampling (smart brightness)
+│   │   ├── color/                # Color temperature and transfer-table algorithms
+│   │   ├── storage/              # SQLite migrations, presets, schedules, stats, backups
 │   │   └── i18n.rs menu.rs tray.rs state.rs models.rs error.rs lib.rs / main.rs
 │   ├── tauri.conf.json
-│   └── entitlements.plist        # App Sandbox 权限
+│   └── entitlements.plist        # App Sandbox entitlements
 ├── scripts/                      # validate-locales / screenshot / smoke / i18n-shots / generate-icon
-├── docs/screenshots/             # 深浅色与多语言 / RTL 截图
+├── docs/screenshots/             # Light/dark and multilingual / RTL screenshots
 └── CLAUDE.md / AGENTS.md
 ```
 
-## 架构要点
+## Architecture highlights
 
-- **前后端桥接**：前端所有 Rust 调用统一走 [`src/services/backend.ts`](src/services/backend.ts) 的 `call()`；在普通浏览器中自动切换到 `mockBackend`，因此可在 `pnpm dev` 下独立调试。
-- **平台适配**：能力差异集中在 `src-tauri/src/platform/`，通过统一的 `DisplayAdapter` 接口对外暴露。
-- **安全恢复**：退出、崩溃或切换预设失败时必须恢复原始显示器状态；相关逻辑在 `src-tauri/src/lib.rs` 的 `restore_displays` 以及 `display/`、`storage/` 的恢复状态中。
-- **本地数据**：SQLite 文件 `sunscreen.db` 位于应用数据目录（macOS 为 `~/Library/Application Support/com.sunscreen.app/sunscreen.db`）。应用每天首次启动自动生成 JSON 备份到 `.../com.sunscreen.app/backups/`，仅保留最近 7 份；手动导出的备份保存在用户选择的位置。
-- **国际化**：文案只能来自 `src/locales/*.json`，新增 key 需同步全部 22 个语言文件。
+- **Frontend/backend bridge**: all Rust calls go through `call()` in [`src/services/backend.ts`](src/services/backend.ts); in a regular browser it switches to `mockBackend`, so the UI can be developed standalone with `pnpm dev`.
+- **Platform adapters**: platform differences live in `src-tauri/src/platform/` behind the unified `DisplayAdapter` interface.
+- **Safe restore**: original display state is restored on quit, crash, or preset-switch failure; see `restore_displays` in `src-tauri/src/lib.rs` and the restore state in `display/` and `storage/`.
+- **Local data**: the SQLite file `sunscreen.db` lives in the app data directory (macOS: `~/Library/Application Support/com.sunscreen.app/sunscreen.db`). On the first launch each day the app writes a JSON backup to `.../com.sunscreen.app/backups/` and keeps the latest 7; manual exports go wherever the user chooses.
+- **Internationalization**: all user-facing strings come from `src/locales/*.json`; new keys must be added to all 22 locale files.
 
-## 隐私
+## Privacy
 
-- 智能亮度默认关闭；开启后仅在内存中生成低分辨率临时采样并统计明暗比例，不保存、不上传任何截图或像素数据
-- 除此可选项外，不采集屏幕截图或屏幕内容
-- 不上传使用数据、配置或显示器信息
-- 无远端数据库、无账号、无后台遥测
-- 核心功能完全离线可用
+- Smart brightness is off by default; when enabled, it generates a low-resolution sample in memory and only computes luminance ratios — no screenshots or pixel data are saved or uploaded
+- Apart from that optional feature, the app never captures screen content
+- Usage data, settings and display info are never uploaded
+- No remote database, no accounts, no background telemetry
+- Core functionality works entirely offline
 
-## 分发与更新
+## Distribution & updates
 
-- 仅通过 Apple App Store 分发 macOS + iPad
-- 不集成自更新器；应用内“检查更新”只比较版本并跳转 App Store
-- 自动任务仅在应用运行期间执行，完全退出后不会继续
+- Distributed exclusively via the Apple App Store (macOS + iPad)
+- No built-in updater; in-app "Check for updates" only compares versions and opens the App Store
+- Scheduled tasks run only while the app is running; they do not run after a full quit
 
-## 参与贡献
+## Contributing
 
-欢迎提交 Issue 与 Pull Request！开始前请阅读 [贡献指南](./CONTRIBUTING.md)（[English](./CONTRIBUTING.en.md)）、[行为准则](./CODE_OF_CONDUCT.md) 与 [安全策略](./SECURITY.md)。安全漏洞请通过 GitHub 私密漏洞报告功能提交，勿公开 Issue。
+Issues and pull requests are welcome! Before you start, please read the [Contributing Guide](./CONTRIBUTING.en.md) ([简体中文](./CONTRIBUTING.md)), [Code of Conduct](./CODE_OF_CONDUCT.md) and [Security Policy](./SECURITY.md). For security vulnerabilities, use GitHub's private vulnerability reporting instead of a public issue.
 
-本项目基于 [MIT License](./LICENSE) 开源。
+This project is licensed under the [MIT License](./LICENSE).
 
-## 文档
+## Documentation
 
-| 文件 | 用途 |
+| File | Purpose |
 | --- | --- |
-| [`CLAUDE.md`](./CLAUDE.md) | 完整项目知识库：功能、技术栈、结构、命令、架构、平台能力、隐私 |
-| [`AGENTS.md`](./AGENTS.md) | Agent 操作手册：编码规范、工作流程、打包发布、DoD |
-| [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md) | 贡献指南（中文 / English） |
-| [`SECURITY.md`](./SECURITY.md) | 安全策略与漏洞报告方式 |
-| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | 社区行为准则 |
-| [`LICENSE`](./LICENSE) | MIT 开源许可证 |
-| [`docs/screenshots/`](./docs/screenshots/) | 深浅色主题与多语言 / RTL 界面截图 |
-| [`scripts/`](./scripts/) | 语言校验、截图、冒烟测试、图标生成 |
+| [`CLAUDE.md`](./CLAUDE.md) | Full project knowledge base (Chinese): features, stack, structure, commands, architecture, platform support, privacy |
+| [`AGENTS.md`](./AGENTS.md) | Agent handbook (Chinese): coding conventions, workflow, packaging/release, definition of done |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md) | Contributing guide (Chinese / English) |
+| [`SECURITY.md`](./SECURITY.md) | Security policy and vulnerability reporting |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Community code of conduct |
+| [`LICENSE`](./LICENSE) | MIT license |
+| [`docs/screenshots/`](./docs/screenshots/) | Light/dark and multilingual / RTL screenshots |
+| [`scripts/`](./scripts/) | Locale validation, screenshots, smoke test, icon generation |

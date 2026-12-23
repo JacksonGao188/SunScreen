@@ -57,7 +57,7 @@ See [`CLAUDE.md`](./CLAUDE.md) and [`AGENTS.md`](./AGENTS.md) for architecture a
 
 ## Docs and screenshots
 
-- Chinese and English READMEs live in [`README.md`](./README.md) and [`README.en.md`](./README.en.md); keep both in sync.
+- Chinese and English READMEs live in [`README.zh-CN.md`](./README.zh-CN.md) and [`README.md`](./README.md); keep both in sync.
 - To refresh screenshots, run `pnpm preview --host 127.0.0.1 --port 4173`, then:
 
 ```bash
