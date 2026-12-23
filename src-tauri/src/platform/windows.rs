@@ -178,7 +178,12 @@ fn physical_monitor_description(hmonitor: HMONITOR) -> Option<String> {
     let monitors = open_physical_monitors(hmonitor)?;
     let description = monitors
         .first()
-        .map(|m| wide_to_string(&m.szPhysicalMonitorDescription))
+        .map(|m| {
+            // PHYSICAL_MONITOR is a packed struct, so its array field must be
+            // copied out before taking a reference to it.
+            let raw = m.szPhysicalMonitorDescription;
+            wide_to_string(&raw)
+        })
         .filter(|s| !s.trim().is_empty());
     close_physical_monitors(&monitors);
     description

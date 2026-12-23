@@ -38,9 +38,13 @@ pub fn build_app_menu(app: &AppHandle, language: &str) -> tauri::Result<Menu<Wry
     };
     let close_window = tr(language, "nativeMenu.closeWindow", "Close Window");
     let about_app = tr(language, "nativeMenu.aboutApp", "About SunScreen");
+    #[cfg(target_os = "macos")]
     let services = tr(language, "nativeMenu.services", "Services");
+    #[cfg(target_os = "macos")]
     let hide_app = tr(language, "nativeMenu.hideApp", "Hide SunScreen");
+    #[cfg(target_os = "macos")]
     let hide_others = tr(language, "nativeMenu.hideOthers", "Hide Others");
+    #[cfg(target_os = "macos")]
     let show_all = tr(language, "nativeMenu.showAll", "Show All");
     let quit = tr(language, "nativeMenu.quit", "Quit SunScreen");
     let open_settings = tr(language, "nativeMenu.openSettings", "Open Settings…");
