@@ -1,8 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { solarTimes, twilightState } from "./solar";
 
 describe("solar", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("returns a sunrise before sunset", () => {
+    // The assertions below describe Beijing local time; pin the timezone so
+    // the test does not depend on the runner's TZ (CI uses UTC).
+    vi.spyOn(Date.prototype, "getTimezoneOffset").mockReturnValue(-480);
     const times = solarTimes(new Date(2026, 5, 21, 12), 30.2741, 120.1551);
     expect(times).not.toBeNull();
     expect(times!.sunrise).toBeGreaterThanOrEqual(0);
