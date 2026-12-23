@@ -19,6 +19,7 @@ import {
   MOCK_DISPLAYS,
   buildSystemPresets,
 } from "./mockData";
+import { normalizeAccelerator } from "@/lib/shortcut";
 
 const STORAGE_KEY = "sunscreen-mock-db-v1";
 
@@ -396,6 +397,8 @@ export async function mockInvoke<T>(
 
     case "register_shortcuts": {
       const shortcuts = (args.shortcuts as ShortcutDef[]) ?? [];
+      const isMac =
+        typeof navigator !== "undefined" && navigator.userAgent.includes("Mac");
       const seen = new Map<string, string>();
       const results: ShortcutResult[] = [];
       for (const shortcut of shortcuts) {
@@ -408,7 +411,8 @@ export async function mockInvoke<T>(
           });
           continue;
         }
-        const existing = seen.get(shortcut.accelerator);
+        const normalized = normalizeAccelerator(shortcut.accelerator, isMac);
+        const existing = seen.get(normalized);
         if (existing) {
           results.push({
             action: shortcut.action,
@@ -418,7 +422,7 @@ export async function mockInvoke<T>(
           });
           continue;
         }
-        seen.set(shortcut.accelerator, shortcut.action);
+        seen.set(normalized, shortcut.action);
         results.push({
           action: shortcut.action,
           accelerator: shortcut.accelerator,

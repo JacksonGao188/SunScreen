@@ -232,7 +232,7 @@ export const DEFAULT_SETTINGS_MAP: Record<string, string> = {
   location_lon: "",
   location_label: "",
   transition_minutes: "30",
-  reminder_enabled: "true",
+  reminder_enabled: "false",
   reminder_work_minutes: "20",
   reminder_break_seconds: "20",
   reminder_notify: "true",

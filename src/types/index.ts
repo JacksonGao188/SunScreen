@@ -301,7 +301,7 @@ export const DEFAULT_SHORTCUTS: ShortcutDef[] = [
 ];
 
 export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
-  enabled: true,
+  enabled: false,
   workMinutes: 20,
   breakSeconds: 20,
   notify: true,

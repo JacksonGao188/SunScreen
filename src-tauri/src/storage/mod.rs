@@ -209,7 +209,7 @@ impl Database {
             ("location_lon", ""),
             ("location_label", ""),
             ("transition_minutes", "30"),
-            ("reminder_enabled", "true"),
+            ("reminder_enabled", "false"),
             ("reminder_work_minutes", "20"),
             ("reminder_break_seconds", "20"),
             ("reminder_notify", "true"),
@@ -589,7 +589,7 @@ impl Database {
                 WHEN 'location_lon' THEN ''
                 WHEN 'location_label' THEN ''
                 WHEN 'transition_minutes' THEN '30'
-                WHEN 'reminder_enabled' THEN 'true'
+                WHEN 'reminder_enabled' THEN 'false'
                 WHEN 'reminder_work_minutes' THEN '20'
                 WHEN 'reminder_break_seconds' THEN '20'
                 WHEN 'reminder_notify' THEN 'true'

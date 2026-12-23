@@ -12,7 +12,10 @@ fn register_all(app: &AppHandle, shortcuts: &[ShortcutDef]) -> Vec<ShortcutResul
     let _ = manager.unregister_all();
 
     let mut results = Vec::with_capacity(shortcuts.len());
-    let mut seen: HashMap<String, String> = HashMap::new();
+    // Keyed by the parsed hotkey id so equivalent accelerators (for example
+    // `Cmd+Shift+E` and `CmdOrCtrl+Shift+E` on macOS, or `Ctrl` and
+    // `CmdOrCtrl` on Windows) are recognized as the same shortcut.
+    let mut seen: HashMap<u32, String> = HashMap::new();
 
     for def in shortcuts {
         let accelerator = def.accelerator.trim().to_string();
@@ -26,7 +29,20 @@ fn register_all(app: &AppHandle, shortcuts: &[ShortcutDef]) -> Vec<ShortcutResul
             continue;
         }
 
-        if let Some(existing) = seen.get(&accelerator) {
+        let shortcut = match Shortcut::from_str(&accelerator) {
+            Ok(shortcut) => shortcut,
+            Err(err) => {
+                results.push(ShortcutResult {
+                    action: def.action.clone(),
+                    accelerator,
+                    success: false,
+                    error: Some(format!("Invalid shortcut: {err}")),
+                });
+                continue;
+            }
+        };
+
+        if let Some(existing) = seen.get(&shortcut.id()) {
             results.push(ShortcutResult {
                 action: def.action.clone(),
                 accelerator,
@@ -35,30 +51,22 @@ fn register_all(app: &AppHandle, shortcuts: &[ShortcutDef]) -> Vec<ShortcutResul
             });
             continue;
         }
-        seen.insert(accelerator.clone(), def.action.clone());
+        seen.insert(shortcut.id(), def.action.clone());
 
-        let result = match Shortcut::from_str(&accelerator) {
-            Ok(shortcut) => match manager.register(shortcut) {
-                Ok(()) => ShortcutResult {
-                    action: def.action.clone(),
-                    accelerator,
-                    success: true,
-                    error: None,
-                },
-                Err(err) => ShortcutResult {
-                    action: def.action.clone(),
-                    accelerator,
-                    success: false,
-                    error: Some(format!(
-                        "The system rejected this shortcut (it may be used by another app): {err}"
-                    )),
-                },
+        let result = match manager.register(shortcut) {
+            Ok(()) => ShortcutResult {
+                action: def.action.clone(),
+                accelerator,
+                success: true,
+                error: None,
             },
             Err(err) => ShortcutResult {
                 action: def.action.clone(),
                 accelerator,
                 success: false,
-                error: Some(format!("Invalid shortcut: {err}")),
+                error: Some(format!(
+                    "The system rejected this shortcut (it may be used by another app): {err}"
+                )),
             },
         };
         results.push(result);

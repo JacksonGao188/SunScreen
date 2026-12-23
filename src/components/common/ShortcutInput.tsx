@@ -38,6 +38,10 @@ function keyToken(event: KeyboardEvent): string | null {
       return "Enter";
     case "Backspace":
       return "Backspace";
+    case "Delete":
+      return "Delete";
+    case "Insert":
+      return "Insert";
     case "Tab":
       return "Tab";
     case "Home":
@@ -53,9 +57,21 @@ function keyToken(event: KeyboardEvent): string | null {
   }
 }
 
-function acceleratorFromEvent(event: KeyboardEvent): string | null {
+function acceleratorFromEvent(
+  event: KeyboardEvent,
+  isMac: boolean,
+): string | null {
   const modifiers: string[] = [];
-  if (event.metaKey || event.ctrlKey) modifiers.push("CmdOrCtrl");
+  // Keep Command/Control (and Windows/Super) distinct. Collapsing them into
+  // CmdOrCtrl makes Ctrl+... on macOS register as Command+... instead, so the
+  // shortcut the user just pressed would not trigger.
+  if (isMac) {
+    if (event.metaKey) modifiers.push("Cmd");
+    if (event.ctrlKey) modifiers.push("Ctrl");
+  } else {
+    if (event.ctrlKey) modifiers.push("Ctrl");
+    if (event.metaKey) modifiers.push("Super");
+  }
   if (event.altKey) modifiers.push("Alt");
   if (event.shiftKey) modifiers.push("Shift");
   if (modifiers.length === 0) return null;
@@ -70,6 +86,15 @@ export function formatShortcut(accelerator: string, isMac: boolean): string {
     switch (part) {
       case "CmdOrCtrl":
         return isMac ? "⌘" : "Ctrl";
+      case "Cmd":
+      case "Command":
+        return isMac ? "⌘" : "Cmd";
+      case "Super":
+      case "Meta":
+        return isMac ? "⌘" : "Win";
+      case "Ctrl":
+      case "Control":
+        return isMac ? "⌃" : "Ctrl";
       case "Shift":
         return isMac ? "⇧" : "Shift";
       case "Alt":
@@ -96,6 +121,20 @@ export function formatShortcut(accelerator: string, isMac: boolean): string {
         return "[";
       case "BracketRight":
         return "]";
+      case "Comma":
+        return ",";
+      case "Period":
+        return ".";
+      case "Slash":
+        return "/";
+      case "Semicolon":
+        return ";";
+      case "Quote":
+        return "'";
+      case "Backquote":
+        return "`";
+      case "Backslash":
+        return "\\";
       default:
         return part;
     }
@@ -124,11 +163,12 @@ export function ShortcutInput({
 
   useEffect(() => {
     if (!recording) return;
+    const stop = () => setRecording(false);
     const handler = (event: KeyboardEvent) => {
       event.preventDefault();
       event.stopPropagation();
       if (event.key === "Escape") {
-        setRecording(false);
+        stop();
         return;
       }
       if (
@@ -136,15 +176,31 @@ export function ShortcutInput({
       ) {
         return;
       }
-      const accelerator = acceleratorFromEvent(event);
+      const accelerator = acceleratorFromEvent(event, isMac);
       if (accelerator) {
         onChange(accelerator);
-        setRecording(false);
+        stop();
+      }
+    };
+    // Clicking anywhere outside this button cancels recording; this also keeps
+    // only one shortcut row in recording mode at a time.
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (
+        buttonRef.current &&
+        target instanceof Node &&
+        !buttonRef.current.contains(target)
+      ) {
+        stop();
       }
     };
     window.addEventListener("keydown", handler, true);
-    return () => window.removeEventListener("keydown", handler, true);
-  }, [recording, onChange]);
+    window.addEventListener("pointerdown", handlePointerDown, true);
+    return () => {
+      window.removeEventListener("keydown", handler, true);
+      window.removeEventListener("pointerdown", handlePointerDown, true);
+    };
+  }, [recording, onChange, isMac]);
 
   return (
     <button

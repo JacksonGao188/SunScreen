@@ -168,7 +168,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
         ? (raw.language as Language)
         : "zh-CN";
       const reminder: ReminderSettings = {
-        enabled: parseBool(raw.reminder_enabled, true),
+        enabled: parseBool(raw.reminder_enabled, false),
         workMinutes: Math.min(
           180,
           Math.max(1, parseNumber(raw.reminder_work_minutes, 20)),
