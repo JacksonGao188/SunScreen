@@ -6,6 +6,9 @@ A lightweight, local-first screen comfort and color management app built with **
 
 English | [简体中文](./README.md)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](./CONTRIBUTING.en.md)
+
 ![Dashboard](./docs/screenshots/en/dashboard-dark.png)
 
 ## Features
@@ -174,11 +177,21 @@ sun-screen/
 - No built-in updater; in-app "Check for updates" only compares versions and opens the App Store
 - Scheduled tasks run only while the app is running; they do not run after a full quit
 
+## Contributing
+
+Issues and pull requests are welcome! Before you start, please read the [Contributing Guide](./CONTRIBUTING.en.md) ([简体中文](./CONTRIBUTING.md)), [Code of Conduct](./CODE_OF_CONDUCT.md) and [Security Policy](./SECURITY.md). For security vulnerabilities, use GitHub's private vulnerability reporting instead of a public issue.
+
+This project is licensed under the [MIT License](./LICENSE).
+
 ## Documentation
 
 | File | Purpose |
 | --- | --- |
 | [`CLAUDE.md`](./CLAUDE.md) | Full project knowledge base (Chinese): features, stack, structure, commands, architecture, platform support, privacy |
 | [`AGENTS.md`](./AGENTS.md) | Agent handbook (Chinese): coding conventions, workflow, packaging/release, definition of done |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md) | Contributing guide (Chinese / English) |
+| [`SECURITY.md`](./SECURITY.md) | Security policy and vulnerability reporting |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Community code of conduct |
+| [`LICENSE`](./LICENSE) | MIT license |
 | [`docs/screenshots/`](./docs/screenshots/) | Light/dark and multilingual / RTL screenshots |
 | [`scripts/`](./scripts/) | Locale validation, screenshots, smoke test, icon generation |

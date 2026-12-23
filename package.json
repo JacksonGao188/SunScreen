@@ -1,6 +1,7 @@
 {
   "name": "SunScreen",
   "private": true,
+  "license": "MIT",
   "version": "1.0.0",
   "type": "module",
   "description": "SunScreen (晴幕) — Smart Screen Comfort & Color Manager",

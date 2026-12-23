@@ -5,6 +5,7 @@ description = "SunScreen - Smart Screen Comfort & Color Manager"
 authors = ["SunScreen"]
 edition = "2021"
 rust-version = "1.94"
+license = "MIT"
 
 [lib]
 name = "sunscreen_lib"
