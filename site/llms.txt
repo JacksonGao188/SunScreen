@@ -8,8 +8,8 @@
 - License: MIT (free and open source)
 - Repository: https://github.com/JacksonGao188/SunScreen
 - Downloads: https://github.com/JacksonGao188/SunScreen/releases
-- Latest Windows release: v1.0.1 (Windows x64: NSIS installer, MSI, portable ZIP; unsigned build)
-- macOS Apple Silicon DMG: v1.0.0 on GitHub Releases
+- Latest release: v1.0.1 — includes both Windows x64 (NSIS installer, MSI, portable ZIP; unsigned) and macOS Apple Silicon DMG (ad-hoc signed, not notarized)
+- Every GitHub Release ships both a macOS (Apple Silicon) and Windows installer
 - Supported platforms: macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, iPadOS (in-app filters only)
 - Languages: 22, including RTL layouts (Arabic, Egyptian Arabic, Urdu)
 - Privacy: local SQLite database, daily local backups (7 kept), no remote database, no account, no telemetry
@@ -49,7 +49,8 @@
 ## Downloads and versions
 
 - Windows x64: v1.0.1 — SunScreen_1.0.1_x64-setup.exe, SunScreen_1.0.1_x64_en-US.msi, SunScreen_1.0.1_x64-portable.zip (GitHub Releases; unsigned).
-- macOS Apple Silicon: v1.0.0 DMG on GitHub Releases; macOS and iPadOS are prepared for App Store distribution.
+- macOS Apple Silicon: v1.0.1 — SunScreen_1.0.1_aarch64.dmg (GitHub Releases; ad-hoc signed, not notarized).
+- Every GitHub Release includes both macOS and Windows installers. macOS and iPadOS are also prepared for App Store distribution.
 - Build from source: see https://github.com/JacksonGao188/SunScreen#readme
 
 ## Optional

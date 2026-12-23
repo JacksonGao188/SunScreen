@@ -14,7 +14,7 @@ Last updated: 2026-12-24
 - Author / maintainer: JacksonGao188 (https://github.com/JacksonGao188)
 - Repository: https://github.com/JacksonGao188/SunScreen
 - Releases: https://github.com/JacksonGao188/SunScreen/releases
-- Current version: 1.0.1 (Windows x64); macOS Apple Silicon DMG at v1.0.0
+- Current version: 1.0.1 (both macOS Apple Silicon and Windows x64)
 - Platforms: macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, iPadOS (in-app filters only)
 - Tech stack: Tauri 2, Rust, React 19, TypeScript, SQLite, Vite, Tailwind CSS
 
@@ -97,7 +97,9 @@ SunScreen (晴幕) is a free, open-source, local-first screen comfort and color 
   - SunScreen_1.0.1_x64-portable.zip (portable)
   - SHA256.txt
   - The Windows build is unsigned; SmartScreen may show an unknown-publisher warning.
-- macOS Apple Silicon (v1.0.0 DMG): https://github.com/JacksonGao188/SunScreen/releases/tag/v1.0.0
+- macOS Apple Silicon (v1.0.1 DMG): https://github.com/JacksonGao188/SunScreen/releases/latest
+  - SunScreen_1.0.1_aarch64.dmg (ad-hoc signed, not notarized)
+  - Every GitHub Release includes both macOS and Windows installers.
 - macOS and iPadOS are prepared for App Store distribution.
 - Build from source: https://github.com/JacksonGao188/SunScreen#readme
 

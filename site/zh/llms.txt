@@ -8,8 +8,8 @@
 - 许可证：MIT（免费开源）
 - 仓库：https://github.com/JacksonGao188/SunScreen
 - 下载：https://github.com/JacksonGao188/SunScreen/releases
-- 最新 Windows 版本：v1.0.1（x64：NSIS 安装包、MSI、便携版 ZIP；未签名构建）
-- macOS Apple Silicon DMG：v1.0.0（GitHub Releases）
+- 最新版本：v1.0.1 —— 同时提供 Windows x64（NSIS 安装包、MSI、便携版 ZIP；未签名）与 macOS Apple Silicon DMG（ad-hoc 签名、未公证）
+- 每个 GitHub Release 都同时提供 macOS 与 Windows 安装包
 - 支持平台：macOS 10.15+（智能亮度需要 macOS 14+）、Windows x64、iPadOS（仅应用内滤镜）
 - 界面语言：22 种，含 RTL（阿拉伯语、埃及阿拉伯语、乌尔都语）
 - 隐私：本地 SQLite 数据库、每日自动本地备份（保留 7 份）、无远端数据库、无账号、无遥测
@@ -49,8 +49,8 @@
 ## 下载
 
 - Windows x64（v1.0.1）：https://github.com/JacksonGao188/SunScreen/releases/latest （未签名，SmartScreen 可能提示未知发布者）
-- macOS Apple Silicon（v1.0.0 DMG）：https://github.com/JacksonGao188/SunScreen/releases/tag/v1.0.0
-- macOS 与 iPadOS 面向 App Store 分发；其他平台可从源码构建。
+- macOS Apple Silicon（v1.0.1 DMG）：https://github.com/JacksonGao188/SunScreen/releases/latest （ad-hoc 签名、未公证）
+- 每个 GitHub Release 均同时包含 macOS 与 Windows 安装包。macOS 与 iPadOS 同时面向 App Store 分发；其他平台可从源码构建。
 
 ## 更多
 
