@@ -34,7 +34,17 @@ jobs:
         run: Remove-Item -Force -ErrorAction SilentlyContinue src-tauri/.cargo/config.toml
       - run: pnpm install --frozen-lockfile
       - name: Build Windows installers
-        run: pnpm tauri build --bundles nsis,msi
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          pnpm tauri build --bundles nsis,msi 2>&1 | Tee-Object -FilePath build.log
+          if ($LASTEXITCODE -ne 0) {
+            $tail = Get-Content build.log |
+              Select-Object -Last 60 |
+              ForEach-Object { $_.Trim() }
+            Write-Host "::error::$($tail -join ' || ')"
+            exit 1
+          }
       - name: Collect artifacts
         shell: pwsh
         run: |
