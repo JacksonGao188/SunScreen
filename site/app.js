@@ -38,6 +38,28 @@
     year.textContent = String(new Date().getFullYear());
   }
 
+  var backToTop = document.createElement("button");
+  backToTop.type = "button";
+  backToTop.className = "back-to-top";
+  var isChinese = (document.documentElement.lang || "").toLowerCase().indexOf("zh") === 0;
+  var backToTopLabel = isChinese ? "回到顶部" : "Back to top";
+  backToTop.setAttribute("aria-label", backToTopLabel);
+  backToTop.title = backToTopLabel;
+  backToTop.innerHTML =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+  document.body.appendChild(backToTop);
+
+  var onBackToTopScroll = function () {
+    backToTop.classList.toggle("visible", window.scrollY > 480);
+  };
+  onBackToTopScroll();
+  window.addEventListener("scroll", onBackToTopScroll, { passive: true });
+
+  backToTop.addEventListener("click", function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  });
+
   var reveals = document.querySelectorAll(".reveal");
   if (reveals.length && "IntersectionObserver" in window) {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
