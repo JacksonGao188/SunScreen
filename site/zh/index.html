@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-CN" class="js-off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SunScreen 晴幕 — 开源护眼与屏幕色彩管理软件（macOS / Windows）</title>
+    <meta
+      name="description"
+      content="SunScreen 晴幕是一款免费开源、本地优先的屏幕护眼与色彩管理软件：智能亮度、日出日落自动调节色温、8 种护眼模式、多显示器独立调节、20-20-20 休息提醒。完全离线、无账号、无遥测，支持 macOS 与 Windows。"
+    />
+    <meta
+      name="keywords"
+      content="SunScreen, 晴幕, 护眼软件, 屏幕色温, 防蓝光, 智能亮度, 夜间模式, 显示器亮度, 多显示器, 休息提醒, 20-20-20, 开源软件, Tauri, macOS, Windows, 离线"
+    />
+    <meta name="author" content="SunScreen" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0c0f16" />
+    <link rel="canonical" href="https://jacksongao188.github.io/SunScreen/zh/" />
+    <link rel="alternate" hreflang="en" href="https://jacksongao188.github.io/SunScreen/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://jacksongao188.github.io/SunScreen/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://jacksongao188.github.io/SunScreen/" />
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <link rel="preload" as="image" href="../assets/screenshots/zh/dashboard-dark.webp" />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SunScreen 晴幕" />
+    <meta property="og:url" content="https://jacksongao188.github.io/SunScreen/zh/" />
+    <meta property="og:title" content="SunScreen 晴幕 — 让每一块屏幕，都更舒适。" />
+    <meta
+      property="og:description"
+      content="免费开源的护眼与屏幕色彩管理软件：智能亮度、日出日落自动调节、8 种护眼模式、多显示器独立调校——100% 本地运行，无账号、无遥测。"
+    />
+    <meta property="og:image" content="https://jacksongao188.github.io/SunScreen/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunScreen 晴幕 — 开源护眼与屏幕色彩管理软件" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SunScreen 晴幕 — 开源护眼与屏幕色彩管理软件" />
+    <meta
+      name="twitter:description"
+      content="智能亮度、日出日落自动调节色温、8 种护眼模式、多显示器独立调节与休息提醒。本地优先、完全离线、MIT 开源。"
+    />
+    <meta name="twitter:image" content="https://jacksongao188.github.io/SunScreen/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://jacksongao188.github.io/SunScreen/#website",
+            "url": "https://jacksongao188.github.io/SunScreen/",
+            "name": "SunScreen 晴幕",
+            "inLanguage": ["zh-CN", "en"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://jacksongao188.github.io/SunScreen/#app",
+            "name": "SunScreen 晴幕",
+            "alternateName": "SunScreen",
+            "url": "https://jacksongao188.github.io/SunScreen/zh/",
+            "description": "开源、本地优先的屏幕护眼与色彩管理软件，支持智能亮度、日出日落自动调节、8 种护眼模式、多显示器独立调节和 20-20-20 休息提醒，支持 macOS 与 Windows。",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS 10.15+, Windows x64, iPadOS",
+            "softwareVersion": "1.0.1",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            },
+            "downloadUrl": "https://github.com/JacksonGao188/SunScreen/releases",
+            "codeRepository": "https://github.com/JacksonGao188/SunScreen",
+            "programmingLanguage": ["Rust", "TypeScript"],
+            "screenshot": [
+              "https://jacksongao188.github.io/SunScreen/assets/screenshots/zh/dashboard-dark.webp",
+              "https://jacksongao188.github.io/SunScreen/assets/screenshots/zh/eye-care-dark.webp",
+              "https://jacksongao188.github.io/SunScreen/assets/screenshots/zh/displays-dark.webp"
+            ],
+            "featureList": [
+              "基于本机画面明暗采样的智能亮度",
+              "按星期、时间段与日出日落自动调节",
+              "8 种内置护眼模式与自定义预设",
+              "每台显示器独立的亮度、色温、RGB、Gamma、对比度与饱和度",
+              "20-20-20 休息提醒",
+              "本地 SQLite 存储与自动备份",
+              "22 种界面语言（含 RTL）",
+              "无账号、无遥测、完全离线"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://jacksongao188.github.io/SunScreen/zh/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "SunScreen 免费吗？是否开源？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "免费且开源。SunScreen 采用 MIT 许可证，完整源码托管在 GitHub，没有付费版本，也不需要注册账号。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "SunScreen 可以离线使用吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "可以。核心功能完全离线运行，设置、预设与使用统计都保存在本机 SQLite 数据库中，没有远端数据库、无需登录，也没有后台遥测。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "智能亮度如何保护隐私？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "智能亮度默认关闭。macOS 14+ 开启后，每 1.5 秒在内存中生成一次低分辨率临时采样，统计明暗比例后立即丢弃画面数据，不保存、不上传任何截图，只调整亮度。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "支持 Windows 吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "支持。Windows x64 安装包（NSIS、MSI 与便携版 ZIP）发布在 GitHub Releases。Windows 在显示器支持时优先使用 DDC/CI 硬件亮度，否则回退到 Gamma 传输表；智能亮度目前仅支持 macOS。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "如果软件异常崩溃，屏幕色彩会残留吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "首次修改前会读取并保存原始 Gamma 传输表与硬件亮度。退出应用、关闭护眼、重置显示器时会恢复原始状态；异常退出后，下次启动也会自动恢复。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "支持哪些平台？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "支持 macOS 10.15+（智能亮度需要 macOS 14+）、Windows x64，以及仅提供应用内滤镜的 iPadOS。系统托盘、全局快捷键与开机启动等桌面集成能力在 macOS 与 Windows 上提供。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="../" aria-label="SunScreen 晴幕首页">
+          <img src="../assets/icon-192.png" width="32" height="32" alt="" />
+          <span>SunScreen</span>
+          <span class="brand-sub">晴幕</span>
+        </a>
+
+        <nav aria-label="主导航">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#features">功能</a></li>
+            <li><a href="#screenshots">界面</a></li>
+            <li><a href="#platforms">平台</a></li>
+            <li><a href="#download">下载</a></li>
+            <li><a href="#privacy">隐私</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" aria-label="语言">
+            <a href="../" lang="en">EN</a>
+            <a href="./" aria-current="true" lang="zh-CN">中文</a>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/JacksonGao188/SunScreen" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.16a10.7 10.7 0 0 1 5.63 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.7.11 2.98.72.8 1.16 1.8 1.16 3.03 0 4.33-2.63 5.29-5.15 5.56.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7Z"/></svg>
+            GitHub
+          </a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="展开导航">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">开源 · MIT · 本地优先</p>
+            <h1 id="hero-title">
+              让每一块屏幕，<span class="grad-text">都更舒适。</span>
+            </h1>
+            <p class="lead">
+              SunScreen（晴幕）是一款轻量、本地优先的屏幕护眼与色彩管理软件，支持 macOS 与
+              Windows。夜晚给屏幕添一点暖意，用智能亮度柔化刺眼的亮白画面，独立调校每一台显示器——完全离线，无账号、无遥测。
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/JacksonGao188/SunScreen/releases/latest" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+                免费下载
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5Z"/></svg>
+                去 GitHub 点 Star
+              </a>
+            </div>
+            <ul class="hero-badges">
+              <li class="pill">无需账号</li>
+              <li class="pill">无遥测</li>
+              <li class="pill">22 种语言</li>
+              <li class="pill">8 种护眼模式</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <figure class="window-frame">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-title">SunScreen 晴幕 — 首页</span>
+              </div>
+              <img
+                src="../assets/screenshots/zh/dashboard-dark.webp"
+                width="1240"
+                height="860"
+                alt="SunScreen 晴幕首页：护眼模式、亮度与色温滑块、快捷模式、效果预览与自动调节状态"
+                fetchpriority="high"
+              />
+            </figure>
+            <p class="hero-caption">首页实拍 — 实时预览亮度与色温效果。</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust-strip" aria-label="产品亮点">
+        <div class="container">
+          <ul class="trust-list">
+            <li>开源 · MIT</li>
+            <li>macOS · Windows · iPadOS</li>
+            <li>Tauri 2 + Rust</li>
+            <li>本地 SQLite</li>
+            <li>完全离线运行</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">功能</p>
+            <h2 id="features-title">眼睛需要的功能都在，数据一样不丢。</h2>
+            <p class="section-lead">
+              SunScreen 把色温、亮度、自动调节与休息提醒收进一个克制的桌面应用里，并且坚持本地处理与安全的屏幕状态恢复。
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+              </div>
+              <h3>智能亮度 <span class="tag">macOS 14+</span></h3>
+              <p>
+                每 1.5 秒在本机采样一次画面明暗，综合平均亮度、浅色区域与高光占比计算舒适度，只在当前模式亮度基础上平滑下调——默认档位亮白画面最多降低 60%，过渡约
+                0.5 秒。只调整亮度，画面数据不离开内存。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 5v3M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8"/></svg>
+              </div>
+              <h3>日出日落自动调节</h3>
+              <p>
+                按星期与时间段切换预设；手动填写经纬度或使用 macOS 系统定位计算当地日出日落，并在过渡时间内把日间与夜间预设平滑混合，让屏幕跟着一天的光线自然变化。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.8" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0"/></svg>
+              </div>
+              <h3>8 种预设，自定义无上限</h3>
+              <p>
+                日间、暖光、夜间、阅读、编程、设计、观影、睡前，一键即可切换；也支持新建、编辑、复制自己的预设，编辑时实时预览、取消自动恢复。设计模式会关闭影响色彩准确性的滤镜。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              </div>
+              <h3>每块屏幕独立调校</h3>
+              <p>
+                亮度、色温、RGB、Gamma、对比度与饱和度都能按显示器单独保存；支持一键同步所有显示器，也可以单独微调与重置，每台显示器都有独立的恢复记录。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              </div>
+              <h3>20-20-20 休息提醒</h3>
+              <p>
+                每 20 分钟提醒远眺 20 秒，支持桌面通知、提示音与可选的沉浸式全屏休息提醒，帮助你从屏幕前真正站起来歇一会儿。
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>本地优先 · 安全恢复</h3>
+              <p>
+                设置、预设与使用统计保存在本地 SQLite 数据库，每天首次启动自动本地备份（保留最近 7 份）。退出、关闭护眼或异常退出后，下次启动都会恢复原始屏幕色彩。
+              </p>
+            </article>
+          </div>
+
+          <ul class="extra-list reveal" aria-label="更多内置能力">
+            <li>系统托盘与快捷预设</li>
+            <li>全局快捷键与冲突检测</li>
+            <li>开机自动启动</li>
+            <li>浅色 / 深色主题</li>
+            <li>22 种语言，支持 RTL 布局</li>
+            <li>JSON 备份导入与导出</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">界面</p>
+            <h2 id="screenshots-title">克制、专注的界面。</h2>
+            <p class="section-lead">
+              所有参数都只隔着一个滑块：实时预览效果、在首页切换模式、管理每台显示器，不需要在层层菜单里翻找。
+            </p>
+          </div>
+
+          <div class="gallery">
+            <figure class="shot featured reveal">
+              <img
+                src="../assets/screenshots/zh/dashboard-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="SunScreen 晴幕首页：护眼总开关、快捷模式与自动调节状态"
+              />
+              <figcaption><strong>首页控制台</strong><span>亮度、色温与快捷模式</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="../assets/screenshots/zh/eye-care-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="护眼模式页面：内置预设与自定义预设编辑器"
+              />
+              <figcaption><strong>护眼模式</strong><span>8 种内置模式与自定义预设</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="../assets/screenshots/zh/automation-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="自动调节页面：按星期与时间段排程、日出日落设置"
+              />
+              <figcaption><strong>自动调节</strong><span>时间段排程与日出日落平滑过渡</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="../assets/screenshots/zh/displays-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="显示器管理页面：多台显示器独立调节色彩参数"
+              />
+              <figcaption><strong>显示器管理</strong><span>每台显示器独立保存与同步</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="../assets/screenshots/zh/breaks-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="休息提醒页面：20-20-20 计时器与通知设置"
+              />
+              <figcaption><strong>休息提醒</strong><span>20-20-20 计时与温和提示</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="../assets/screenshots/zh/settings-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="设置页面：外观、语言、智能亮度与隐私选项"
+              />
+              <figcaption><strong>设置</strong><span>外观、语言、快捷键与隐私选项</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="platforms" aria-labelledby="platforms-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">平台</p>
+            <h2 id="platforms-title">能力透明，不把软件滤镜说成硬件控制。</h2>
+            <p class="section-lead">
+              SunScreen 清楚说明每个系统允许什么：软件色彩表会明确标注为软件实现，Windows 在显示器支持时使用 DDC/CI 硬件亮度，iPadOS 只在应用内调整画面。
+            </p>
+          </div>
+
+          <div class="table-wrap reveal">
+            <table class="cap-table">
+              <caption class="sr-only">SunScreen 在 macOS、Windows 与 iPadOS 上的能力对比</caption>
+              <thead>
+                <tr>
+                  <th scope="col">能力</th>
+                  <th scope="col">macOS</th>
+                  <th scope="col">Windows</th>
+                  <th scope="col">iPadOS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">系统级色彩调整</th>
+                  <td class="cap-yes">Gamma 传输表</td>
+                  <td class="cap-yes">Gamma Ramp</td>
+                  <td class="cap-no">仅应用内</td>
+                </tr>
+                <tr>
+                  <th scope="row">亮度</th>
+                  <td class="cap-warn">软件 LUT</td>
+                  <td class="cap-yes">DDC/CI + 软件回退</td>
+                  <td class="cap-warn">应用内</td>
+                </tr>
+                <tr>
+                  <th scope="row">色温 / RGB / Gamma / 对比度</th>
+                  <td class="cap-yes">软件 LUT</td>
+                  <td class="cap-yes">软件 LUT</td>
+                  <td class="cap-yes">应用内</td>
+                </tr>
+                <tr>
+                  <th scope="row">饱和度</th>
+                  <td class="cap-warn">每通道近似</td>
+                  <td class="cap-warn">每通道近似</td>
+                  <td class="cap-yes">应用内</td>
+                </tr>
+                <tr>
+                  <th scope="row">智能亮度</th>
+                  <td class="cap-yes">macOS 14+（屏幕录制权限）</td>
+                  <td class="cap-no">当前版本不支持</td>
+                  <td class="cap-no">—</td>
+                </tr>
+                <tr>
+                  <th scope="row">系统定位（日出日落）</th>
+                  <td class="cap-yes">支持</td>
+                  <td class="cap-warn">手动经纬度</td>
+                  <td class="cap-warn">手动经纬度</td>
+                </tr>
+                <tr>
+                  <th scope="row">多显示器</th>
+                  <td class="cap-yes">支持</td>
+                  <td class="cap-yes">支持</td>
+                  <td class="cap-no">—</td>
+                </tr>
+                <tr>
+                  <th scope="row">托盘 / 全局快捷键 / 开机启动</th>
+                  <td class="cap-yes">支持</td>
+                  <td class="cap-yes">支持</td>
+                  <td class="cap-no">系统不允许</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="platform-notes">
+            <div class="note-card reveal">
+              <strong>macOS</strong>
+              公开 API 不提供背光控制，因此亮度通过 Gamma 传输表模拟；首次修改前会保存原始 1024 级传输表，退出时精确恢复。
+            </div>
+            <div class="note-card reveal">
+              <strong>Windows</strong>
+              优先使用 DDC/CI 控制硬件亮度，不支持时回退到 Gamma；部分 HDR 或驱动环境会拒绝写入 Gamma 表，应用会明确提示。
+            </div>
+            <div class="note-card reveal">
+              <strong>iPadOS</strong>
+              第三方应用无法施加系统级滤镜，因此仅在应用内提供色彩调整，并在界面中明确标注。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">下载</p>
+            <h2 id="download-title">获取 SunScreen 晴幕。</h2>
+            <p class="section-lead">
+              免费开源，MIT 许可证。安装包托管在 GitHub Releases，无需注册或登录即可下载。
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <article class="download-card primary reveal">
+              <p class="download-os">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.3L21 2.6v8.9h-9.5V4.2ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21v8.9l-9.5-1.6v-7.3Z"/></svg>
+                Windows x64
+              </p>
+              <p class="download-meta">v1.0.1 · NSIS · MSI · 便携版 ZIP</p>
+              <p>
+                从 GitHub Releases 下载最新安装包。Windows 版本目前未签名，若 SmartScreen 提示未知发布者，请选择“更多信息 → 仍要运行”。
+              </p>
+              <a class="btn btn-primary" href="https://github.com/JacksonGao188/SunScreen/releases/latest" rel="noopener">
+                下载 Windows 版
+              </a>
+            </article>
+
+            <article class="download-card reveal">
+              <p class="download-os">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3c.2 1.4-.4 2.7-1.2 3.6-.8.9-2 1.6-3.3 1.5-.2-1.3.5-2.6 1.3-3.5C14.1 3.7 15.3 3.1 16.5 3ZM19 17.2c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.4 3.3-4.1 3.3-1.5 0-1.9-1-4-1-2.1 0-2.6 1-4.2 1-1.7 0-3-1.4-4-2.9C-.3 17.6-.8 12.7 1 10.2c1.1-1.5 2.8-2.4 4.5-2.4 1.9 0 3 1.1 4.4 1.1 1.4 0 2.2-1.1 4.4-1.1 1.5 0 3.1.8 4.3 2.2-3.8 2.1-3.2 7.6 1.4 9.2Z"/></svg>
+                macOS Apple Silicon
+              </p>
+              <p class="download-meta">v1.0.0 · DMG · Apple Silicon</p>
+              <p>
+                前往 v1.0.0 Release 下载 Apple Silicon DMG。Intel Mac 或希望体验最新代码，可按 README 说明从源码构建。
+              </p>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen/releases/tag/v1.0.0" rel="noopener">
+                下载 macOS DMG
+              </a>
+            </article>
+
+            <article class="download-card reveal">
+              <p class="download-os">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+                从源码构建
+              </p>
+              <p class="download-meta">MIT License · Tauri 2 + Rust</p>
+              <p>
+                克隆仓库并使用 pnpm 与 Cargo 构建。README 中有本地开发、macOS 签名、Windows 打包与数据库说明。
+              </p>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen/blob/master/README.zh-CN.md" rel="noopener">
+                阅读 README
+              </a>
+            </article>
+          </div>
+
+          <p class="download-footnote">
+            环境说明：macOS 10.15+（智能亮度需要 macOS 14+ 与屏幕录制权限）；Windows x64；iPadOS
+            仅支持应用内滤镜。macOS 与 iPadOS 面向 App Store 分发，Windows 构建通过 GitHub Releases 发布。
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <div class="container privacy-grid">
+          <div class="reveal">
+            <p class="eyebrow">隐私</p>
+            <h2 id="privacy-title">默认离线，隐私写在设计里。</h2>
+            <p class="section-lead">
+              护眼软件不应该需要你的身份，也不该收集你的屏幕历史。SunScreen 从数据库到网络行为，都坚持本地优先。
+            </p>
+            <ul class="check-list">
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>无账号、无云端、无遥测。</strong>设置、预设与统计数据都保存在本机 SQLite 数据库里。</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>智能亮度只在内存里统计。</strong>默认关闭；macOS 14+ 开启后，低分辨率采样仅用于计算明暗比例，随即丢弃，不保存、不上传。</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>数据可带走。</strong>支持 JSON 备份导入与导出，每天首次启动自动生成本地备份，仅保留最近 7 份。</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>屏幕状态有兜底。</strong>首次修改前保存原始 Gamma 传输表与亮度，退出、关闭护眼、重置或异常退出后都会恢复。</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="status-card reveal" aria-label="隐私摘要">
+            <h3>一眼看清</h3>
+            <ul class="status-list">
+              <li><span>本地 SQLite 数据库</span><span class="status-ok">本地</span></li>
+              <li><span>每日本地备份（保留 7 份）</span><span class="status-ok">本地</span></li>
+              <li><span>远端数据库</span><span class="status-ok">无</span></li>
+              <li><span>需要注册账号</span><span class="status-ok">无</span></li>
+              <li><span>后台遥测</span><span class="status-ok">无</span></li>
+              <li><span>离线可用</span><span class="status-ok">支持</span></li>
+              <li><span>源代码</span><span class="status-ok">MIT</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="languages" aria-labelledby="languages-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">语言</p>
+            <h2 id="languages-title">22 种语言，从左到右，也从右到左。</h2>
+            <p class="section-lead">
+              界面、原生应用菜单与托盘菜单随语言即时同步，阿拉伯语、埃及阿拉伯语和乌尔都语完整支持 RTL 布局。
+            </p>
+          </div>
+
+          <div class="lang-grid">
+            <figure class="lang-card reveal">
+              <img src="../assets/i18n/japanese-eye-care.webp" width="1240" height="860" loading="lazy" alt="SunScreen 日语界面：护眼模式页面" />
+              <figcaption>日本語 · 日语</figcaption>
+            </figure>
+            <figure class="lang-card reveal">
+              <img src="../assets/i18n/arabic-dashboard.webp" width="1240" height="860" loading="lazy" alt="SunScreen 阿拉伯语界面：RTL 首页布局" />
+              <figcaption>العربية · 阿拉伯语（RTL）</figcaption>
+            </figure>
+            <figure class="lang-card reveal">
+              <img src="../assets/i18n/german-statistics.webp" width="1240" height="860" loading="lazy" alt="SunScreen 德语界面：使用统计" />
+              <figcaption>Deutsch · 德语</figcaption>
+            </figure>
+            <figure class="lang-card reveal">
+              <img src="../assets/i18n/spanish-dashboard.webp" width="1240" height="860" loading="lazy" alt="SunScreen 西班牙语界面：首页" />
+              <figcaption>Español · 西班牙语</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">常见问题</p>
+            <h2 id="faq-title">你可能想知道的。</h2>
+          </div>
+
+          <div class="faq">
+            <details class="reveal" open>
+              <summary>SunScreen 免费吗？是否开源？</summary>
+              <p>
+                免费且开源。SunScreen 采用 MIT 许可证，完整源码托管在 GitHub，没有付费版本，也不需要注册账号。
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>SunScreen 可以离线使用吗？</summary>
+              <p>
+                可以。核心功能完全离线运行，设置、预设与使用统计都保存在本机 SQLite
+                数据库中，没有远端数据库、无需登录，也没有后台遥测。
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>智能亮度如何保护隐私？</summary>
+              <p>
+                智能亮度默认关闭。macOS 14+ 开启后，每 1.5 秒在内存中生成一次低分辨率临时采样，统计明暗比例后立即丢弃画面数据，不保存、不上传任何截图，只调整亮度。
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>支持 Windows 吗？</summary>
+              <p>
+                支持。Windows x64 安装包（NSIS、MSI 与便携版 ZIP）发布在 GitHub Releases。
+                Windows 在显示器支持时优先使用 DDC/CI 硬件亮度，否则回退到 Gamma
+                传输表；智能亮度目前仅支持 macOS。
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>如果软件异常崩溃，屏幕色彩会残留吗？</summary>
+              <p>
+                首次修改前会读取并保存原始 Gamma 传输表与硬件亮度。退出应用、关闭护眼、重置显示器时会恢复原始状态；异常退出后，下次启动也会自动恢复。
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>支持哪些平台？</summary>
+              <p>
+                支持 macOS 10.15+（智能亮度需要 macOS 14+）、Windows x64，以及仅提供应用内滤镜的
+                iPadOS。系统托盘、全局快捷键与开机启动等桌面集成能力在 macOS 与 Windows 上提供。
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta-inner reveal">
+            <div>
+              <h2 id="cta-title">今晚，给眼睛一块更柔和的屏幕。</h2>
+              <p>免费下载 SunScreen，或者前往 GitHub 阅读 MIT 开源源码、参与贡献。</p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="https://github.com/JacksonGao188/SunScreen/releases/latest" rel="noopener">免费下载</a>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen" rel="noopener">前往 GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="../">
+              <img src="../assets/icon-192.png" width="32" height="32" alt="" loading="lazy" />
+              <span>SunScreen</span>
+              <span class="brand-sub">晴幕</span>
+            </a>
+            <p>轻量、本地优先的护眼与色彩管理软件，基于 Tauri 2、Rust、React 19 与 SQLite 构建。</p>
+          </div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/JacksonGao188/SunScreen" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/releases" rel="noopener">Releases</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/blob/master/README.zh-CN.md" rel="noopener">README</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/issues" rel="noopener">Issues</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/blob/master/LICENSE" rel="noopener">MIT 许可证</a></li>
+            <li><a href="../" lang="en">English</a></li>
+          </ul>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> SunScreen 晴幕 · 基于 MIT 许可证开源。</span>
+          <span>无账号 · 无遥测 · 离线可用</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../app.js" defer></script>
+  </body>
+</html>

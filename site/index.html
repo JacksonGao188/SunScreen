@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en" class="js-off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SunScreen — Open-Source Eye Care &amp; Screen Color Manager for macOS &amp; Windows</title>
+    <meta
+      name="description"
+      content="SunScreen (晴幕) is a free, open-source, local-first eye-care app for macOS and Windows: smart brightness, sunrise-sunset color temperature, 8 presets, multi-monitor control and 20-20-20 break reminders — offline, no account, no telemetry."
+    />
+    <meta
+      name="keywords"
+      content="SunScreen, 晴幕, eye care app, screen color temperature, blue light filter, smart brightness, night light, monitor brightness, multi-monitor, break reminder, 20-20-20, open source, Tauri, macOS, Windows, offline"
+    />
+    <meta name="author" content="SunScreen" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0c0f16" />
+    <link rel="canonical" href="https://jacksongao188.github.io/SunScreen/" />
+    <link rel="alternate" hreflang="en" href="https://jacksongao188.github.io/SunScreen/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://jacksongao188.github.io/SunScreen/zh/" />
+    <link rel="alternate" hreflang="x-default" href="https://jacksongao188.github.io/SunScreen/" />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" as="image" href="assets/screenshots/en/dashboard-dark.webp" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SunScreen 晴幕" />
+    <meta property="og:url" content="https://jacksongao188.github.io/SunScreen/" />
+    <meta
+      property="og:title"
+      content="SunScreen — Every screen, a little easier on your eyes."
+    />
+    <meta
+      property="og:description"
+      content="Free, open-source eye care and screen color management for macOS and Windows. Smart brightness, sunrise-sunset automation, 8 presets, multi-monitor control — 100% local, no account, no telemetry."
+    />
+    <meta property="og:image" content="https://jacksongao188.github.io/SunScreen/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SunScreen — open-source eye care and screen color manager" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_CN" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SunScreen — Open-source eye care for macOS &amp; Windows" />
+    <meta
+      name="twitter:description"
+      content="Smart brightness, sunrise-sunset color temperature, 8 presets, multi-monitor control and break reminders. Offline, private and MIT-licensed."
+    />
+    <meta name="twitter:image" content="https://jacksongao188.github.io/SunScreen/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://jacksongao188.github.io/SunScreen/#website",
+            "url": "https://jacksongao188.github.io/SunScreen/",
+            "name": "SunScreen 晴幕",
+            "inLanguage": ["en", "zh-CN"]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://jacksongao188.github.io/SunScreen/#app",
+            "name": "SunScreen",
+            "alternateName": "SunScreen 晴幕",
+            "url": "https://jacksongao188.github.io/SunScreen/",
+            "description": "Open-source, local-first eye-care and screen color management app for macOS and Windows with smart brightness, sunrise-sunset automation, presets, multi-monitor control and 20-20-20 break reminders.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS 10.15+, Windows x64, iPadOS",
+            "softwareVersion": "1.0.1",
+            "license": "https://opensource.org/licenses/MIT",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "downloadUrl": "https://github.com/JacksonGao188/SunScreen/releases",
+            "codeRepository": "https://github.com/JacksonGao188/SunScreen",
+            "programmingLanguage": ["Rust", "TypeScript"],
+            "screenshot": [
+              "https://jacksongao188.github.io/SunScreen/assets/screenshots/en/dashboard-dark.webp",
+              "https://jacksongao188.github.io/SunScreen/assets/screenshots/en/eye-care-dark.webp",
+              "https://jacksongao188.github.io/SunScreen/assets/screenshots/en/displays-dark.webp"
+            ],
+            "featureList": [
+              "Smart Brightness based on local luminance sampling",
+              "Sunrise and sunset schedule automation",
+              "8 built-in eye-care presets and custom presets",
+              "Per-display brightness, color temperature, RGB, gamma, contrast and saturation",
+              "20-20-20 break reminders",
+              "Local SQLite storage with automatic backups",
+              "22 interface languages including RTL",
+              "No account, no telemetry, works offline"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://jacksongao188.github.io/SunScreen/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is SunScreen free and open source?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. SunScreen is free and released under the MIT License. The full source code is available on GitHub, and there is no paid tier or account requirement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does SunScreen work offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Core features run fully offline. Preferences, presets and usage statistics stay in a local SQLite database; there is no remote database, no login and no background telemetry."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Smart Brightness protect privacy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Smart Brightness is off by default. On macOS 14+ it creates a temporary low-resolution sample in memory every 1.5 seconds, measures brightness ratios, and immediately discards the frames. Screenshots are never saved or uploaded; only brightness is adjusted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there a Windows version?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Windows x64 installers (NSIS, MSI and portable ZIP) are published on GitHub Releases. Windows uses DDC/CI hardware brightness when the monitor supports it and falls back to gamma ramps. Smart Brightness is currently available on macOS only."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will SunScreen leave my screen tinted if it crashes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SunScreen captures the original gamma ramp and hardware brightness before its first change. It restores the original state when you quit, turn off eye care, reset a display, or on the next launch after an unexpected exit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which platforms are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, and iPadOS with in-app filters only. Desktop integration such as tray icons, global shortcuts and launch at login is available on macOS and Windows."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="./" aria-label="SunScreen home">
+          <img src="assets/icon-192.png" width="32" height="32" alt="" />
+          <span>SunScreen</span>
+          <span class="brand-sub">晴幕</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li><a href="#platforms">Platforms</a></li>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" aria-label="Language">
+            <a href="./" aria-current="true" lang="en">EN</a>
+            <a href="zh/" lang="zh-CN">中文</a>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/JacksonGao188/SunScreen" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.5-1.3-1.24-1.65-1.24-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.57 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.16a10.7 10.7 0 0 1 5.63 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.7.11 2.98.72.8 1.16 1.8 1.16 3.03 0 4.33-2.63 5.29-5.15 5.56.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7Z"/></svg>
+            GitHub
+          </a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div>
+            <p class="eyebrow">Open source · MIT · Local-first</p>
+            <h1 id="hero-title">
+              Every screen, a little <span class="grad-text">easier on your eyes.</span>
+            </h1>
+            <p class="lead">
+              SunScreen (晴幕) is a lightweight eye-care and color-management app for macOS and
+              Windows. Warm your screen at night, dim harsh whites with Smart Brightness, and tune
+              every display — all offline, with no account and no telemetry.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/JacksonGao188/SunScreen/releases/latest" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16"/></svg>
+                Download free
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5Z"/></svg>
+                Star on GitHub
+              </a>
+            </div>
+            <ul class="hero-badges">
+              <li class="pill">No account</li>
+              <li class="pill">No telemetry</li>
+              <li class="pill">22 languages</li>
+              <li class="pill">8 eye-care presets</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <figure class="window-frame">
+              <div class="window-bar" aria-hidden="true">
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-dot"></span>
+                <span class="window-title">SunScreen 晴幕 — Dashboard</span>
+              </div>
+              <img
+                src="assets/screenshots/en/dashboard-dark.webp"
+                width="1240"
+                height="860"
+                alt="SunScreen dashboard showing the Warm eye-care mode, brightness and color temperature sliders, quick presets, effect preview and automation status"
+                fetchpriority="high"
+              />
+            </figure>
+            <p class="hero-caption">Warm Mode in the dashboard — real-time brightness and color temperature preview.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="trust-strip" aria-label="Highlights">
+        <div class="container">
+          <ul class="trust-list">
+            <li>Open source · MIT</li>
+            <li>macOS · Windows · iPadOS</li>
+            <li>Tauri 2 + Rust</li>
+            <li>Local SQLite</li>
+            <li>Works 100% offline</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Features</p>
+            <h2 id="features-title">Everything your eyes need, nothing your data loses.</h2>
+            <p class="section-lead">
+              SunScreen combines color temperature, brightness, automation and break reminders in
+              one focused desktop app — with a strong bias toward local processing and safe display
+              recovery.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+              </div>
+              <h3>Smart Brightness <span class="tag">macOS 14+</span></h3>
+              <p>
+                Samples screen luminance every 1.5 seconds and gently lowers brightness on glaring
+                white pages — up to 60% at the default strength, with a smooth 0.5-second
+                transition. Only brightness changes; screenshots never leave memory.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 5v3M5.6 9.6l1.8 1.8M18.4 9.6l-1.8 1.8"/></svg>
+              </div>
+              <h3>Sunrise &amp; sunset automation</h3>
+              <p>
+                Switch presets by weekday and time of day. Enter coordinates or use macOS location
+                services to compute local sunrise and sunset, then smoothly blend day and night
+                presets through the transition window.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.8" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0"/></svg>
+              </div>
+              <h3>8 presets, unlimited custom modes</h3>
+              <p>
+                Day, Warm, Night, Reading, Coding, Design, Movie and Bedtime — plus your own
+                presets with live preview while editing. Design mode avoids filters that affect
+                color accuracy.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              </div>
+              <h3>Per-display control</h3>
+              <p>
+                Save brightness, color temperature, RGB, gamma, contrast and saturation for each
+                monitor. Sync every display in one click, or fine-tune and reset them independently.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+              </div>
+              <h3>20-20-20 break reminders</h3>
+              <p>
+                Every 20 minutes, look 20 feet away for 20 seconds. Get desktop notifications, a
+                soft chime and an optional full-screen break overlay to help you step away.
+              </p>
+            </article>
+
+            <article class="feature-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>Local-first &amp; safe recovery</h3>
+              <p>
+                Preferences, presets and stats live in a local SQLite database with daily backups.
+                The original gamma ramp is restored on quit, when eye care is disabled, or on the
+                next launch after a crash.
+              </p>
+            </article>
+          </div>
+
+          <ul class="extra-list reveal" aria-label="More built-in features">
+            <li>System tray and quick presets</li>
+            <li>Global shortcuts with conflict detection</li>
+            <li>Launch at login</li>
+            <li>Light and dark themes</li>
+            <li>22 languages including RTL layouts</li>
+            <li>JSON backup import and export</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Screenshots</p>
+            <h2 id="screenshots-title">A calm, focused interface.</h2>
+            <p class="section-lead">
+              Every control is a slider away. Preview the effect in real time, switch modes from the
+              dashboard, and manage each display without digging through menus.
+            </p>
+          </div>
+
+          <div class="gallery">
+            <figure class="shot featured reveal">
+              <img
+                src="assets/screenshots/en/dashboard-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="SunScreen dashboard with quick eye-care modes and automatic schedule status"
+              />
+              <figcaption><strong>Dashboard</strong><span>Brightness, color temperature and quick presets</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="assets/screenshots/en/eye-care-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="Eye-care modes page showing built-in presets and custom preset editor"
+              />
+              <figcaption><strong>Eye-care modes</strong><span>8 built-in presets and custom modes</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="assets/screenshots/en/automation-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="Automation page showing schedule rules and sunrise-sunset settings"
+              />
+              <figcaption><strong>Automation</strong><span>Schedules and sunrise-sunset blending</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="assets/screenshots/en/displays-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="Displays page showing separate color controls for multiple monitors"
+              />
+              <figcaption><strong>Displays</strong><span>Independent tuning for every monitor</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="assets/screenshots/en/breaks-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="Break reminder page with 20-20-20 timer and notification settings"
+              />
+              <figcaption><strong>Break reminders</strong><span>20-20-20 timer and gentle prompts</span></figcaption>
+            </figure>
+            <figure class="shot reveal">
+              <img
+                src="assets/screenshots/en/settings-dark.webp"
+                width="1240"
+                height="860"
+                loading="lazy"
+                alt="Settings page with appearance, language, smart brightness and privacy options"
+              />
+              <figcaption><strong>Settings</strong><span>Appearance, language, shortcuts and privacy</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="platforms" aria-labelledby="platforms-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Platforms</p>
+            <h2 id="platforms-title">Capability you can see through.</h2>
+            <p class="section-lead">
+              SunScreen is honest about what each operating system allows. Software color tables
+              are labeled as software, hardware brightness uses DDC/CI on Windows, and iPadOS stays
+              inside the app.
+            </p>
+          </div>
+
+          <div class="table-wrap reveal">
+            <table class="cap-table">
+              <caption class="sr-only">SunScreen capability comparison across macOS, Windows and iPadOS</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">macOS</th>
+                  <th scope="col">Windows</th>
+                  <th scope="col">iPadOS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">System-wide color control</th>
+                  <td class="cap-yes">Gamma transfer table</td>
+                  <td class="cap-yes">Gamma Ramp</td>
+                  <td class="cap-no">In-app only</td>
+                </tr>
+                <tr>
+                  <th scope="row">Brightness</th>
+                  <td class="cap-warn">Software LUT</td>
+                  <td class="cap-yes">DDC/CI + software fallback</td>
+                  <td class="cap-warn">In-app</td>
+                </tr>
+                <tr>
+                  <th scope="row">Color temperature / RGB / Gamma / Contrast</th>
+                  <td class="cap-yes">Software LUT</td>
+                  <td class="cap-yes">Software LUT</td>
+                  <td class="cap-yes">In-app</td>
+                </tr>
+                <tr>
+                  <th scope="row">Saturation</th>
+                  <td class="cap-warn">Per-channel approximation</td>
+                  <td class="cap-warn">Per-channel approximation</td>
+                  <td class="cap-yes">In-app</td>
+                </tr>
+                <tr>
+                  <th scope="row">Smart Brightness</th>
+                  <td class="cap-yes">macOS 14+ (Screen Recording)</td>
+                  <td class="cap-no">Not in this version</td>
+                  <td class="cap-no">—</td>
+                </tr>
+                <tr>
+                  <th scope="row">System location for sunrise / sunset</th>
+                  <td class="cap-yes">Supported</td>
+                  <td class="cap-warn">Manual coordinates</td>
+                  <td class="cap-warn">Manual coordinates</td>
+                </tr>
+                <tr>
+                  <th scope="row">Multiple displays</th>
+                  <td class="cap-yes">Supported</td>
+                  <td class="cap-yes">Supported</td>
+                  <td class="cap-no">—</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tray / global shortcuts / launch at login</th>
+                  <td class="cap-yes">Supported</td>
+                  <td class="cap-yes">Supported</td>
+                  <td class="cap-no">Not allowed by OS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="platform-notes">
+            <div class="note-card reveal">
+              <strong>macOS</strong>
+              Public APIs do not expose backlight control, so brightness is simulated with a gamma
+              transfer table. The original 1024-level ramp is saved and restored precisely.
+            </div>
+            <div class="note-card reveal">
+              <strong>Windows</strong>
+              Uses DDC/CI hardware brightness when the monitor supports it and falls back to gamma.
+              Some HDR or driver configurations reject gamma ramps; SunScreen reports this clearly.
+            </div>
+            <div class="note-card reveal">
+              <strong>iPadOS</strong>
+              Third-party apps cannot apply system-wide filters. SunScreen offers in-app color
+              adjustments only and labels them as such.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="download" aria-labelledby="download-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Download</p>
+            <h2 id="download-title">Get SunScreen.</h2>
+            <p class="section-lead">
+              Free and open source under the MIT License. Installers are hosted on GitHub Releases;
+              no account or sign-up is needed.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <article class="download-card primary reveal">
+              <p class="download-os">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.3L21 2.6v8.9h-9.5V4.2ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21v8.9l-9.5-1.6v-7.3Z"/></svg>
+                Windows x64
+              </p>
+              <p class="download-meta">v1.0.1 · NSIS · MSI · portable ZIP</p>
+              <p>
+                Download the latest installer from GitHub Releases. The Windows build is currently
+                unsigned: if SmartScreen warns, choose <em>More info → Run anyway</em>.
+              </p>
+              <a class="btn btn-primary" href="https://github.com/JacksonGao188/SunScreen/releases/latest" rel="noopener">
+                Download for Windows
+              </a>
+            </article>
+
+            <article class="download-card reveal">
+              <p class="download-os">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3c.2 1.4-.4 2.7-1.2 3.6-.8.9-2 1.6-3.3 1.5-.2-1.3.5-2.6 1.3-3.5C14.1 3.7 15.3 3.1 16.5 3ZM19 17.2c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.4 3.3-4.1 3.3-1.5 0-1.9-1-4-1-2.1 0-2.6 1-4.2 1-1.7 0-3-1.4-4-2.9C-.3 17.6-.8 12.7 1 10.2c1.1-1.5 2.8-2.4 4.5-2.4 1.9 0 3 1.1 4.4 1.1 1.4 0 2.2-1.1 4.4-1.1 1.5 0 3.1.8 4.3 2.2-3.8 2.1-3.2 7.6 1.4 9.2Z"/></svg>
+                macOS Apple Silicon
+              </p>
+              <p class="download-meta">v1.0.0 · DMG · Apple Silicon</p>
+              <p>
+                Download the Apple Silicon DMG from the v1.0.0 release. For Intel Macs, or to test
+                the latest code, build from source with the instructions in the README.
+              </p>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen/releases/tag/v1.0.0" rel="noopener">
+                Download macOS DMG
+              </a>
+            </article>
+
+            <article class="download-card reveal">
+              <p class="download-os">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+                Build from source
+              </p>
+              <p class="download-meta">MIT License · Tauri 2 + Rust</p>
+              <p>
+                Clone the repository and build with pnpm and Cargo. The README covers local
+                development, macOS signing, Windows packaging and database details.
+              </p>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen#readme" rel="noopener">
+                Read the README
+              </a>
+            </article>
+          </div>
+
+          <p class="download-footnote">
+            Requirement notes: macOS 10.15+ (Smart Brightness needs macOS 14+ and Screen Recording
+            permission); Windows x64; iPadOS offers in-app filters only. macOS and iPadOS are
+            prepared for App Store distribution, while Windows builds are published on GitHub
+            Releases.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <div class="container privacy-grid">
+          <div class="reveal">
+            <p class="eyebrow">Privacy</p>
+            <h2 id="privacy-title">Private by design. Offline by default.</h2>
+            <p class="section-lead">
+              Eye-care software should not need your identity or your screen history. SunScreen is
+              built local-first from the database up.
+            </p>
+            <ul class="check-list">
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>No account, no cloud, no telemetry.</strong> Settings, presets and statistics are stored in a local SQLite database on your computer.</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>Smart Brightness stays in memory.</strong> It is off by default; when enabled on macOS 14+, low-resolution frames are analyzed and discarded, never saved or uploaded.</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>Your data is portable.</strong> Export and import JSON backups, and keep an automatic daily local backup (the latest 7 are retained).</span>
+              </li>
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>
+                <span><strong>Your display is protected.</strong> Original gamma ramps and brightness values are saved before the first change and restored on exit or after a crash.</span>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="status-card reveal" aria-label="Privacy summary">
+            <h3>At a glance</h3>
+            <ul class="status-list">
+              <li><span>Local SQLite database</span><span class="status-ok">LOCAL</span></li>
+              <li><span>Daily local backups (7 kept)</span><span class="status-ok">LOCAL</span></li>
+              <li><span>Remote database</span><span class="status-ok">NONE</span></li>
+              <li><span>Account required</span><span class="status-ok">NONE</span></li>
+              <li><span>Background telemetry</span><span class="status-ok">NONE</span></li>
+              <li><span>Works offline</span><span class="status-ok">YES</span></li>
+              <li><span>Source code</span><span class="status-ok">MIT</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="languages" aria-labelledby="languages-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">Languages</p>
+            <h2 id="languages-title">22 languages. Left-to-right and right-to-left.</h2>
+            <p class="section-lead">
+              The interface, native app menu and tray menu switch language together — including
+              full RTL layout for Arabic, Egyptian Arabic and Urdu.
+            </p>
+          </div>
+
+          <div class="lang-grid">
+            <figure class="lang-card reveal">
+              <img src="assets/i18n/japanese-eye-care.webp" width="1240" height="860" loading="lazy" alt="SunScreen interface in Japanese showing the eye-care modes page" />
+              <figcaption>日本語 · Japanese</figcaption>
+            </figure>
+            <figure class="lang-card reveal">
+              <img src="assets/i18n/arabic-dashboard.webp" width="1240" height="860" loading="lazy" alt="SunScreen interface in Arabic with right-to-left dashboard layout" />
+              <figcaption>العربية · Arabic (RTL)</figcaption>
+            </figure>
+            <figure class="lang-card reveal">
+              <img src="assets/i18n/german-statistics.webp" width="1240" height="860" loading="lazy" alt="SunScreen interface in German showing usage statistics" />
+              <figcaption>Deutsch · German</figcaption>
+            </figure>
+            <figure class="lang-card reveal">
+              <img src="assets/i18n/spanish-dashboard.webp" width="1240" height="860" loading="lazy" alt="SunScreen interface in Spanish showing the dashboard" />
+              <figcaption>Español · Spanish</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Questions, answered.</h2>
+          </div>
+
+          <div class="faq">
+            <details class="reveal" open>
+              <summary>Is SunScreen free and open source?</summary>
+              <p>
+                Yes. SunScreen is free and released under the MIT License. The full source code is
+                available on GitHub, and there is no paid tier or account requirement.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Does SunScreen work offline?</summary>
+              <p>
+                Yes. Core features run fully offline. Preferences, presets and usage statistics stay
+                in a local SQLite database; there is no remote database, no login and no background
+                telemetry.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>How does Smart Brightness protect privacy?</summary>
+              <p>
+                Smart Brightness is off by default. On macOS 14+ it creates a temporary
+                low-resolution sample in memory every 1.5 seconds, measures brightness ratios, and
+                immediately discards the frames. Screenshots are never saved or uploaded; only
+                brightness is adjusted.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Is there a Windows version?</summary>
+              <p>
+                Yes. Windows x64 installers (NSIS, MSI and portable ZIP) are published on GitHub
+                Releases. Windows uses DDC/CI hardware brightness when the monitor supports it and
+                falls back to gamma ramps. Smart Brightness is currently available on macOS only.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Will SunScreen leave my screen tinted if it crashes?</summary>
+              <p>
+                SunScreen captures the original gamma ramp and hardware brightness before its first
+                change. It restores the original state when you quit, turn off eye care, reset a
+                display, or on the next launch after an unexpected exit.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>Which platforms are supported?</summary>
+              <p>
+                macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, and iPadOS with
+                in-app filters only. Desktop integration such as tray icons, global shortcuts and
+                launch at login is available on macOS and Windows.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta-inner reveal">
+            <div>
+              <h2 id="cta-title">Give your eyes a softer screen tonight.</h2>
+              <p>
+                Download SunScreen for free, or explore the MIT-licensed source code and contribute
+                on GitHub.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="https://github.com/JacksonGao188/SunScreen/releases/latest" rel="noopener">Download free</a>
+              <a class="btn btn-ghost" href="https://github.com/JacksonGao188/SunScreen" rel="noopener">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="./">
+              <img src="assets/icon-192.png" width="32" height="32" alt="" loading="lazy" />
+              <span>SunScreen</span>
+              <span class="brand-sub">晴幕</span>
+            </a>
+            <p>
+              Lightweight, local-first eye care and color management. Built with Tauri 2, Rust,
+              React 19 and SQLite.
+            </p>
+          </div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/JacksonGao188/SunScreen" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/releases" rel="noopener">Releases</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/blob/master/README.md" rel="noopener">README</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/issues" rel="noopener">Issues</a></li>
+            <li><a href="https://github.com/JacksonGao188/SunScreen/blob/master/LICENSE" rel="noopener">MIT License</a></li>
+            <li><a href="zh/" lang="zh-CN">简体中文</a></li>
+          </ul>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span data-year>2026</span> SunScreen · Open source under the MIT License.</span>
+          <span>No account · No telemetry · Works offline</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
