@@ -6,6 +6,9 @@
 
 [English](./README.en.md) | 简体中文
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+
 ![首页控制台](./docs/screenshots/dashboard-dark.png)
 
 ## 功能特性
@@ -174,11 +177,21 @@ sun-screen/
 - 不集成自更新器；应用内“检查更新”只比较版本并跳转 App Store
 - 自动任务仅在应用运行期间执行，完全退出后不会继续
 
+## 参与贡献
+
+欢迎提交 Issue 与 Pull Request！开始前请阅读 [贡献指南](./CONTRIBUTING.md)（[English](./CONTRIBUTING.en.md)）、[行为准则](./CODE_OF_CONDUCT.md) 与 [安全策略](./SECURITY.md)。安全漏洞请通过 GitHub 私密漏洞报告功能提交，勿公开 Issue。
+
+本项目基于 [MIT License](./LICENSE) 开源。
+
 ## 文档
 
 | 文件 | 用途 |
 | --- | --- |
 | [`CLAUDE.md`](./CLAUDE.md) | 完整项目知识库：功能、技术栈、结构、命令、架构、平台能力、隐私 |
 | [`AGENTS.md`](./AGENTS.md) | Agent 操作手册：编码规范、工作流程、打包发布、DoD |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) / [`CONTRIBUTING.en.md`](./CONTRIBUTING.en.md) | 贡献指南（中文 / English） |
+| [`SECURITY.md`](./SECURITY.md) | 安全策略与漏洞报告方式 |
+| [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | 社区行为准则 |
+| [`LICENSE`](./LICENSE) | MIT 开源许可证 |
 | [`docs/screenshots/`](./docs/screenshots/) | 深浅色主题与多语言 / RTL 界面截图 |
 | [`scripts/`](./scripts/) | 语言校验、截图、冒烟测试、图标生成 |
