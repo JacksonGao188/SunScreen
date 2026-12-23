@@ -37,7 +37,7 @@ Light/dark and multilingual / RTL screenshots are available in [`docs/screenshot
 
 ## Platform support
 
-Distribution is **Apple App Store only (macOS + iPad)**. Windows platform code is kept in the repository, but Windows is not a current release target.
+macOS + iPad are distributed via the **Apple App Store**; Windows installers are published on [GitHub Releases](https://github.com/JacksonGao188/SunScreen/releases) (x64, unsigned build).
 
 | Capability | macOS | Windows | iPadOS |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ pnpm tauri build --bundles app        # .app only
 pnpm tauri build --debug --no-bundle  # binary only
 ```
 
-See [`AGENTS.md`](./AGENTS.md) for signing, DMG creation and App Store release details.
+See [`AGENTS.md`](./AGENTS.md) for signing, DMG creation, Windows packaging and App Store release details.
 
 ### Helper scripts
 
@@ -173,7 +173,7 @@ sun-screen/
 
 ## Distribution & updates
 
-- Distributed exclusively via the Apple App Store (macOS + iPad)
+- macOS + iPad are distributed via the Apple App Store; Windows builds are distributed via GitHub Releases
 - No built-in updater; in-app "Check for updates" only compares versions and opens the App Store
 - Scheduled tasks run only while the app is running; they do not run after a full quit
 

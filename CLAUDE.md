@@ -117,7 +117,7 @@ SunScreen 坚持“能力透明”：不把软件滤镜伪装成硬件控制。
 说明：
 
 - **macOS** 亮度通过 Gamma 传输表模拟（公开 API 不提供背光控制）。首次修改前会读取并保存原始 1024 级传输表，退出、关闭护眼或重置时精确恢复；异常退出后下次启动会检测未完成记录并恢复 ColorSync 默认值。
-- **Windows** 优先使用 DDC/CI 控制背光，不支持时回退到 Gamma。该模块需要在 Windows 上实际构建与验证（当前开发环境为 macOS）。
+- **Windows** 优先使用 DDC/CI 控制背光，不支持时回退到 Gamma。该模块由 GitHub Actions 的 Windows runner 构建验证，安装包通过 GitHub Releases 分发；真机显示行为仍需在 Windows 设备上验证。
 - **iPadOS** 不允许第三方应用施加系统级滤镜，UI 必须明确标记“仅应用内”，且该平台不显示桌面级快捷键 / 托盘设置。
 - 灰度 / 黑白模式需要操作系统级画面合成，无法通过 Gamma 表真实实现，因此当前版本不提供，避免误导。
 - **Sidecar / AirPlay 虚拟显示器**：macOS 不会对这类虚拟显示器应用 Gamma 表，因此自动将其从显示器列表中过滤，不显示、不参与预设与同步。
@@ -162,7 +162,7 @@ SunScreen 坚持“能力透明”：不把软件滤镜伪装成硬件控制。
 4. **前后端同步**：新增/修改 Tauri command 时，同时更新 `src/services/*` 与 `mockBackend.ts`。
 5. **国际化**：新增/修改界面文案必须同步 22 个 locale，并运行 `pnpm validate:locales`。
 6. **CodeGraph**：代码变更且编译通过后必须执行 `codegraph index --force`。详见 [run-codegraph-index-after-changes](.claude/memory/run-codegraph-index-after-changes.md)。
-7. **分发渠道**：仅通过 Apple App Store 分发 macOS + iPad；不得集成自更新器，只允许比较版本并跳转 App Store。详见 [app-store-only-distribution](.claude/memory/app-store-only-distribution.md)。
+7. **分发渠道**：macOS + iPad 仅通过 Apple App Store 分发；Windows 安装包通过 GitHub Releases 发布（`.github/workflows/release-windows.yml`，未签名）；不得集成自更新器，只允许比较版本并跳转 App Store。详见 [app-store-only-distribution](.claude/memory/app-store-only-distribution.md)。
 8. **Git**：除非用户明确要求分支或 PR，直接提交到 `master`。详见 [commit-directly-on-master](.claude/memory/commit-directly-on-master.md)。
 
 ## 补充参考（`.claude/memory/`）

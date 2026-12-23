@@ -37,7 +37,7 @@
 
 ## 支持平台
 
-发布渠道为 **Apple App Store（macOS + iPad）**。仓库保留了 Windows 平台适配代码，但 Windows 不是当前发布目标。
+macOS + iPad 通过 **Apple App Store** 发布；Windows 安装包通过 [GitHub Releases](https://github.com/JacksonGao188/SunScreen/releases) 发布（x64，未签名构建）。
 
 | 能力 | macOS | Windows | iPadOS |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ pnpm tauri build --bundles app        # 只生成 .app
 pnpm tauri build --debug --no-bundle  # 仅生成可执行文件
 ```
 
-详细的签名、DMG 制作与 App Store 发布流程见 [`AGENTS.md`](./AGENTS.md)。
+详细的签名、DMG 制作、Windows 打包与 App Store 发布流程见 [`AGENTS.md`](./AGENTS.md)。
 
 ### 辅助脚本
 
@@ -173,7 +173,7 @@ sun-screen/
 
 ## 分发与更新
 
-- 仅通过 Apple App Store 分发 macOS + iPad
+- macOS + iPad 通过 Apple App Store 分发，Windows 通过 GitHub Releases 分发
 - 不集成自更新器；应用内“检查更新”只比较版本并跳转 App Store
 - 自动任务仅在应用运行期间执行，完全退出后不会继续
 
