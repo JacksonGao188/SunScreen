@@ -1,0 +1,83 @@
+name: Release Windows
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    name: Build & Upload Windows installers
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - name: Use default crates.io registry
+        shell: pwsh
+        run: Remove-Item -Force -ErrorAction SilentlyContinue src-tauri/.cargo/config.toml
+      - run: pnpm install --frozen-lockfile
+      - name: Build Windows installers
+        run: pnpm tauri build --bundles nsis,msi
+      - name: Collect artifacts
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Copy-Item "src-tauri/target/release/bundle/nsis/*.exe" artifacts/
+          Copy-Item "src-tauri/target/release/bundle/msi/*.msi" artifacts/
+          Compress-Archive -Path "src-tauri/target/release/SunScreen.exe" -DestinationPath "artifacts/SunScreen_${version}_x64-portable.zip" -Force
+          Get-ChildItem artifacts | ForEach-Object { "$($_.Name) $($_.Length) bytes" }
+      - name: Generate checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem artifacts -File | Sort-Object Name | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Set-Content artifacts/SHA256.txt -Encoding ascii
+          Get-Content artifacts/SHA256.txt
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('src-tauri/tauri.conf.json','utf8')).version")
+          TAG="v${VERSION}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "SunScreen $TAG" --generate-notes
+          fi
+          gh release upload "$TAG" artifacts/* --clobber
+
+          NOTES_FILE=$(mktemp)
+          gh release view "$TAG" --json body -q .body > "$NOTES_FILE"
+          if ! grep -q "Windows (x64)" "$NOTES_FILE"; then
+            INSTALLER=$(basename "$(ls artifacts/*setup*.exe | head -n 1)")
+            SHA=$(grep "  ${INSTALLER}$" artifacts/SHA256.txt | awk '{print $1}')
+            cat >> "$NOTES_FILE" <<EOF
+
+          ### Windows (x64)
+          - Installer: \`${INSTALLER}\`
+          - SHA-256: \`${SHA}\`
+          - 其它文件：MSI 安装包、便携版压缩包与 \`SHA256.txt\`。
+
+          > Windows 安装包为未签名构建，首次运行可能触发 SmartScreen 提示，选择「更多信息 → 仍要运行」即可。
+          EOF
+            gh release edit "$TAG" --notes-file "$NOTES_FILE"
+          fi
