@@ -8,7 +8,7 @@
 
 **SunScreen（晴幕）** 是一个轻量、本地优先的屏幕护眼与色彩管理软件：Tauri 2 + React 19 + TypeScript + Rust + SQLite，完全离线，无账号、无遥测、无远端数据库。
 
-macOS + iPad 通过 **Apple App Store** 发布；Windows 安装包通过 GitHub Releases 发布，由 `.github/workflows/release-windows.yml` 在 Windows runner 上构建并上传。
+macOS + iPad 通过 **Apple App Store** 发布；每个 GitHub Release 同时提供 **macOS（Apple Silicon DMG，ad-hoc 签名）与 Windows（x64）安装包**，由 `.github/workflows/release.yml` 在 macOS 与 Windows runner 上并行构建后统一上传。
 
 ### 技术栈
 
@@ -237,13 +237,14 @@ shasum -a 256 release/*.dmg > release/SHA256.txt
   然后重新打包，或直接使用上面的手动 DMG 步骤。
 - `release/` 是本地整理安装包的目录（已加入 `.gitignore`），不是 Tauri 的固定输出路径。
 
-### Windows 打包与 GitHub Release
+### 桌面端打包与 GitHub Release
 
-- 工作流：`.github/workflows/release-windows.yml`，在推送 `v*` 标签或手动 `workflow_dispatch` 时运行。
-- 产物：NSIS 安装包 `SunScreen_<version>_x64-setup.exe`、MSI 安装包、便携版 ZIP 与 `SHA256.txt`，自动上传到 `v<version>` Release（版本号取自 `src-tauri/tauri.conf.json`，发版前同步三处版本号）。
-- 构建使用 `windows-latest` + `pnpm tauri build --bundles nsis,msi`，并移除 `src-tauri/.cargo/config.toml` 以使用官方 crates.io。
-- Windows 安装包当前**未签名**，SmartScreen 会提示未知发布者；不得因此集成自更新器，更新仍由用户从 GitHub Releases 手动下载。
-- 本地无法在 macOS 上完整交叉编译 Windows（SQLite C 与 MSVC 链接），相关改动必须经该工作流验证。
+- 工作流：`.github/workflows/release.yml`，在推送 `v*` 标签或手动 `workflow_dispatch` 时运行，包含 macOS、Windows 与发布三个 job；任一平台缺失产物时发布 job 会失败。
+- Windows 产物：NSIS 安装包 `SunScreen_<version>_x64-setup.exe`、MSI 安装包、便携版 ZIP。
+- macOS 产物：`SunScreen_<version>_aarch64.dmg`（在 `macos-15` arm64 runner 上以 `--target aarch64-apple-darwin --bundles app` 构建，随后 `codesign --sign -` ad-hoc 签名并手动用 `hdiutil` 封装 DMG）。
+- 统一产物：发布 job 汇总两端安装包、生成合并的 `SHA256.txt`，上传到 `v<version>` Release（版本号取自 `src-tauri/tauri.conf.json`，发版前同步三处版本号），并写入带标记的下载说明。
+- Windows 安装包**未签名**，SmartScreen 会提示未知发布者；macOS DMG 为 **ad-hoc 签名、未公证**，首次打开需在「系统设置 → 隐私与安全性」中允许。不得因此集成自更新器，更新仍由用户从 GitHub Releases 手动下载。
+- 本地无法在 macOS 上完整交叉编译 Windows（SQLite C 与 MSVC 链接），Windows 构建必须经该工作流验证。
 
 ### Mac App Store 与更新
 

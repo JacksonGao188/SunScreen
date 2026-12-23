@@ -37,7 +37,7 @@ Light/dark and multilingual / RTL screenshots are available in [`docs/screenshot
 
 ## Platform support
 
-macOS + iPad are distributed via the **Apple App Store**; Windows installers are published on [GitHub Releases](https://github.com/JacksonGao188/SunScreen/releases) (x64, unsigned build).
+macOS + iPad are distributed via the **Apple App Store**; every [GitHub Release](https://github.com/JacksonGao188/SunScreen/releases) also ships both **macOS (Apple Silicon DMG, ad-hoc signed)** and **Windows (x64, unsigned)** installers.
 
 | Capability | macOS | Windows | iPadOS |
 | --- | --- | --- | --- |
@@ -173,7 +173,7 @@ sun-screen/
 
 ## Distribution & updates
 
-- macOS + iPad are distributed via the Apple App Store; Windows builds are distributed via GitHub Releases
+- macOS + iPad are distributed via the Apple App Store; GitHub Releases include both macOS (Apple Silicon DMG) and Windows (x64) installers for every version
 - No built-in updater; in-app "Check for updates" only compares versions and opens the App Store
 - Scheduled tasks run only while the app is running; they do not run after a full quit
 
