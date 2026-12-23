@@ -4,7 +4,7 @@
 
 A lightweight, local-first screen comfort and color management app built with **Tauri 2 + React 19 + TypeScript + Rust + SQLite**. No sign-up, no login, no network required — no telemetry, no remote database.
 
-English | [简体中文](./README.zh-CN.md)
+English | [简体中文](./README.zh-CN.md) | [Website](https://jacksongao188.github.io/SunScreen/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](./CONTRIBUTING.en.md)

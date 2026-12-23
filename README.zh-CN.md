@@ -4,7 +4,7 @@
 
 轻量、本地优先的屏幕护眼与色彩管理软件。基于 **Tauri 2 + React 19 + TypeScript + Rust + SQLite** 构建，无需注册、登录或联网，无遥测、无远端数据库。
 
-[English](./README.md) | 简体中文
+[English](./README.md) | 简体中文 | [官方网站](https://jacksongao188.github.io/SunScreen/zh/)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](./CONTRIBUTING.md)
