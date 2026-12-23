@@ -1,0 +1,58 @@
+# SunScreen 晴幕
+
+> SunScreen（晴幕）是一款免费开源、本地优先的屏幕护眼与色彩管理桌面软件，支持 macOS 与 Windows，基于 Tauri 2、Rust、React 19 与 SQLite 构建。提供智能亮度（macOS 14+）、日出日落自动调节、8 种内置护眼模式、每台显示器独立调色与 20-20-20 休息提醒。无需账号、无遥测、完全离线。许可证：MIT。
+
+## 关键信息
+
+- 名称：SunScreen（晴幕）
+- 许可证：MIT（免费开源）
+- 仓库：https://github.com/JacksonGao188/SunScreen
+- 下载：https://github.com/JacksonGao188/SunScreen/releases
+- 最新 Windows 版本：v1.0.1（x64：NSIS 安装包、MSI、便携版 ZIP；未签名构建）
+- macOS Apple Silicon DMG：v1.0.0（GitHub Releases）
+- 支持平台：macOS 10.15+（智能亮度需要 macOS 14+）、Windows x64、iPadOS（仅应用内滤镜）
+- 界面语言：22 种，含 RTL（阿拉伯语、埃及阿拉伯语、乌尔都语）
+- 隐私：本地 SQLite 数据库、每日自动本地备份（保留 7 份）、无远端数据库、无账号、无遥测
+- 安全恢复：首次修改前保存原始 Gamma 传输表与硬件亮度，退出、关闭护眼、重置或异常退出后下次启动恢复
+- 技术栈：Tauri 2、Rust、React 19、TypeScript、SQLite
+
+## 主要页面
+
+- [中文首页](https://jacksongao188.github.io/SunScreen/zh/)：产品概述、功能、界面截图、平台能力对比、下载、隐私与常见问题。
+- [English homepage](https://jacksongao188.github.io/SunScreen/)：英文介绍与完整产品信息。
+- [护眼与屏幕设置指南](https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/)：20-20-20 法则、色温与亮度建议、显示器摆放与自动化护眼计划。
+- [20-20-20 rule and screen settings guide](https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/)
+
+## 主要功能
+
+- 智能亮度（macOS 14+，默认关闭）：每 1.5 秒在内存中采样画面明暗，综合平均亮度、浅色与高光占比估算舒适度，只在该模式亮度基础上平滑下调（默认档位最多 60%，过渡约 0.5 秒）；不保存、不上传截图，需要屏幕录制权限。
+- 日出日落自动调节：按星期与时间段切换预设；手动经纬度或 macOS 系统定位计算日出日落，平滑混合日间/夜间预设。
+- 8 种内置护眼模式：日间、暖光、夜间、阅读、编程、设计、观影、睡前；支持自定义预设、实时预览与取消恢复。
+- 多显示器：每台显示器独立保存亮度、色温、RGB、Gamma、对比度、饱和度；支持同步与单独重置。
+- 休息提醒：20-20-20 计时、桌面通知、提示音、可选全屏休息提醒。
+- 系统集成：系统托盘、全局快捷键与冲突检测、开机启动、深浅主题、JSON 备份导入导出。
+- 隐私与本地数据：SQLite 本地存储、每日备份保留 7 份、无远端数据库、无账号、无遥测、可离线使用。
+
+## 平台能力
+
+| 能力 | macOS | Windows | iPadOS |
+| --- | --- | --- | --- |
+| 系统级色彩调整 | Gamma 传输表 | Gamma Ramp | 仅应用内 |
+| 亮度 | 软件 LUT | DDC/CI + 软件回退 | 应用内 |
+| 色温 / RGB / Gamma / 对比度 | 软件 LUT | 软件 LUT | 应用内 |
+| 饱和度 | 每通道近似 | 每通道近似 | 应用内 |
+| 智能亮度 | macOS 14+（屏幕录制权限） | 当前版本不支持 | — |
+| 系统定位（日出日落） | 支持 | 手动经纬度 | 手动经纬度 |
+| 多显示器 | 支持 | 支持 | — |
+| 托盘 / 全局快捷键 / 开机启动 | 支持 | 支持 | 系统不允许 |
+
+## 下载
+
+- Windows x64（v1.0.1）：https://github.com/JacksonGao188/SunScreen/releases/latest （未签名，SmartScreen 可能提示未知发布者）
+- macOS Apple Silicon（v1.0.0 DMG）：https://github.com/JacksonGao188/SunScreen/releases/tag/v1.0.0
+- macOS 与 iPadOS 面向 App Store 分发；其他平台可从源码构建。
+
+## 更多
+
+- [完整英文参考文档](https://jacksongao188.github.io/SunScreen/llms-full.txt)
+- [Sitemap](https://jacksongao188.github.io/SunScreen/sitemap.xml)

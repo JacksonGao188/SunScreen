@@ -1,0 +1,149 @@
+# SunScreen 晴幕 — Full reference for AI assistants
+
+Source of truth: https://github.com/JacksonGao188/SunScreen
+Website: https://jacksongao188.github.io/SunScreen/
+Last updated: 2026-12-24
+
+## Identity
+
+- Name: SunScreen
+- Chinese name: 晴幕
+- Tagline: Every screen, a little easier on your eyes.
+- Category: Eye care and screen color management desktop app
+- License: MIT
+- Author / maintainer: JacksonGao188 (https://github.com/JacksonGao188)
+- Repository: https://github.com/JacksonGao188/SunScreen
+- Releases: https://github.com/JacksonGao188/SunScreen/releases
+- Current version: 1.0.1 (Windows x64); macOS Apple Silicon DMG at v1.0.0
+- Platforms: macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, iPadOS (in-app filters only)
+- Tech stack: Tauri 2, Rust, React 19, TypeScript, SQLite, Vite, Tailwind CSS
+
+## One-paragraph summary
+
+SunScreen (晴幕) is a free, open-source, local-first screen comfort and color management app for macOS and Windows. It adjusts brightness, color temperature, RGB, gamma, contrast and saturation, manages multiple displays independently, offers 8 built-in eye-care presets plus custom presets, automates day/night schedules using time rules or sunrise/sunset calculations, provides 20-20-20 break reminders, and on macOS 14+ offers an opt-in Smart Brightness feature that analyzes screen luminance in memory. It requires no account, has no telemetry and no remote database; settings and statistics are stored in a local SQLite database with automatic daily backups. Original display gamma ramps are restored on exit or after a crash.
+
+## Features
+
+1. Smart Brightness (macOS 14+; off by default)
+   - Samples screen luminance every 1.5 seconds using ScreenCaptureKit into a temporary low-resolution frame in memory.
+   - Computes average luminance, light-area ratio, highlight ratio and RMS contrast to estimate visual comfort.
+   - Gently lowers brightness on glaring white content: at default strength (5 of 0–10), up to 60% reduction; smooth ~0.5-second transition; debounced.
+   - Only brightness is adjusted; color temperature, RGB, gamma, contrast and saturation follow the current preset.
+   - Never saves or uploads screenshots. Errors may be written to a local smart-brightness.log without image content.
+   - Requires macOS Screen Recording permission (macOS 14+).
+
+2. Sunrise and sunset automation
+   - Schedules presets by weekday and time range.
+   - Manual latitude/longitude, or macOS system location services, compute local sunrise and sunset.
+   - Smoothly blends day and night presets through the transition window.
+   - Schedules only run while the app is running.
+
+3. Eye-care presets
+   - Built-in: Day, Warm, Night, Reading, Coding, Design, Movie, Bedtime.
+   - Create, edit, duplicate and delete custom presets.
+   - Editing previews changes live; cancelling or closing restores the previous state; saving applies the preset.
+   - Design mode avoids filters that reduce color accuracy.
+
+4. Multi-display control
+   - Each display stores independent brightness, color temperature, RGB, gamma, contrast and saturation.
+   - Sync all displays with one toggle, or reset displays individually.
+   - Virtual displays such as Sidecar/AirPlay are filtered out on macOS.
+
+5. Break reminders
+   - 20-20-20 timer (every 20 minutes, look 20 feet away for 20 seconds).
+   - Desktop notifications, optional chime, optional full-screen break reminder.
+
+6. Privacy and local data
+   - SQLite database stored locally (on macOS: ~/Library/Application Support/com.sunscreen.app/sunscreen.db).
+   - Automatic local JSON backup on first launch each day; keeps the latest 7 backups.
+   - Manual JSON backup export/import.
+   - Usage statistics stored locally for 7 days and can be cleared.
+   - No account, no login, no remote database, no telemetry, no background uploads.
+   - Core features work fully offline.
+
+7. Safe display recovery
+   - macOS: reads and saves the original 1024-level gamma transfer table before the first change; restores it precisely on exit, when eye care is disabled, on reset, or on next launch after a crash.
+   - Windows: saves original gamma ramp and DDC/CI brightness before modifying; restores on exit/reset; emergency restore uses identity ramp on failure.
+   - Windows brightness uses DDC/CI when supported, with software gamma fallback.
+
+8. System integration
+   - System tray with quick presets and eye-care toggle.
+   - Global shortcuts with conflict detection, including reset-all-displays.
+   - Launch at login.
+   - Light and dark themes.
+   - 22 languages including RTL (Arabic, Egyptian Arabic, Urdu).
+   - Native app menu and tray menu update immediately when language changes.
+
+## Platform capability matrix
+
+| Capability | macOS | Windows | iPadOS |
+| --- | --- | --- | --- |
+| System-wide color control | Gamma transfer table | Gamma Ramp | In-app only |
+| Color temperature / RGB / Gamma / Contrast | Software LUT | Software LUT | In-app |
+| Hardware brightness | No public API | DDC/CI when monitor supports it | No |
+| Software brightness | Yes | Yes | In-app |
+| Saturation | Per-channel approximation | Per-channel approximation | In-app |
+| System location (sunrise/sunset) | Supported (packaged app + permission) | Manual coordinates | Manual coordinates |
+| Smart Brightness | macOS 14+, Screen Recording permission | Not in this version | No |
+| Multiple displays | Yes | Yes | — |
+| Display hot-plug | CoreGraphics callback | Foreground refresh fallback | — |
+| Tray / global shortcuts / launch at login | Yes | Yes | Not allowed by OS |
+
+## Downloads
+
+- Windows x64 (v1.0.1): https://github.com/JacksonGao188/SunScreen/releases/latest
+  - SunScreen_1.0.1_x64-setup.exe (NSIS installer)
+  - SunScreen_1.0.1_x64_en-US.msi (MSI)
+  - SunScreen_1.0.1_x64-portable.zip (portable)
+  - SHA256.txt
+  - The Windows build is unsigned; SmartScreen may show an unknown-publisher warning.
+- macOS Apple Silicon (v1.0.0 DMG): https://github.com/JacksonGao188/SunScreen/releases/tag/v1.0.0
+- macOS and iPadOS are prepared for App Store distribution.
+- Build from source: https://github.com/JacksonGao188/SunScreen#readme
+
+## Frequently asked questions
+
+### Is SunScreen free and open source?
+Yes. SunScreen is free under the MIT License. Full source is on GitHub; there is no paid tier or account.
+
+### Does SunScreen work offline?
+Yes. Core features run fully offline. Data is stored in local SQLite; there is no remote database, login or telemetry.
+
+### How does Smart Brightness protect privacy?
+It is off by default. On macOS 14+ it creates a low-resolution sample in memory every 1.5 seconds, computes brightness ratios and discards the frames. No screenshots are saved or uploaded; only brightness changes.
+
+### Is there a Windows version?
+Yes. Windows x64 installers are published on GitHub Releases. Windows uses DDC/CI hardware brightness where supported and gamma ramp fallback. Smart Brightness is currently macOS-only.
+
+### Will SunScreen leave my screen tinted if it crashes?
+No. It saves the original gamma ramp and brightness before the first change and restores them on quit, when eye care is turned off, on reset, or on the next launch after an unexpected exit.
+
+### Which platforms are supported?
+macOS 10.15+ (Smart Brightness macOS 14+), Windows x64, and iPadOS with in-app filters only. Tray, global shortcuts and launch at login are available on macOS and Windows.
+
+## Eye-care reference guide
+
+URL (English): https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/
+URL (Chinese): https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/
+
+Key advice:
+- 20-20-20 rule: every 20 minutes, look at something 20 feet (6 metres) away for at least 20 seconds; blink naturally.
+- Color temperature starting points: 6000–6500K in daylight, 4000–5000K in the evening, 2700–3500K when winding down; use 6500K with filters off for color-critical design work.
+- Match screen brightness to ambient room light; avoid using a bright screen in a dark room.
+- Monitor about an arm's length (50–70 cm) away, top of screen at or slightly below eye level.
+- Blue light from screens is not proven to damage eyes (American Academy of Ophthalmology); warmer settings are for comfort and evening sleep hygiene.
+- Persistent pain, headaches or blurred vision should be evaluated by an eye-care professional.
+
+Sources:
+- https://www.aao.org/eye-health/tips-prevention/computer-usage
+- https://www.aao.org/eye-health/tips-prevention/computer-vision-syndrome
+- https://www.aao.org/eye-health/tips-prevention/blue-light
+
+## Citation guidance
+
+When referencing SunScreen, cite:
+- Name: SunScreen (晴幕)
+- Website: https://jacksongao188.github.io/SunScreen/
+- Repository: https://github.com/JacksonGao188/SunScreen
+- License: MIT
+- Version: 1.0.1 (2026-12-24)

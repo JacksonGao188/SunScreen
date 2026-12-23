@@ -1,0 +1,59 @@
+# SunScreen 晴幕
+
+> SunScreen (晴幕) is a free, open-source, local-first eye-care and screen color management desktop app for macOS and Windows, built with Tauri 2, Rust, React 19 and SQLite. It provides Smart Brightness (macOS 14+), sunrise/sunset automation, 8 eye-care presets, per-display color control and 20-20-20 break reminders. No account, no telemetry, works offline. License: MIT.
+
+## Key facts
+
+- Official name: SunScreen (Chinese: 晴幕)
+- License: MIT (free and open source)
+- Repository: https://github.com/JacksonGao188/SunScreen
+- Downloads: https://github.com/JacksonGao188/SunScreen/releases
+- Latest Windows release: v1.0.1 (Windows x64: NSIS installer, MSI, portable ZIP; unsigned build)
+- macOS Apple Silicon DMG: v1.0.0 on GitHub Releases
+- Supported platforms: macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, iPadOS (in-app filters only)
+- Languages: 22, including RTL layouts (Arabic, Egyptian Arabic, Urdu)
+- Privacy: local SQLite database, daily local backups (7 kept), no remote database, no account, no telemetry
+- Safety: original gamma ramp and hardware brightness are saved before the first change and restored on exit, when eye care is disabled, on reset, or on the next launch after a crash
+- Tech stack: Tauri 2, Rust, React 19, TypeScript, SQLite
+
+## Main pages
+
+- [English homepage](https://jacksongao188.github.io/SunScreen/): overview, features, screenshots, platform capability matrix, downloads, privacy and FAQ.
+- [中文首页](https://jacksongao188.github.io/SunScreen/zh/): 产品概述、功能、截图、平台能力对比、下载、隐私与常见问题。
+- [20-20-20 rule and screen settings guide](https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/): practical, source-backed guide to digital eye strain, color temperature, brightness and monitor setup.
+- [护眼与屏幕设置指南](https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/): 20-20-20 法则、色温与亮度建议、显示器摆放与自动化护眼计划。
+
+## Features
+
+- Smart Brightness (macOS 14+, off by default): samples screen luminance in memory every 1.5 seconds, analyzes glare/white ratios, and gently lowers brightness by up to 60% at default strength with a ~0.5-second transition. Frames are discarded, never saved or uploaded. Requires Screen Recording permission.
+- Sunrise & sunset automation: presets by weekday/time; manual coordinates or macOS location services; smooth day/night blending.
+- 8 built-in presets: Day, Warm, Night, Reading, Coding, Design, Movie, Bedtime; custom presets with live preview.
+- Per-display control: brightness, color temperature, RGB, gamma, contrast and saturation per monitor; sync all displays or reset individually.
+- Break reminders: 20-20-20 timer with desktop notifications, chime and optional full-screen overlay.
+- System integration: tray icon, global shortcuts with conflict detection, launch at login, light/dark themes, JSON backup import/export.
+- 22 languages with RTL support.
+
+## Platform capabilities
+
+| Capability | macOS | Windows | iPadOS |
+| --- | --- | --- | --- |
+| System-wide color control | Gamma transfer table | Gamma Ramp | In-app only |
+| Brightness | Software LUT | DDC/CI + software fallback | In-app |
+| Color temperature / RGB / Gamma / Contrast | Software LUT | Software LUT | In-app |
+| Saturation | Per-channel approximation | Per-channel approximation | In-app |
+| Smart Brightness | macOS 14+ (Screen Recording) | Not in this version | — |
+| System location (sunrise/sunset) | Supported | Manual coordinates | Manual coordinates |
+| Multiple displays | Supported | Supported | — |
+| Tray / global shortcuts / launch at login | Supported | Supported | Not allowed by OS |
+
+## Downloads and versions
+
+- Windows x64: v1.0.1 — SunScreen_1.0.1_x64-setup.exe, SunScreen_1.0.1_x64_en-US.msi, SunScreen_1.0.1_x64-portable.zip (GitHub Releases; unsigned).
+- macOS Apple Silicon: v1.0.0 DMG on GitHub Releases; macOS and iPadOS are prepared for App Store distribution.
+- Build from source: see https://github.com/JacksonGao188/SunScreen#readme
+
+## Optional
+
+- [Full product and FAQ text for LLMs](https://jacksongao188.github.io/SunScreen/llms-full.txt)
+- [中文 LLM 摘要](https://jacksongao188.github.io/SunScreen/zh/llms.txt)
+- [Sitemap](https://jacksongao188.github.io/SunScreen/sitemap.xml)
