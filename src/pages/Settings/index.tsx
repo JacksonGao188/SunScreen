@@ -70,6 +70,7 @@ import {
   type ThemeMode,
 } from "@/types";
 import { toastError, toastInfo, toastSuccess, toastUpdate } from "@/lib/toast";
+import { normalizeAccelerator } from "@/lib/shortcut";
 import { cn } from "@/lib/utils";
 import i18n from "@/locales";
 
@@ -236,14 +237,40 @@ export function SettingsPage() {
     setBusy("shortcuts");
     setShortcutErrors({});
     try {
+      // Reject duplicates before persisting them. Compare normalized
+      // accelerators so equivalent spellings such as `Cmd+Shift+E` and
+      // `CmdOrCtrl+Shift+E` (or `Ctrl` vs `Cmd`) are treated as the same key.
+      const duplicateErrors: Record<string, string> = {};
+      const seen = new Map<string, string>();
+      for (const shortcut of draft) {
+        if (!shortcut.enabled || !shortcut.accelerator.trim()) continue;
+        const normalized = normalizeAccelerator(shortcut.accelerator, isMac);
+        if (!normalized) continue;
+        const existing = seen.get(normalized);
+        if (existing) {
+          duplicateErrors[shortcut.action] = t("settings.shortcutConflict", {
+            keys: formatShortcut(shortcut.accelerator, isMac),
+          });
+          continue;
+        }
+        seen.set(normalized, shortcut.action);
+      }
+      if (Object.keys(duplicateErrors).length > 0) {
+        setShortcutErrors(duplicateErrors);
+        toastError(Object.values(duplicateErrors)[0]);
+        return;
+      }
       await setShortcuts(draft);
       const results = await shortcutService.register(draft);
       const errors: Record<string, string> = {};
       for (const result of results) {
         if (!result.success) {
-          errors[result.action] = t("settings.shortcutConflict", {
-            keys: formatShortcut(result.accelerator, isMac),
-          });
+          const isConflict =
+            result.error?.startsWith("Conflicts with another action") ?? false;
+          errors[result.action] = t(
+            isConflict ? "settings.shortcutConflict" : "settings.shortcutInvalid",
+            { keys: formatShortcut(result.accelerator, isMac) },
+          );
         }
       }
       setShortcutErrors(errors);

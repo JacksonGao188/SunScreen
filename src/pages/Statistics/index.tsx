@@ -20,6 +20,7 @@ import { usePresetStore } from "@/stores/presetStore";
 import { useReminderStore } from "@/stores/reminderStore";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { formatDuration, formatUnit, localDateKey, cn } from "@/lib/utils";
+import { localDayRange, usageOverlapSeconds } from "@/lib/usage";
 import { toastSuccess } from "@/lib/toast";
 import type { UsageLog } from "@/types";
 
@@ -80,13 +81,16 @@ export function StatisticsPage() {
         seconds: 0,
       });
     }
-    const indexByKey = new Map(buckets.map((bucket, i) => [bucket.key, i]));
-    for (const log of logs) {
-      const started = new Date(log.startedAt);
-      if (Number.isNaN(started.getTime())) continue;
-      const index = indexByKey.get(localDateKey(started));
-      if (index == null) continue;
-      buckets[index].seconds += Math.max(0, log.duration);
+    // Clip each log to local midnight boundaries so a chunk that crosses
+    // midnight is split between days instead of all counting toward the day
+    // it started on (which could push a day past 24 hours).
+    for (const bucket of buckets) {
+      const { start, end } = localDayRange(bucket.date);
+      let seconds = 0;
+      for (const log of logs) {
+        seconds += usageOverlapSeconds(log, start, end);
+      }
+      bucket.seconds = seconds;
     }
     return buckets;
   }, [logs, locale]);
@@ -98,13 +102,19 @@ export function StatisticsPage() {
     return date.getTime();
   }, []);
 
+  const weekEnd = useMemo(() => {
+    const date = new Date();
+    date.setDate(date.getDate() + 1);
+    date.setHours(0, 0, 0, 0);
+    return date.getTime();
+  }, []);
+
   const weekLogs = useMemo(
     () =>
-      logs.filter((log) => {
-        const started = new Date(log.startedAt).getTime();
-        return started >= weekStart;
-      }),
-    [logs, weekStart],
+      logs.filter(
+        (log) => usageOverlapSeconds(log, weekStart, weekEnd) > 0,
+      ),
+    [logs, weekStart, weekEnd],
   );
 
   const todayKey = localDateKey(new Date());
@@ -120,13 +130,15 @@ export function StatisticsPage() {
 
   const modeTotals = useMemo(() => {
     const totals = new Map<string, number>();
-    for (const log of weekLogs) {
-      totals.set(log.mode, (totals.get(log.mode) ?? 0) + Math.max(0, log.duration));
+    for (const log of logs) {
+      const seconds = usageOverlapSeconds(log, weekStart, weekEnd);
+      if (seconds <= 0) continue;
+      totals.set(log.mode, (totals.get(log.mode) ?? 0) + seconds);
     }
     return [...totals.entries()]
       .map(([mode, seconds]) => ({ mode, seconds }))
       .sort((a, b) => b.seconds - a.seconds);
-  }, [weekLogs]);
+  }, [logs, weekStart, weekEnd]);
 
   const modeLabel = (mode: string) => {
     const preset = presets.find((item) => item.id === mode);
