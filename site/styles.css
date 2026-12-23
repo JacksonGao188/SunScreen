@@ -1059,7 +1059,6 @@ a:hover {
 
 /* Footer */
 .site-footer {
-  border-top: 1px solid var(--border);
   padding: 40px 0 48px;
   color: var(--muted);
   font-size: 13.5px;
@@ -1104,14 +1103,12 @@ a:hover {
   justify-content: space-between;
   gap: 12px;
   padding-top: 22px;
-  border-top: 1px solid var(--border);
   font-size: 12.5px;
 }
 
 /* Quick facts / GEO summary */
 .quick-facts-section {
   padding-top: 72px;
-  border-bottom: 1px solid var(--border);
 }
 
 .quick-facts-grid {
@@ -1249,7 +1246,6 @@ a:hover {
 
 .article-hero {
   padding: 34px 0 40px;
-  border-bottom: 1px solid var(--border);
 }
 
 .article-hero h1 {
