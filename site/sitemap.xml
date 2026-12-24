@@ -6,6 +6,9 @@
 >
   <url>
     <loc>https://jacksongao188.github.io/SunScreen/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://jacksongao188.github.io/SunScreen/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jacksongao188.github.io/SunScreen/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jacksongao188.github.io/SunScreen/" />
@@ -21,12 +24,12 @@
       <image:loc>https://jacksongao188.github.io/SunScreen/assets/screenshots/en/displays-dark.webp</image:loc>
       <image:title>SunScreen per-display color controls</image:title>
     </image:image>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://jacksongao188.github.io/SunScreen/zh/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://jacksongao188.github.io/SunScreen/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jacksongao188.github.io/SunScreen/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jacksongao188.github.io/SunScreen/" />
@@ -42,26 +45,23 @@
       <image:loc>https://jacksongao188.github.io/SunScreen/assets/screenshots/zh/displays-dark.webp</image:loc>
       <image:title>SunScreen 晴幕多显示器独立调校</image:title>
     </image:image>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/" />
-    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/" />
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/" />
+  </url>
+  <url>
+    <loc>https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://jacksongao188.github.io/SunScreen/zh/guides/eye-strain-relief/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jacksongao188.github.io/SunScreen/guides/eye-strain-relief/" />
   </url>
 </urlset>
