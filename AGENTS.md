@@ -243,6 +243,7 @@ shasum -a 256 release/*.dmg > release/SHA256.txt
 - Windows 产物：NSIS 安装包 `SunScreen_<version>_x64-setup.exe`、MSI 安装包、便携版 ZIP。
 - macOS 产物：`SunScreen_<version>_aarch64.dmg`（在 `macos-15` arm64 runner 上以 `--target aarch64-apple-darwin --bundles app` 构建，随后 `codesign --sign -` ad-hoc 签名并手动用 `hdiutil` 封装 DMG）。
 - 统一产物：发布 job 汇总两端安装包、生成合并的 `SHA256.txt`，上传到 `v<version>` Release（版本号取自 `src-tauri/tauri.conf.json`，发版前同步三处版本号），并写入带标记的下载说明。
+- 发布说明：每次发版前在 `CHANGELOG.md` 新增 `## v<version> — YYYY-MM-DD` 章节，列出该版本新增功能与修复的问题；发布工作流会读取该章节作为 GitHub Release 说明（缺失时回退为自动生成的变更列表）。
 - Windows 安装包**未签名**，SmartScreen 会提示未知发布者；macOS DMG 为 **ad-hoc 签名、未公证**，首次打开需在「系统设置 → 隐私与安全性」中允许。不得因此集成自更新器，更新仍由用户从 GitHub Releases 手动下载。
 - 本地无法在 macOS 上完整交叉编译 Windows（SQLite C 与 MSVC 链接），Windows 构建必须经该工作流验证。
 

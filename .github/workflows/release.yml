@@ -145,8 +145,30 @@ jobs:
           set -euo pipefail
           VERSION=$(python3 -c "import json; print(json.load(open('src-tauri/tauri.conf.json'))['version'])")
           TAG="v${VERSION}"
+          : > release-notes.md
+          if [ -f CHANGELOG.md ]; then
+            python3 - "$VERSION" <<'PY'
+          import pathlib, re, sys
+          version = sys.argv[1].strip().lstrip("v")
+          text = pathlib.Path("CHANGELOG.md").read_text()
+          match = re.search(rf"^##\s+v?{re.escape(version)}(?:\s|$).*$", text, re.M)
+          if match:
+              rest = text[match.end():]
+              next_heading = re.search(r"^##\s+", rest, re.M)
+              section = rest[:next_heading.start()] if next_heading else rest
+              section = section.strip()
+              if section:
+                  pathlib.Path("release-notes.md").write_text(section + "\n")
+          PY
+          fi
+          HAS_NOTES=0
+          if [ -s release-notes.md ]; then HAS_NOTES=1; fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --target "$GITHUB_SHA" --title "SunScreen $TAG" --generate-notes
+            if [ "$HAS_NOTES" = "1" ]; then
+              gh release create "$TAG" --target "$GITHUB_SHA" --title "SunScreen $TAG" --notes-file release-notes.md
+            else
+              gh release create "$TAG" --target "$GITHUB_SHA" --title "SunScreen $TAG" --generate-notes
+            fi
           fi
           gh release upload "$TAG" dist/* --clobber
 
@@ -180,10 +202,15 @@ jobs:
           gh release view "$TAG" --json body -q .body > release-body.md 2>/dev/null || : > release-body.md
           python3 - <<'PY'
           import pathlib, re
-          body = pathlib.Path("release-body.md").read_text()
-          body = re.sub(r"\n?<!-- release-assets-start -->.*?<!-- release-assets-end -->\n?", "\n", body, flags=re.S)
-          # Remove the legacy Windows-only section from the previous workflow.
-          body = re.sub(r"\n### Windows \(x64\)\n.*\Z", "\n", body, flags=re.S)
+          notes = pathlib.Path("release-notes.md").read_text().strip()
+          if notes:
+              # Version notes from CHANGELOG.md replace any generated notes.
+              body = notes
+          else:
+              body = pathlib.Path("release-body.md").read_text()
+              body = re.sub(r"\n?<!-- release-assets-start -->.*?<!-- release-assets-end -->\n?", "\n", body, flags=re.S)
+              # Remove the legacy Windows-only section from the previous workflow.
+              body = re.sub(r"\n### Windows \(x64\)\n.*\Z", "\n", body, flags=re.S)
           body = body.rstrip()
           block = pathlib.Path("assets-block.md").read_text().strip()
           combined = (body + "\n\n" if body else "") + "<!-- release-assets-start -->\n" + block + "\n<!-- release-assets-end -->\n"

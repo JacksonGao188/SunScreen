@@ -193,5 +193,6 @@ sun-screen/
 | [`SECURITY.md`](./SECURITY.md) | 安全策略与漏洞报告方式 |
 | [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | 社区行为准则 |
 | [`LICENSE`](./LICENSE) | MIT 开源许可证 |
+| [`CHANGELOG.md`](./CHANGELOG.md) | 版本更新日志：各版本新增功能与问题修复 |
 | [`docs/screenshots/`](./docs/screenshots/) | 深浅色主题与多语言 / RTL 界面截图 |
 | [`scripts/`](./scripts/) | 语言校验、截图、冒烟测试、图标生成 |

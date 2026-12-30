@@ -832,7 +832,7 @@ export function SettingsPage() {
                 </div>
               </div>
               <Badge variant="secondary" className="ml-auto">
-                {t("settings.version")} {info?.version ?? "1.0.0"}
+                {t("settings.version")} {info?.version ?? "1.1.0"}
               </Badge>
             </div>
 

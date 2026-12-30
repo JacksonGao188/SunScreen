@@ -359,7 +359,7 @@ export async function mockInvoke<T>(
     case "get_app_info":
       return {
         name: "SunScreen",
-        version: "1.0.0",
+        version: "1.1.0",
         bundleId: "com.sunscreen.app",
         platform: "browser-preview",
         arch: "unknown",

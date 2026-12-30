@@ -193,5 +193,6 @@ This project is licensed under the [MIT License](./LICENSE).
 | [`SECURITY.md`](./SECURITY.md) | Security policy and vulnerability reporting |
 | [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) | Community code of conduct |
 | [`LICENSE`](./LICENSE) | MIT license |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Version history: features and fixes for each release |
 | [`docs/screenshots/`](./docs/screenshots/) | Light/dark and multilingual / RTL screenshots |
 | [`scripts/`](./scripts/) | Locale validation, screenshots, smoke test, icon generation |

@@ -147,7 +147,7 @@ export function Sidebar() {
               label={t("settings.themeSystem")}
             />
             <div className="ml-auto pr-1.5 font-mono text-[9.5px] text-muted-foreground/40">
-              v{info?.version ?? "1.0.0"}
+              v{info?.version ?? "1.1.0"}
             </div>
           </div>
         </div>
