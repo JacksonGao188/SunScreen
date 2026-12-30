@@ -2,7 +2,7 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Capabilities for the SunScreen main window",
-  "windows": ["main"],
+  "windows": ["main", "break-overlay-*"],
   "permissions": [
     "core:default",
     "core:window:allow-show",

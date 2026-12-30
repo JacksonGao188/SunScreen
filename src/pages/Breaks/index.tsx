@@ -26,6 +26,7 @@ export function BreaksPage() {
   const phase = useReminderStore((state) => state.phase);
   const remaining = useReminderStore((state) => state.remaining);
   const completedToday = useReminderStore((state) => state.completedToday);
+  const total = useReminderStore((state) => state.total);
   const start = useReminderStore((state) => state.start);
   const pause = useReminderStore((state) => state.pause);
   const reset = useReminderStore((state) => state.reset);
@@ -33,9 +34,14 @@ export function BreaksPage() {
   const reminder = useSettingsStore((state) => state.reminder);
   const setReminder = useSettingsStore((state) => state.setReminder);
 
-  const total =
-    (phase === "work" ? reminder.workMinutes * 60 : reminder.breakSeconds) || 1;
-  const progress = Math.min(1, Math.max(0, (total - remaining) / total));
+  // `total` comes from the store so special countdowns such as the fixed
+  // 5-minute snooze keep a correct progress ring even when the configured
+  // work duration is shorter.
+  const progressTotal = Math.max(1, total);
+  const progress = Math.min(
+    1,
+    Math.max(0, (progressTotal - remaining) / progressTotal),
+  );
   const ring = 2 * Math.PI * 88;
 
   return (
@@ -176,9 +182,9 @@ export function BreaksPage() {
             <SliderRow
               label={t("breaks.workDuration")}
               value={reminder.workMinutes}
-              min={5}
+              min={1}
               max={120}
-              step={5}
+              step={1}
               unit={t("common.minutes")}
               onChange={(workMinutes) => {
                 void setReminder({ workMinutes }).then(() =>
@@ -194,21 +200,24 @@ export function BreaksPage() {
             />
             <SliderRow
               label={t("breaks.breakDuration")}
-              value={reminder.breakSeconds}
-              min={10}
-              max={300}
-              step={10}
-              unit={t("common.seconds")}
-              onChange={(breakSeconds) => {
-                void setReminder({ breakSeconds }).then(() =>
+              value={Math.min(
+                20,
+                Math.max(1, Math.round(reminder.breakSeconds / 60)),
+              )}
+              min={1}
+              max={20}
+              step={1}
+              unit={t("common.minutes")}
+              onChange={(breakMinutes) => {
+                void setReminder({ breakSeconds: breakMinutes * 60 }).then(() =>
                   useReminderStore.getState().reset(),
                 );
               }}
               disabled={!reminder.enabled}
               quickValues={[
-                { label: "20", value: 20 },
-                { label: "30", value: 30 },
-                { label: "60", value: 60 },
+                { label: "1", value: 1 },
+                { label: "5", value: 5 },
+                { label: "10", value: 10 },
               ]}
             />
           </div>

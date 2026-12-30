@@ -129,6 +129,13 @@ export async function mockInvoke<T>(
     case "open_screen_capture_settings":
       return undefined as T;
 
+    case "open_break_overlay_windows":
+      // Browser preview has a single window; the in-app overlay covers it.
+      return 0 as T;
+
+    case "close_break_overlay_windows":
+      return undefined as T;
+
     case "get_display_capabilities": {
       const display = MOCK_DISPLAYS.find((d) => d.id === arg<string>("displayId"));
       if (!display) fail("DEVICE_NOT_FOUND", "The selected display is not connected.");

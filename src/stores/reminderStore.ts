@@ -10,9 +10,15 @@ interface ReminderStore {
   running: boolean;
   phase: ReminderPhase;
   remaining: number;
+  /** Duration of the current countdown (used to render progress rings). */
+  total: number;
   endsAt: number | null;
   completedToday: number;
   overlayOpen: boolean;
+  /** Countdown for the fullscreen break overlay; the main reminder timer is
+   * paused while it runs. */
+  overlayRemaining: number;
+  overlayEndsAt: number | null;
   breakSignal: number;
   start: () => void;
   pause: () => void;
@@ -60,7 +66,7 @@ function workSeconds(): number {
 
 function breakSeconds(): number {
   const settings = useSettingsStore.getState().reminder;
-  return Math.max(5, Math.round(settings.breakSeconds));
+  return Math.max(60, Math.round(settings.breakSeconds));
 }
 
 function phaseDuration(phase: ReminderPhase): number {
@@ -71,18 +77,24 @@ export const useReminderStore = create<ReminderStore>((set, get) => ({
   running: false,
   phase: "work",
   remaining: 20 * 60,
+  total: 20 * 60,
   endsAt: null,
   completedToday: readBreakCount(),
   overlayOpen: false,
+  overlayRemaining: 0,
+  overlayEndsAt: null,
   breakSignal: 0,
 
   start: () => {
     const state = get();
-    const remaining = state.remaining > 0 ? state.remaining : phaseDuration(state.phase);
+    if (state.overlayEndsAt != null) return;
+    const fresh = state.remaining <= 0;
+    const remaining = fresh ? phaseDuration(state.phase) : state.remaining;
     set({
       running: true,
       endsAt: Date.now() + remaining * 1000,
       remaining,
+      total: fresh ? remaining : state.total,
     });
     if (!ticker) {
       ticker = setInterval(() => {
@@ -113,6 +125,7 @@ export const useReminderStore = create<ReminderStore>((set, get) => ({
     const duration = phaseDuration(state.phase);
     set({
       remaining: duration,
+      total: duration,
       endsAt: state.running ? Date.now() + duration * 1000 : null,
     });
   },
@@ -122,30 +135,56 @@ export const useReminderStore = create<ReminderStore>((set, get) => ({
     set({
       phase: "work",
       remaining: work,
+      total: work,
       endsAt: Date.now() + work * 1000,
       overlayOpen: false,
+      overlayRemaining: 0,
+      overlayEndsAt: null,
       running: true,
     });
   },
 
   snooze: () => {
-    const snoozeSeconds = Math.min(workSeconds(), 5 * 60);
+    // The button always promises a 5-minute snooze and also updates the
+    // configured work duration to 5 minutes so the next cycles match.
+    const snoozeSeconds = 5 * 60;
+    void useSettingsStore.getState().setReminder({ workMinutes: 5 });
     set({
       phase: "work",
       remaining: snoozeSeconds,
+      total: snoozeSeconds,
       endsAt: Date.now() + snoozeSeconds * 1000,
       overlayOpen: false,
+      overlayRemaining: 0,
+      overlayEndsAt: null,
       running: true,
     });
   },
 
-  dismissOverlay: () => set({ overlayOpen: false }),
+  dismissOverlay: () => {
+    const state = get();
+    if (state.overlayEndsAt != null) {
+      const work = workSeconds();
+      set({
+        phase: "work",
+        remaining: work,
+        total: work,
+        endsAt: Date.now() + work * 1000,
+        overlayOpen: false,
+        overlayRemaining: 0,
+        overlayEndsAt: null,
+        running: true,
+      });
+      return;
+    }
+    set({ overlayOpen: false });
+  },
 
   configure: () => {
     const reminder = useSettingsStore.getState().reminder;
     if (!reminder.enabled) {
       get().pause();
-      set({ overlayOpen: false });
+      set({ overlayOpen: false, overlayRemaining: 0, overlayEndsAt: null });
       return;
     }
     const state = get();
@@ -153,6 +192,7 @@ export const useReminderStore = create<ReminderStore>((set, get) => ({
       const duration = workSeconds();
       set({
         remaining: duration,
+        total: duration,
         endsAt: Date.now() + duration * 1000,
         running: true,
       });
@@ -172,6 +212,31 @@ export const useReminderStore = create<ReminderStore>((set, get) => ({
       set({ completedToday: 0 });
     }
     const state = get();
+    // Forced fullscreen break: the main reminder timer stays paused while the
+    // overlay counts down the break duration; when it ends, close the overlay
+    // and restart the work countdown.
+    if (state.overlayEndsAt != null) {
+      const overlayRemaining = Math.max(
+        0,
+        Math.ceil((state.overlayEndsAt - Date.now()) / 1000),
+      );
+      if (overlayRemaining > 0) {
+        set({ overlayRemaining });
+        return;
+      }
+      const duration = workSeconds();
+      set({
+        phase: "work",
+        remaining: duration,
+        total: duration,
+        endsAt: Date.now() + duration * 1000,
+        overlayOpen: false,
+        overlayRemaining: 0,
+        overlayEndsAt: null,
+        running: true,
+      });
+      return;
+    }
     if (!state.running || state.endsAt == null) return;
     const remaining = Math.max(0, Math.ceil((state.endsAt - Date.now()) / 1000));
     if (remaining > 0) {
@@ -184,14 +249,33 @@ export const useReminderStore = create<ReminderStore>((set, get) => ({
       const count = state.completedToday + 1;
       writeBreakCount(count);
       const duration = breakSeconds();
-      set({
-        phase: "break",
-        remaining: duration,
-        endsAt: Date.now() + duration * 1000,
-        completedToday: count,
-        overlayOpen: settings.fullscreen,
-        breakSignal: state.breakSignal + 1,
-      });
+      if (settings.fullscreen) {
+        // Pause the reminder timer; the overlay owns its own countdown.
+        set({
+          phase: "break",
+          remaining: duration,
+          total: duration,
+          endsAt: null,
+          running: false,
+          completedToday: count,
+          overlayOpen: true,
+          overlayRemaining: duration,
+          overlayEndsAt: Date.now() + duration * 1000,
+          breakSignal: state.breakSignal + 1,
+        });
+      } else {
+        set({
+          phase: "break",
+          remaining: duration,
+          total: duration,
+          endsAt: Date.now() + duration * 1000,
+          completedToday: count,
+          overlayOpen: false,
+          overlayRemaining: 0,
+          overlayEndsAt: null,
+          breakSignal: state.breakSignal + 1,
+        });
+      }
       if (settings.notify) {
         void sendNotification(
           i18n.t("breaks.notificationTitle"),
@@ -206,8 +290,11 @@ export const useReminderStore = create<ReminderStore>((set, get) => ({
       set({
         phase: "work",
         remaining: duration,
+        total: duration,
         endsAt: Date.now() + duration * 1000,
         overlayOpen: false,
+        overlayRemaining: 0,
+        overlayEndsAt: null,
       });
     }
   },

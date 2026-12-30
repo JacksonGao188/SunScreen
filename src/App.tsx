@@ -5,6 +5,8 @@ import { Toaster } from "sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AppShell } from "@/components/layout/AppShell";
 import { BreakOverlay } from "@/components/common/BreakOverlay";
+import { BreakOverlayWindow } from "@/components/common/BreakOverlayWindow";
+import { breakOverlayService } from "@/services/breakOverlayService";
 import { ErrorBoundary } from "@/components/common/ErrorBoundary";
 import { DashboardPage } from "@/pages/Dashboard";
 import { DisplaysPage } from "@/pages/Displays";
@@ -56,7 +58,39 @@ interface TrayPayload {
   presetId?: string;
 }
 
+function isBreakOverlayWindow(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).has("break-overlay")
+  );
+}
+
+/** Broadcasts the break countdown to the native per-monitor overlay windows. */
+async function emitBreakOverlayState() {
+  if (!isTauri()) return;
+  try {
+    const { emit } = await import("@tauri-apps/api/event");
+    const state = useReminderStore.getState();
+    const reminder = useSettingsStore.getState().reminder;
+    await emit("break-overlay-state", {
+      open: state.overlayOpen && state.phase === "break",
+      phase: state.phase,
+      remaining: state.overlayOpen ? state.overlayRemaining : state.remaining,
+      breakSeconds: reminder.breakSeconds,
+    });
+  } catch {
+    // Event API unavailable: the in-app overlay remains as fallback.
+  }
+}
+
 export default function App() {
+  if (isBreakOverlayWindow()) {
+    return <BreakOverlayWindow />;
+  }
+  return <MainApp />;
+}
+
+function MainApp() {
   const { t } = useTranslation();
   const [initialized, setInitialized] = useState(false);
   const started = useRef(false);
@@ -72,7 +106,17 @@ export default function App() {
   const scheduleError = useSchedulerStore((state) => state.error);
   const settingsError = useSettingsStore((state) => state.error);
   const breakSignal = useReminderStore((state) => state.breakSignal);
+  const overlayOpen = useReminderStore((state) => state.overlayOpen);
+  const phase = useReminderStore((state) => state.phase);
+  const overlayRemaining = useReminderStore(
+    (state) => state.overlayRemaining,
+  );
+  const appInfo = useAppStore((state) => state.info);
   const lastBreakSignal = useRef(breakSignal);
+  const [nativeOverlay, setNativeOverlay] = useState<
+    "idle" | "opening" | "open" | "failed"
+  >("idle");
+  const overlayRequest = useRef(0);
 
   useUsageTracking(usageRecording, initialized);
   useSmartBrightness();
@@ -196,6 +240,104 @@ export default function App() {
     if (!settingsLoaded) return;
     useReminderStore.getState().configure();
   }, [reminder, settingsLoaded]);
+
+  // Fullscreen break reminder: on desktop, cover every connected monitor with
+  // a native overlay window. On mobile/browser the in-app overlay stays.
+  const overlayWindowVisible = overlayOpen && phase === "break";
+  const nativeOverlaySupported =
+    isTauri() && !!appInfo && appInfo.platform !== "ios";
+  const shouldUseNativeOverlay =
+    overlayWindowVisible && reminder.fullscreen && nativeOverlaySupported;
+
+  useEffect(() => {
+    if (!initialized || !nativeOverlaySupported) return;
+    if (shouldUseNativeOverlay) {
+      if (nativeOverlay !== "idle") return;
+      const token = ++overlayRequest.current;
+      setNativeOverlay("opening");
+      void breakOverlayService
+        .open(overlayRemaining, reminder.breakSeconds)
+        .then((count) => {
+          if (token !== overlayRequest.current) return;
+          if (count > 0) {
+            setNativeOverlay("open");
+            void emitBreakOverlayState();
+          } else {
+            setNativeOverlay("failed");
+          }
+        })
+        .catch(() => {
+          if (token !== overlayRequest.current) return;
+          setNativeOverlay("failed");
+        });
+      return;
+    }
+    if (nativeOverlay !== "idle") {
+      overlayRequest.current += 1;
+      setNativeOverlay("idle");
+      void breakOverlayService.close().catch(() => undefined);
+    }
+  }, [
+    initialized,
+    nativeOverlaySupported,
+    shouldUseNativeOverlay,
+    nativeOverlay,
+    overlayRemaining,
+    reminder.breakSeconds,
+  ]);
+
+  useEffect(() => {
+    if (nativeOverlay !== "opening" && nativeOverlay !== "open") return;
+    void emitBreakOverlayState();
+  }, [
+    nativeOverlay,
+    overlayOpen,
+    phase,
+    overlayRemaining,
+    reminder.breakSeconds,
+  ]);
+
+  // Native overlay windows ask for the current state once their listener is
+  // ready and forward user actions (close / skip / snooze) back to the store.
+  useEffect(() => {
+    if (!isTauri()) return;
+    let disposed = false;
+    const unlisteners: Array<() => void> = [];
+    void (async () => {
+      try {
+        const { listen } = await import("@tauri-apps/api/event");
+        const readyUnlisten = await listen("break-overlay-ready", () => {
+          void emitBreakOverlayState();
+        });
+        const actionUnlisten = await listen<string>(
+          "break-overlay-action",
+          (event) => {
+            if (disposed) return;
+            const reminderStore = useReminderStore.getState();
+            if (event.payload === "skip") {
+              reminderStore.skipBreak();
+            } else if (event.payload === "snooze") {
+              reminderStore.snooze();
+            } else if (event.payload === "dismiss") {
+              reminderStore.dismissOverlay();
+            }
+          },
+        );
+        if (disposed) {
+          readyUnlisten();
+          actionUnlisten();
+          return;
+        }
+        unlisteners.push(readyUnlisten, actionUnlisten);
+      } catch {
+        // Event API unavailable outside Tauri.
+      }
+    })();
+    return () => {
+      disposed = true;
+      unlisteners.forEach((unlisten) => unlisten());
+    };
+  }, []);
 
   useEffect(() => {
     if (breakSignal <= lastBreakSignal.current) {
@@ -585,7 +727,9 @@ export default function App() {
           </Routes>
         </HashRouter>
       </ErrorBoundary>
-      <BreakOverlay />
+      <BreakOverlay
+        suppressed={nativeOverlay === "opening" || nativeOverlay === "open"}
+      />
       <Toaster
         theme={theme === "system" ? "system" : theme}
         position={isRtlLanguage(language) ? "bottom-left" : "bottom-right"}

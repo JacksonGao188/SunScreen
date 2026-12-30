@@ -310,6 +310,8 @@ pub fn run() {
             commands::display::open_screen_capture_settings,
             commands::display::sample_screen,
             commands::display::apply_display_brightness,
+            commands::breaks::open_break_overlay_windows,
+            commands::breaks::close_break_overlay_windows,
             commands::presets::list_presets,
             commands::presets::create_preset,
             commands::presets::update_preset,

@@ -6,27 +6,24 @@ import { useSettingsStore } from "@/stores/settingsStore";
 import { Button } from "@/components/ui/button";
 import { formatClock } from "@/lib/utils";
 
-export function BreakOverlay() {
+interface BreakOverlayViewProps {
+  remaining: number;
+  breakSeconds: number;
+  onClose: () => void;
+  onSkip: () => void;
+  onSnooze: () => void;
+}
+
+/** Full-bleed break reminder, shared by the in-app overlay and the native
+ * per-monitor fullscreen overlay windows. */
+export function BreakOverlayView({
+  remaining,
+  breakSeconds,
+  onClose,
+  onSkip,
+  onSnooze,
+}: BreakOverlayViewProps) {
   const { t } = useTranslation();
-  const overlayOpen = useReminderStore((state) => state.overlayOpen);
-  const phase = useReminderStore((state) => state.phase);
-  const remaining = useReminderStore((state) => state.remaining);
-  const skipBreak = useReminderStore((state) => state.skipBreak);
-  const snooze = useReminderStore((state) => state.snooze);
-  const dismissOverlay = useReminderStore((state) => state.dismissOverlay);
-  const breakSeconds = useSettingsStore((state) => state.reminder.breakSeconds);
-
-  useEffect(() => {
-    if (!overlayOpen) return;
-    const handler = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismissOverlay();
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [overlayOpen, dismissOverlay]);
-
-  if (!overlayOpen || phase !== "break") return null;
-
   const total = Math.max(1, remaining);
   const progress = Math.min(1, Math.max(0, remaining / Math.max(5, breakSeconds)));
 
@@ -74,18 +71,49 @@ export function BreakOverlay() {
       </p>
 
       <div className="mt-8 flex items-center gap-2.5">
-        <Button variant="secondary" onClick={dismissOverlay}>
+        <Button variant="secondary" onClick={onClose}>
           {t("common.close")}
         </Button>
-        <Button variant="outline" onClick={skipBreak}>
+        <Button variant="outline" onClick={onSkip}>
           <SkipForward className="h-4 w-4" />
           {t("breaks.overlaySkip")}
         </Button>
-        <Button onClick={snooze}>
+        <Button onClick={onSnooze}>
           <TimerReset className="h-4 w-4" />
           {t("breaks.overlaySnooze")}
         </Button>
       </div>
     </div>
+  );
+}
+
+export function BreakOverlay({ suppressed = false }: { suppressed?: boolean }) {
+  const overlayOpen = useReminderStore((state) => state.overlayOpen);
+  const phase = useReminderStore((state) => state.phase);
+  const remaining = useReminderStore((state) => state.overlayRemaining);
+  const skipBreak = useReminderStore((state) => state.skipBreak);
+  const snooze = useReminderStore((state) => state.snooze);
+  const dismissOverlay = useReminderStore((state) => state.dismissOverlay);
+  const breakSeconds = useSettingsStore((state) => state.reminder.breakSeconds);
+
+  useEffect(() => {
+    if (!overlayOpen || suppressed) return;
+    const handler = (event: KeyboardEvent) => {
+      if (event.key === "Escape") dismissOverlay();
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [overlayOpen, suppressed, dismissOverlay]);
+
+  if (suppressed || !overlayOpen || phase !== "break") return null;
+
+  return (
+    <BreakOverlayView
+      remaining={remaining}
+      breakSeconds={breakSeconds}
+      onClose={dismissOverlay}
+      onSkip={skipBreak}
+      onSnooze={snooze}
+    />
   );
 }

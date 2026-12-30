@@ -174,8 +174,8 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
           Math.max(1, parseNumber(raw.reminder_work_minutes, 20)),
         ),
         breakSeconds: Math.min(
-          600,
-          Math.max(5, parseNumber(raw.reminder_break_seconds, 20)),
+          20 * 60,
+          Math.max(60, parseNumber(raw.reminder_break_seconds, 60)),
         ),
         notify: parseBool(raw.reminder_notify, true),
         sound: parseBool(raw.reminder_sound, true),

@@ -211,7 +211,7 @@ impl Database {
             ("transition_minutes", "30"),
             ("reminder_enabled", "false"),
             ("reminder_work_minutes", "20"),
-            ("reminder_break_seconds", "20"),
+            ("reminder_break_seconds", "60"),
             ("reminder_notify", "true"),
             ("reminder_sound", "true"),
             ("reminder_fullscreen", "false"),
@@ -591,7 +591,7 @@ impl Database {
                 WHEN 'transition_minutes' THEN '30'
                 WHEN 'reminder_enabled' THEN 'false'
                 WHEN 'reminder_work_minutes' THEN '20'
-                WHEN 'reminder_break_seconds' THEN '20'
+                WHEN 'reminder_break_seconds' THEN '60'
                 WHEN 'reminder_notify' THEN 'true'
                 WHEN 'reminder_sound' THEN 'true'
                 WHEN 'reminder_fullscreen' THEN 'false'
