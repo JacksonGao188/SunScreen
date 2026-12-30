@@ -526,7 +526,7 @@ const posters = [
               <h3>休息提醒</h3>
               <ul>
                 <li>20-20-20：每 20 分钟远眺 20 秒</li>
-                <li>桌面通知 · 提示音 · 全屏休息提醒</li>
+                <li>桌面通知 · 提示音 · 多屏全屏休息提醒</li>
                 <li>仅在应用运行时计时，不采集屏幕内容</li>
               </ul>
             </div>
@@ -634,7 +634,7 @@ const posters = [
           </div>
           <div class="cta-btn">${ICON.star}<span>Star</span></div>
         </div>
-        <div class="cta-store"><span><b>直接下载</b></span><span class="sep"></span><span>GitHub Releases → <b>SunScreen_1.0.0_aarch64.dmg</b> · macOS（Apple Silicon）</span></div>
+        <div class="cta-store"><span><b>直接下载</b></span><span class="sep"></span><span>GitHub Releases → <b>SunScreen_1.1.0_aarch64.dmg</b> · macOS（Apple Silicon）</span></div>
       </div>
       ${footer({ left: "本地优先 · 完全离线 · 开源 MIT", right: "欢迎 Star / Watch / Issue / PR", hideRepo: true })}
     </div>`,

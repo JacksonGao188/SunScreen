@@ -8,7 +8,7 @@
 - License: MIT (free and open source)
 - Repository: https://github.com/JacksonGao188/SunScreen
 - Downloads: https://github.com/JacksonGao188/SunScreen/releases
-- Latest release: v1.0.1 — includes both Windows x64 (NSIS installer, MSI, portable ZIP; unsigned) and macOS Apple Silicon DMG (ad-hoc signed, not notarized)
+- Latest release: v1.1.0 — includes both Windows x64 (NSIS installer, MSI, portable ZIP; unsigned) and macOS Apple Silicon DMG (ad-hoc signed, not notarized)
 - Every GitHub Release ships both a macOS (Apple Silicon) and Windows installer
 - Supported platforms: macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, iPadOS (in-app filters only)
 - Languages: 22, including RTL layouts (Arabic, Egyptian Arabic, Urdu)
@@ -29,7 +29,7 @@
 - Sunrise & sunset automation: presets by weekday/time; manual coordinates or macOS location services; smooth day/night blending.
 - 8 built-in presets: Day, Warm, Night, Reading, Coding, Design, Movie, Bedtime; custom presets with live preview.
 - Per-display control: brightness, color temperature, RGB, gamma, contrast and saturation per monitor; sync all displays or reset individually.
-- Break reminders: 20-20-20 timer with desktop notifications, chime and optional full-screen overlay.
+- Break reminders: 20-20-20 timer with configurable work (1–120 min) and break (1–20 min) durations, desktop notifications, chime and an optional full-screen reminder covering every display (on macOS it switches each display away from other apps' full-screen Spaces), counts down the break duration, closes automatically and restarts the work timer; “remind in 5 minutes” sets a 5-minute work countdown and updates the work duration to 5 minutes.
 - System integration: tray icon, global shortcuts with conflict detection, launch at login, light/dark themes, JSON backup import/export.
 - 22 languages with RTL support.
 
@@ -48,8 +48,8 @@
 
 ## Downloads and versions
 
-- Windows x64: v1.0.1 — SunScreen_1.0.1_x64-setup.exe, SunScreen_1.0.1_x64_en-US.msi, SunScreen_1.0.1_x64-portable.zip (GitHub Releases; unsigned).
-- macOS Apple Silicon: v1.0.1 — SunScreen_1.0.1_aarch64.dmg (GitHub Releases; ad-hoc signed, not notarized).
+- Windows x64: v1.1.0 — SunScreen_1.1.0_x64-setup.exe, SunScreen_1.1.0_x64_en-US.msi, SunScreen_1.1.0_x64-portable.zip (GitHub Releases; unsigned).
+- macOS Apple Silicon: v1.1.0 — SunScreen_1.1.0_aarch64.dmg (GitHub Releases; ad-hoc signed, not notarized).
 - Every GitHub Release includes both macOS and Windows installers. macOS and iPadOS are also prepared for App Store distribution.
 - Build from source: see https://github.com/JacksonGao188/SunScreen#readme
 

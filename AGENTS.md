@@ -193,7 +193,7 @@ codesign --verify --deep --strict --verbose=2 "$APP"
 STAGE=$(mktemp -d /tmp/sunscreen-dmg.XXXXXX)
 cp -R "$APP" "$STAGE/SunScreen.app"
 ln -s /Applications "$STAGE/Applications"
-DMG="src-tauri/target/release/bundle/dmg/SunScreen_1.0.0_aarch64.dmg"
+DMG="src-tauri/target/release/bundle/dmg/SunScreen_1.1.0_aarch64.dmg"
 hdiutil create -volname "SunScreen" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
 rm -rf "$STAGE"
 hdiutil verify "$DMG"
@@ -213,7 +213,7 @@ shasum -a 256 release/*.dmg > release/SHA256.txt
 生成的文件：
 
 - `src-tauri/target/release/bundle/macos/SunScreen.app`
-- `src-tauri/target/release/bundle/dmg/SunScreen_1.0.0_aarch64.dmg`
+- `src-tauri/target/release/bundle/dmg/SunScreen_1.1.0_aarch64.dmg`
 
 注意事项：
 

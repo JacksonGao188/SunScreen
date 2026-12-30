@@ -8,7 +8,7 @@
 - 许可证：MIT（免费开源）
 - 仓库：https://github.com/JacksonGao188/SunScreen
 - 下载：https://github.com/JacksonGao188/SunScreen/releases
-- 最新版本：v1.0.1 —— 同时提供 Windows x64（NSIS 安装包、MSI、便携版 ZIP；未签名）与 macOS Apple Silicon DMG（ad-hoc 签名、未公证）
+- 最新版本：v1.1.0 —— 同时提供 Windows x64（NSIS 安装包、MSI、便携版 ZIP；未签名）与 macOS Apple Silicon DMG（ad-hoc 签名、未公证）
 - 每个 GitHub Release 都同时提供 macOS 与 Windows 安装包
 - 支持平台：macOS 10.15+（智能亮度需要 macOS 14+）、Windows x64、iPadOS（仅应用内滤镜）
 - 界面语言：22 种，含 RTL（阿拉伯语、埃及阿拉伯语、乌尔都语）
@@ -29,7 +29,7 @@
 - 日出日落自动调节：按星期与时间段切换预设；手动经纬度或 macOS 系统定位计算日出日落，平滑混合日间/夜间预设。
 - 8 种内置护眼模式：日间、暖光、夜间、阅读、编程、设计、观影、睡前；支持自定义预设、实时预览与取消恢复。
 - 多显示器：每台显示器独立保存亮度、色温、RGB、Gamma、对比度、饱和度；支持同步与单独重置。
-- 休息提醒：20-20-20 计时、桌面通知、提示音、可选全屏休息提醒。
+- 休息提醒：20-20-20 计时，工作时长 1–120 分钟、休息时长 1–20 分钟可调；支持桌面通知、提示音与可选的全屏休息提醒——提醒页面覆盖所有显示器（macOS 上会从其他程序的全屏空间切换过来），按休息时长倒计时后自动关闭并重新开始工作计时；「5 分钟后提醒」会把工作时长设为 5 分钟并开始 5 分钟倒计时。
 - 系统集成：系统托盘、全局快捷键与冲突检测、开机启动、深浅主题、JSON 备份导入导出。
 - 隐私与本地数据：SQLite 本地存储、每日备份保留 7 份、无远端数据库、无账号、无遥测、可离线使用。
 
@@ -48,8 +48,8 @@
 
 ## 下载
 
-- Windows x64（v1.0.1）：https://github.com/JacksonGao188/SunScreen/releases/latest （未签名，SmartScreen 可能提示未知发布者）
-- macOS Apple Silicon（v1.0.1 DMG）：https://github.com/JacksonGao188/SunScreen/releases/latest （ad-hoc 签名、未公证）
+- Windows x64（v1.1.0）：https://github.com/JacksonGao188/SunScreen/releases/latest （未签名，SmartScreen 可能提示未知发布者）
+- macOS Apple Silicon（v1.1.0 DMG）：https://github.com/JacksonGao188/SunScreen/releases/latest （ad-hoc 签名、未公证）
 - 每个 GitHub Release 均同时包含 macOS 与 Windows 安装包。macOS 与 iPadOS 同时面向 App Store 分发；其他平台可从源码构建。
 
 ## 更多

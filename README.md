@@ -18,7 +18,7 @@ English | [简体中文](./README.zh-CN.md) | [Website](https://jacksongao188.gi
 - **Eye-care modes & presets**: 8 built-in modes (Day / Warm / Night / Reading / Coding / Design / Movie / Sleep), plus create, edit, duplicate and delete custom presets; edits apply live and revert automatically on cancel/close
 - **Smart brightness**: measures on-screen luminance locally via ScreenCaptureKit, computes a comfort score and dials brightness down from the current mode's level; adjustable strength (0–10), off by default, requires Screen Recording permission on macOS 14+; sampling stays in memory and is never saved or uploaded
 - **Automation**: switch presets by day of week and time window; manual latitude/longitude or system location for sunrise/sunset with smooth daytime/night preset blending during the transition
-- **Break reminders**: 20-20-20 timer, desktop notifications, sound alert, full-screen break reminder
+- **Break reminders**: 20-20-20 timer with configurable work (1–120 min) and break (1–20 min) durations, desktop notifications and sound alert; the optional full-screen reminder covers every display (on macOS it switches each display away from other apps' full-screen Spaces), counts down the break duration, closes automatically and restarts the work timer; “remind in 5 minutes” sets a 5-minute work countdown and updates the work duration to 5 minutes
 - **Usage statistics**: local eye-care duration and mode distribution for the last 7 days, clearable
 - **System integration**: system tray, quick presets, global shortcuts (including "Reset all displays" with conflict detection), launch at login, stay in tray when window is closed
 - **Fully offline**: local SQLite database, JSON backup import/export, daily automatic local backup (last 7 kept)
