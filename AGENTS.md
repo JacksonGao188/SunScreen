@@ -8,7 +8,7 @@
 
 **SunScreen（晴幕）** 是一个轻量、本地优先的屏幕护眼与色彩管理软件：Tauri 2 + React 19 + TypeScript + Rust + SQLite，完全离线，无账号、无遥测、无远端数据库。
 
-macOS + iPad 通过 **Apple App Store** 发布；每个 GitHub Release 同时提供 **macOS（Apple Silicon DMG，ad-hoc 签名）与 Windows（x64）安装包**，由 `.github/workflows/release.yml` 在 macOS 与 Windows runner 上并行构建后统一上传。
+通过 **GitHub Releases** 开源分发；每个 GitHub Release 同时提供 **macOS（Apple Silicon DMG，ad-hoc 签名）与 Windows（x64）安装包**，由 `.github/workflows/release.yml` 在 macOS 与 Windows runner 上并行构建后统一上传，并附带应用内更新清单 `latest.json` 与签名产物。
 
 ### 技术栈
 
@@ -24,7 +24,7 @@ macOS + iPad 通过 **Apple App Store** 发布；每个 GitHub Release 同时提
 ### 不可违背的约束
 
 1. **本地优先**：不引入远端数据库、账号体系、遥测或上传用户数据的能力。
-2. **App Store only**：不得集成 `tauri-plugin-updater` 等自更新组件；应用内“检查更新”最多比较版本并跳转 App Store。
+2. **更新必须签名**：应用内更新统一走 `tauri-plugin-updater`，只读取 GitHub Release 的 `latest.json` 并校验签名；不得关闭签名校验或改从其他来源下载可执行代码。iPadOS 不提供应用内更新。
 3. **能力透明**：不把软件滤镜伪装成硬件控制；不具备的能力宁可不做，也不能误导用户。
 4. **恢复优先**：任何显示修改路径都必须保证退出 / 异常 / 关闭护眼时能恢复原始状态。
 5. **回复语言**：中文。
@@ -143,12 +143,12 @@ macOS + iPad 通过 **Apple App Store** 发布；每个 GitHub Release 同时提
 | 范围 | 说明 |
 | --- | --- |
 | 用户未点名的删除 | 禁止删除文件或目录 |
-| `src-tauri/entitlements.plist`、沙盒配置 | 非需求勿改；放松权限会影响 App Store 审核 |
+| `src-tauri/entitlements.plist`、沙盒配置 | 非需求勿改；macOS 发布构建的 ad-hoc 重签名不带沙盒（否则应用内更新无法替换 `.app`） |
 | `src-tauri/.cargo/config.toml` | USTC 镜像为特定网络环境准备，非必要不改 |
 | `pnpm-lock.yaml` | 非依赖变更不要动 |
 | 显示恢复链路 | `restore_displays` / `emergency_restore` / 恢复记录不可弱化 |
 | 隐私边界 | 不新增截图保存、上传、遥测、远端日志 |
-| 自更新 | 不集成 updater，不下载可执行代码 |
+| 更新签名密钥 | 私钥只放本机 `~/.tauri/sunscreen.key` 与 GitHub Secrets，禁止入库或写入日志 |
 
 ---
 
@@ -244,14 +244,17 @@ shasum -a 256 release/*.dmg > release/SHA256.txt
 - macOS 产物：`SunScreen_<version>_aarch64.dmg`（在 `macos-15` arm64 runner 上以 `--target aarch64-apple-darwin --bundles app` 构建，随后 `codesign --sign -` ad-hoc 签名并手动用 `hdiutil` 封装 DMG）。
 - 统一产物：发布 job 汇总两端安装包、生成合并的 `SHA256.txt`，上传到 `v<version>` Release（版本号取自 `src-tauri/tauri.conf.json`，发版前同步三处版本号），并写入带标记的下载说明。
 - 发布说明：每次发版前在 `CHANGELOG.md` 新增 `## v<version> — YYYY-MM-DD` 章节，列出该版本新增功能与修复的问题；发布工作流会读取该章节作为 GitHub Release 说明（缺失时回退为自动生成的变更列表）。
-- Windows 安装包**未签名**，SmartScreen 会提示未知发布者；macOS DMG 为 **ad-hoc 签名、未公证**，首次打开需在「系统设置 → 隐私与安全性」中允许。不得因此集成自更新器，更新仍由用户从 GitHub Releases 手动下载。
+- Windows 安装包**未签名**，SmartScreen 会提示未知发布者；macOS DMG 为 **ad-hoc 签名、未公证**，首次打开需在「系统设置 → 隐私与安全性」中允许。更新包本身由 Tauri 更新签名密钥签名并在应用内校验。
 - 本地无法在 macOS 上完整交叉编译 Windows（SQLite C 与 MSVC 链接），Windows 构建必须经该工作流验证。
 
-### Mac App Store 与更新
+### 应用内更新（GitHub Releases）
 
-- 构建已启用 App Sandbox，权限见 `src-tauri/entitlements.plist`（沙盒、网络客户端、用户选择文件、定位）。提交前需使用 3rd Party Mac Developer Application 证书签名并打包 `.pkg`。
-- 更新由 App Store 分发，应用**不会**自行下载或安装更新。启动后每天最多检查一次 App Store 线上版本；发现新版本时提示用户，并打开 App Store 的“更新”页面。
-- 检查更新只需访问 `https://itunes.apple.com/lookup`，不会上传任何用户数据。设置页也提供手动“检查更新”。
+- 使用 `tauri-plugin-updater`：`src-tauri/src/commands/updates.rs` 暴露 `check_update` / `install_update`，前端 `src/services/updateService.ts` 经 `backend.call()` 调用，`src/hooks/useUpdateInstaller.ts` 负责下载/安装提示。
+- 更新端点固定为 `https://github.com/JacksonGao188/SunScreen/releases/latest/download/latest.json`；公钥配置在 `src-tauri/tauri.conf.json` 的 `plugins.updater.pubkey`。
+- 发布工作流需要两个 GitHub Secrets：`TAURI_SIGNING_PRIVATE_KEY`（本机 `~/.tauri/sunscreen.key` 的完整内容）与 `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`（当前密钥无密码，可留空）。私钥丢失后无法再签发可被旧版本接受的更新。
+- 发布产物：Windows 的 NSIS 安装包及 `.exe.sig`；macOS 在 ad-hoc 签名后用 `pnpm tauri signer sign --app-version <version> SunScreen_<version>_aarch64.app.tar.gz` 生成 `.sig`；发布 job 汇总生成 `latest.json`（`darwin-aarch64` / `windows-x86_64`）并上传 Release。
+- 启动后每天最多检查一次（`localStorage` 记录时间），设置页也可手动检查；发现新版本时在应用内下载、校验签名并安装，Windows 由 NSIS 安装器接管，macOS 替换 `.app` 后自动重启。安装前会调用 `restore_displays` 恢复屏幕状态。
+- `src-tauri/entitlements.plist` 仍保留 App Sandbox 配置，但发布工作流的 ad-hoc 重签名不带 entitlements，因此实际 DMG 构建未启用沙盒，应用内更新可以替换 `/Applications` 中的 `.app`。不要为已签名的应用重新启用沙盒。
 - 每次发布请同步更新 `src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml` 和 `package.json` 中的版本号。
 
 ### 环境要求
@@ -291,7 +294,7 @@ shasum -a 256 release/*.dmg > release/SHA256.txt
 - 文案改动已同步 22 个 locale 且 `pnpm validate:locales` 通过
 - 新增 / 修改 command 已同步 Service、mock 与类型
 - 有代码变更时已执行 `codegraph index --force`
-- 未引入自更新、遥测、远端存储或超出平台能力的行为
+- 未关闭更新签名校验，未引入遥测、远端存储或超出平台能力的行为
 
 ---
 

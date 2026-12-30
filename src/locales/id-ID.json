@@ -475,7 +475,7 @@
     "updateAvailable": "Versi {{version}} tersedia",
     "updateCheckFailed": "Tidak dapat memeriksa pembaruan. Coba lagi nanti.",
     "updateChecking": "Memeriksa…",
-    "updateInStore": "Perbarui di App Store",
+    "updateInStore": "Unduh dan pasang",
     "updateUnavailable": "Informasi pembaruan belum tersedia.",
     "upToDate": "Anda menggunakan versi terbaru",
     "smartBrightnessHint": "Hanya kecerahan yang disesuaikan. Suhu warna, RGB, kontras, dan parameter perawatan mata lainnya tidak berubah.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Kecerahan maksimum",
     "smartBrightnessRangeHint": "Kecerahan pintar tidak pernah melebihi kecerahan mode saat ini; batas ini mempersempit rentangnya.",
     "smartBrightnessStrength": "Kekuatan penyesuaian",
-    "smartBrightnessStrengthHint": "0 menonaktifkan penyesuaian, 5 seimbang bawaan, 10 paling kuat."
+    "smartBrightnessStrengthHint": "0 menonaktifkan penyesuaian, 5 seimbang bawaan, 10 paling kuat.",
+    "updateDownloading": "Mengunduh pembaruan…",
+    "updateInstallFailed": "Tidak dapat memasang pembaruan. Coba lagi nanti."
   },
   "shortcutActions": {
     "toggle_eye_care": "Alihkan perawatan mata",

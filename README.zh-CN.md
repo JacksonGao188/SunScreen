@@ -37,7 +37,7 @@
 
 ## 支持平台
 
-macOS + iPad 通过 **Apple App Store** 发布；每个 [GitHub Release](https://github.com/JacksonGao188/SunScreen/releases) 同时提供 **macOS（Apple Silicon DMG，ad-hoc 签名）** 与 **Windows（x64，未签名）** 安装包。
+SunScreen 已在 GitHub 开源；每个 [GitHub Release](https://github.com/JacksonGao188/SunScreen/releases) 同时提供 **macOS（Apple Silicon DMG，ad-hoc 签名）** 与 **Windows（x64，未签名）** 安装包，并支持应用内签名更新。
 
 | 能力 | macOS | Windows | iPadOS |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ pnpm tauri build --bundles app        # 只生成 .app
 pnpm tauri build --debug --no-bundle  # 仅生成可执行文件
 ```
 
-详细的签名、DMG 制作、Windows 打包与 App Store 发布流程见 [`AGENTS.md`](./AGENTS.md)。
+详细的签名、DMG 制作、Windows 打包与 GitHub Release 发布流程见 [`AGENTS.md`](./AGENTS.md)。
 
 ### 辅助脚本
 
@@ -173,8 +173,8 @@ sun-screen/
 
 ## 分发与更新
 
-- macOS + iPad 通过 Apple App Store 分发；GitHub Releases 每个版本同时提供 macOS（Apple Silicon DMG）与 Windows（x64）安装包
-- 不集成自更新器；应用内“检查更新”只比较版本并跳转 App Store
+- 通过 GitHub Releases 分发；每个版本同时提供 macOS（Apple Silicon DMG）与 Windows（x64）安装包
+- 应用内更新：每天自动检查最新 GitHub Release（设置页也可手动检查），在应用内下载并校验签名后安装、自动重启
 - 自动任务仅在应用运行期间执行，完全退出后不会继续
 
 ## 参与贡献

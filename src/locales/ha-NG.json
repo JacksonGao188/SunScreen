@@ -475,7 +475,7 @@
     "updateAvailable": "Sigar {{version}} yana samuwa",
     "updateCheckFailed": "Ba a iya duba sabuntawa ba. Sake gwadawa daga baya.",
     "updateChecking": "Ana dubawa…",
-    "updateInStore": "Sabunta a App Store",
+    "updateInStore": "Sauke ka shigar",
     "updateUnavailable": "Bayanin sabuntawa bai samu ba tukuna.",
     "upToDate": "Kana kan sabon sigar",
     "smartBrightnessHint": "Haske ne kawai ake daidaitawa. Yanayin launi, RGB, bambancin haske da sauran saitunan kulawar ido ba sa canzawa.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Mafi girman haske",
     "smartBrightnessRangeHint": "Haske mai wayo ba ya wuce hasken yanayin yanzu; waɗannan iyakoki suna ƙara taƙaita kewayon.",
     "smartBrightnessStrength": "Ƙarfin daidaitawa",
-    "smartBrightnessStrengthHint": "0 ba daidaitawa, 5 shine daidaiton tsoho, 10 shine mafi ƙarfi."
+    "smartBrightnessStrengthHint": "0 ba daidaitawa, 5 shine daidaiton tsoho, 10 shine mafi ƙarfi.",
+    "updateDownloading": "Ana sauke sabuntawa…",
+    "updateInstallFailed": "Ba a iya shigar da sabuntawa ba. Sake gwadawa daga baya."
   },
   "shortcutActions": {
     "toggle_eye_care": "Kunna/kashe kula da idanu",

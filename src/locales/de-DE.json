@@ -475,7 +475,7 @@
     "updateAvailable": "Version {{version}} ist verfügbar",
     "updateCheckFailed": "Updates konnten nicht geprüft werden. Bitte später erneut versuchen.",
     "updateChecking": "Wird geprüft…",
-    "updateInStore": "Im App Store aktualisieren",
+    "updateInStore": "Herunterladen und installieren",
     "updateUnavailable": "Update-Informationen sind noch nicht verfügbar.",
     "upToDate": "Sie verwenden die neueste Version",
     "smartBrightnessHint": "Nur die Helligkeit wird angepasst. Farbtemperatur, RGB, Kontrast und andere Augenschutz-Parameter bleiben unverändert.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Maximale Helligkeit",
     "smartBrightnessRangeHint": "Intelligente Helligkeit überschreitet nie die Helligkeit des aktuellen Modus; diese Grenzen schränken den Bereich weiter ein.",
     "smartBrightnessStrength": "Anpassungsstärke",
-    "smartBrightnessStrengthHint": "0 deaktiviert die Anpassung, 5 ist der Standardausgleich, 10 ist am stärksten."
+    "smartBrightnessStrengthHint": "0 deaktiviert die Anpassung, 5 ist der Standardausgleich, 10 ist am stärksten.",
+    "updateDownloading": "Update wird heruntergeladen…",
+    "updateInstallFailed": "Update konnte nicht installiert werden. Bitte später erneut versuchen."
   },
   "shortcutActions": {
     "toggle_eye_care": "Augenschutz umschalten",

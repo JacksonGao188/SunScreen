@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for sharing your idea! Please keep in mind SunScreen's principles:
-        local-first, no telemetry or remote storage, honest platform capabilities, and App Store-only distribution.
+        local-first, no telemetry or remote storage, honest platform capabilities, and signed updates from GitHub Releases.
 
   - type: textarea
     id: problem

@@ -124,7 +124,7 @@ SunScreen 坚持“能力透明”：不把软件滤镜伪装成硬件控制。
 - **macOS 系统定位**：打包后的 `SunScreen.app` 可点击自动化页面中的“使用当前位置”，首次使用会请求 macOS 定位权限；位置仅用于本机计算日出日落，不会上传或写入日志。开发模式直接运行 raw 二进制时系统无法弹出权限说明，按钮会自动隐藏。若拒绝了定位权限，可在 macOS「系统设置 → 隐私与安全性 → 定位服务」中重新开启；拒绝或系统不支持时仍可手动输入经纬度。
 - **智能亮度**：仅在开关开启且护眼总开关运行时生效，每 1.5 秒通过 ScreenCaptureKit 在本机生成一次低分辨率临时采样，随即丢弃画面数据。每帧先按感知亮度统计：平均亮度 L、浅色区域比例 W（像素亮度² 的均值）、高光比例 H（亮度 ≥ 0.90 的像素占比）和归一化 RMS 对比度 C，再计算综合舒适度 S = 0.4L + 0.3W + 0.2H + 0.1C。S 越高说明画面越亮、越刺眼；目标亮度按 S 平滑下调：力度 0–10（默认 5）控制幅度，默认档位下亮白画面最多降低 60%，暗画面保留约 5% 的基础下调以减少明暗切换时的回弹；结果仍受设置页中的最低 / 最高亮度限制。只有目标变化超过防抖阈值（或用户修改预设、亮度上下限）时才重新调节，过渡约 0.5 秒。智能亮度只覆盖亮度，色温、RGB、Gamma、对比度、饱和度等其他参数保持当前模式不变。需要 macOS 14+。首次开启需要授予“屏幕录制”权限；采样不保存截图、不上传，仅在出错时写入本机 `smart-brightness.log`（不含画面内容）。macOS 15+ 首次使用会询问是否允许直接读取屏幕，并可能定期提示本应用访问过屏幕；这是系统隐私保护，应用无法关闭。
 - 自动任务仅在应用运行期间执行；完全退出后不会继续。
-- **更新**：Mac App Store 版只能由 App Store 安装更新；应用内检查只做版本提示并跳转 App Store，不下载可执行代码。
+- **更新**：通过 GitHub Releases 分发。启动后每天自动检查一次最新 Release（设置页也可手动检查）；发现新版本时可在应用内下载、校验签名并安装，随后自动重启。更新清单为 Release 中的 `latest.json`，只访问 GitHub 公开端点，不上传任何用户数据；仅 macOS / Windows 桌面版支持，iPadOS 不提供应用内更新。
 - 饱和度受系统色彩表（逐通道）限制，为软件近似效果，UI 中会标注。
 
 ## 支持语言
@@ -162,7 +162,7 @@ SunScreen 坚持“能力透明”：不把软件滤镜伪装成硬件控制。
 4. **前后端同步**：新增/修改 Tauri command 时，同时更新 `src/services/*` 与 `mockBackend.ts`。
 5. **国际化**：新增/修改界面文案必须同步 22 个 locale，并运行 `pnpm validate:locales`。
 6. **CodeGraph**：代码变更且编译通过后必须执行 `codegraph index --force`。详见 [run-codegraph-index-after-changes](.claude/memory/run-codegraph-index-after-changes.md)。
-7. **分发渠道**：macOS + iPad 通过 Apple App Store 分发；每个 GitHub Release 同时发布 macOS（Apple Silicon DMG，ad-hoc 签名未公证）与 Windows（x64，未签名）安装包（`.github/workflows/release.yml`）；不得集成自更新器，只允许比较版本并跳转 App Store。详见 [app-store-only-distribution](.claude/memory/app-store-only-distribution.md)。
+7. **分发渠道**：通过 GitHub Releases 开源分发；每个 Release 同时发布 macOS（Apple Silicon DMG，ad-hoc 签名未公证）与 Windows（x64，未签名）安装包，并附带 `latest.json` 与应用内更新签名产物（`.github/workflows/release.yml`）。应用内更新使用 `tauri-plugin-updater`，只能从 GitHub Release 下载且必须通过签名校验。详见 [github-releases-distribution](.claude/memory/github-releases-distribution.md)。
 8. **Git**：除非用户明确要求分支或 PR，直接提交到 `master`。详见 [commit-directly-on-master](.claude/memory/commit-directly-on-master.md)。
 
 ## 补充参考（`.claude/memory/`）
@@ -170,7 +170,7 @@ SunScreen 坚持“能力透明”：不把软件滤镜伪装成硬件控制。
 | 规则 | Memory | 内容 |
 | --- | --- | --- |
 | CodeGraph | [run-codegraph-index-after-changes](.claude/memory/run-codegraph-index-after-changes.md) | 索引更新时机与原因 |
-| 分发渠道 | [app-store-only-distribution](.claude/memory/app-store-only-distribution.md) | App Store only、不自更新、平台能力边界 |
+| 分发渠道 | [github-releases-distribution](.claude/memory/github-releases-distribution.md) | GitHub Releases、应用内更新、签名密钥 |
 | Git | [commit-directly-on-master](.claude/memory/commit-directly-on-master.md) | 直接提交 master |
 
 ## 文档索引

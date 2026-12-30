@@ -475,7 +475,7 @@
     "updateAvailable": "الإصدار {{version}} متاح",
     "updateCheckFailed": "معرفناش نتحقق من التحديثات. حاول تاني بعدين.",
     "updateChecking": "بيتحقق…",
-    "updateInStore": "حدّث من App Store",
+    "updateInStore": "نزّل وسطّب",
     "updateUnavailable": "معلومات التحديث لسه مش متاحة.",
     "upToDate": "انت على أحدث إصدار",
     "smartBrightnessHint": "بيتظبط السطوع بس. حرارة اللون وRGB والتباين وباقي إعدادات العناية بالعين بتفضل زي ما هي.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "أعلى سطوع",
     "smartBrightnessRangeHint": "السطوع الذكي مش بيتعدى سطوع الوضع الحالي؛ الحدود دي بتضيّق النطاق أكتر.",
     "smartBrightnessStrength": "قوة التعديل",
-    "smartBrightnessStrengthHint": "0 معناه مفيش تعديل، 5 توازن افتراضي، 10 الأقوى."
+    "smartBrightnessStrengthHint": "0 معناه مفيش تعديل، 5 توازن افتراضي، 10 الأقوى.",
+    "updateDownloading": "بيتم تنزيل التحديث…",
+    "updateInstallFailed": "معرفناش نسطّب التحديث. حاول تاني بعدين."
   },
   "shortcutActions": {
     "toggle_eye_care": "شغّل/اقفل راحة العين",

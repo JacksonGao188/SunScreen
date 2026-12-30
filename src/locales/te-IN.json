@@ -475,7 +475,7 @@
     "updateAvailable": "{{version}} వెర్షన్ అందుబాటులో ఉంది",
     "updateCheckFailed": "అప్డేట్లను తనిఖీ చేయలేకపోయాము. తర్వాత మళ్లీ ప్రయత్నించండి.",
     "updateChecking": "తనిఖీ చేస్తోంది…",
-    "updateInStore": "App Storeలో అప్డేట్ చేయండి",
+    "updateInStore": "డౌన్‌లోడ్ చేసి ఇన్‌స్టాల్ చేయండి",
     "updateUnavailable": "అప్డేట్ సమాచారం ఇంకా అందుబాటులో లేదు.",
     "upToDate": "మీరు తాజా వెర్షన్లో ఉన్నారు",
     "smartBrightnessHint": "ప్రకాశం మాత్రమే సర్దుబాటు అవుతుంది. రంగు ఉష్ణోగ్రత, RGB, కాంట్రాస్ట్ మరియు ఇతర ఐ కేర్ పారామితులు మారవు.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "గరిష్ట ప్రకాశం",
     "smartBrightnessRangeHint": "స్మార్ట్ ప్రకాశం ప్రస్తుత మోడ్ ప్రకాశాన్ని మించదు; ఈ పరిమితులు పరిధిని మరింత తగ్గిస్తాయి.",
     "smartBrightnessStrength": "సర్దుబాటు తీవ్రత",
-    "smartBrightnessStrengthHint": "0 అంటే సర్దుబాటు లేదు, 5 డిఫాల్ట్ సమతుల్యత, 10 అత్యధికం."
+    "smartBrightnessStrengthHint": "0 అంటే సర్దుబాటు లేదు, 5 డిఫాల్ట్ సమతుల్యత, 10 అత్యధికం.",
+    "updateDownloading": "అప్‌డేట్ డౌన్‌లోడ్ అవుతోంది…",
+    "updateInstallFailed": "అప్‌డేట్ ఇన్‌స్టాల్ చేయలేకపోయాము. తర్వాత మళ్లీ ప్రయత్నించండి."
   },
   "shortcutActions": {
     "toggle_eye_care": "కంటి సంరక్షణను టోగుల్ చేయి",

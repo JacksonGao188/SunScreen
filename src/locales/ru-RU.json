@@ -475,7 +475,7 @@
     "updateAvailable": "Доступна версия {{version}}",
     "updateCheckFailed": "Не удалось проверить обновления. Повторите попытку позже.",
     "updateChecking": "Проверка…",
-    "updateInStore": "Обновить в App Store",
+    "updateInStore": "Скачать и установить",
     "updateUnavailable": "Информация об обновлении пока недоступна.",
     "upToDate": "У вас последняя версия",
     "smartBrightnessHint": "Меняется только яркость. Цветовая температура, RGB, контраст и другие параметры защиты зрения остаются прежними.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Максимальная яркость",
     "smartBrightnessRangeHint": "Умная яркость никогда не превышает яркость текущего режима; эти пределы дополнительно сужают диапазон.",
     "smartBrightnessStrength": "Сила регулировки",
-    "smartBrightnessStrengthHint": "0 — без регулировки, 5 — сбалансированно по умолчанию, 10 — максимум."
+    "smartBrightnessStrengthHint": "0 — без регулировки, 5 — сбалансированно по умолчанию, 10 — максимум.",
+    "updateDownloading": "Загрузка обновления…",
+    "updateInstallFailed": "Не удалось установить обновление. Повторите попытку позже."
   },
   "shortcutActions": {
     "toggle_eye_care": "Переключить защиту зрения",

@@ -475,7 +475,7 @@
     "updateAvailable": "ورژن {{version}} دستیاب ہے",
     "updateCheckFailed": "اپ ڈیٹس چیک نہیں ہو سکیں۔ بعد میں دوبارہ کوشش کریں۔",
     "updateChecking": "چیک کیا جا رہا ہے…",
-    "updateInStore": "App Store میں اپ ڈیٹ کریں",
+    "updateInStore": "ڈاؤن لوڈ اور انسٹال کریں",
     "updateUnavailable": "اپ ڈیٹ کی معلومات ابھی دستیاب نہیں ہیں۔",
     "upToDate": "آپ تازہ ترین ورژن پر ہیں",
     "smartBrightnessHint": "صرف چمک ایڈجسٹ ہوتی ہے۔ رنگ کا درجہ حرارت، RGB، کنٹراسٹ اور دیگر آئی کیئر ترتیبات تبدیل نہیں ہوتیں۔",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "زیادہ سے زیادہ چمک",
     "smartBrightnessRangeHint": "ذہین چمک موجودہ موڈ کی چمک سے تجاوز نہیں کرتی؛ یہ حدیں دائرہ مزید محدود کرتی ہیں۔",
     "smartBrightnessStrength": "ایڈجسٹمنٹ کی شدت",
-    "smartBrightnessStrengthHint": "0 کا مطلب کوئی ایڈجسٹمنٹ نہیں، 5 ڈیفالٹ توازن، 10 سب سے زیادہ۔"
+    "smartBrightnessStrengthHint": "0 کا مطلب کوئی ایڈجسٹمنٹ نہیں، 5 ڈیفالٹ توازن، 10 سب سے زیادہ۔",
+    "updateDownloading": "اپ ڈیٹ ڈاؤن لوڈ ہو رہی ہے…",
+    "updateInstallFailed": "اپ ڈیٹ انسٹال نہیں ہو سکی۔ بعد میں دوبارہ کوشش کریں۔"
   },
   "shortcutActions": {
     "toggle_eye_care": "آنکھوں کی دیکھ بھال ٹوگل کریں",

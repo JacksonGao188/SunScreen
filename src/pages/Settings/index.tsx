@@ -59,7 +59,8 @@ import {
 import { backupService } from "@/services/backupService";
 import { displayService } from "@/services/displayService";
 import { shortcutService } from "@/services/shortcutService";
-import { checkForUpdates, openUpdatePage } from "@/services/updateService";
+import { checkForUpdates } from "@/services/updateService";
+import { useUpdateInstaller } from "@/hooks/useUpdateInstaller";
 import { normalizeError } from "@/services/backend";
 import {
   DEFAULT_SHORTCUTS,
@@ -171,8 +172,11 @@ export function SettingsPage() {
     info?.platform === "macos" || navigator.userAgent.includes("Mac");
   const isIpad = info?.platform === "ipados";
   const isDesktop = !isIpad;
-  const supportsAppStoreUpdates =
-    info?.platform === "macos" || info?.platform === "browser-preview";
+  const supportsUpdates =
+    info?.platform === "macos" ||
+    info?.platform === "windows" ||
+    info?.platform === "browser-preview";
+  const installUpdate = useUpdateInstaller();
 
   useEffect(() => {
     if (shortcuts.length > 0) setDraft(shortcuts);
@@ -295,21 +299,15 @@ export function SettingsPage() {
     if (!info) return;
     setUpdateBusy(true);
     try {
-      const result = await checkForUpdates({
-        currentVersion: info.version,
-        bundleId: info.bundleId,
-        language,
-      });
-      if (result.updateAvailable && result.latestVersion) {
+      const update = await checkForUpdates();
+      if (update) {
         toastUpdate(
-          t("settings.updateAvailable", { version: result.latestVersion }),
+          t("settings.updateAvailable", { version: update.version }),
           t("settings.updateInStore"),
-          () => void openUpdatePage().catch(() => undefined),
+          () => void installUpdate(),
         );
-      } else if (result.latestVersion) {
-        toastInfo(t("settings.upToDate"));
       } else {
-        toastInfo(t("settings.updateUnavailable"));
+        toastInfo(t("settings.upToDate"));
       }
     } catch {
       toastError(t("settings.updateCheckFailed"));
@@ -570,7 +568,7 @@ export function SettingsPage() {
                 />
               }
             />
-            {supportsAppStoreUpdates ? (
+            {supportsUpdates ? (
               <SettingItem
                 icon={Download}
                 title={t("settings.checkUpdates")}

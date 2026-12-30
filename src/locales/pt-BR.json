@@ -475,7 +475,7 @@
     "updateAvailable": "A versão {{version}} está disponível",
     "updateCheckFailed": "Não foi possível verificar atualizações. Tente novamente mais tarde.",
     "updateChecking": "Verificando…",
-    "updateInStore": "Atualizar na App Store",
+    "updateInStore": "Baixar e instalar",
     "updateUnavailable": "As informações de atualização ainda não estão disponíveis.",
     "upToDate": "Você está na versão mais recente",
     "smartBrightnessHint": "Apenas o brilho é ajustado. Temperatura de cor, RGB, contraste e outros parâmetros de cuidado visual permanecem iguais.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Brilho máximo",
     "smartBrightnessRangeHint": "O brilho inteligente nunca ultrapassa o brilho do modo atual; estes limites restringem ainda mais o intervalo.",
     "smartBrightnessStrength": "Intensidade do ajuste",
-    "smartBrightnessStrengthHint": "0 desativa o ajuste, 5 é o equilíbrio padrão e 10 é o máximo."
+    "smartBrightnessStrengthHint": "0 desativa o ajuste, 5 é o equilíbrio padrão e 10 é o máximo.",
+    "updateDownloading": "Baixando atualização…",
+    "updateInstallFailed": "Não foi possível instalar a atualização. Tente novamente mais tarde."
   },
   "shortcutActions": {
     "toggle_eye_care": "Alternar cuidado ocular",

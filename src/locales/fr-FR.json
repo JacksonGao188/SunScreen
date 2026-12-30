@@ -475,7 +475,7 @@
     "updateAvailable": "La version {{version}} est disponible",
     "updateCheckFailed": "Impossible de vérifier les mises à jour. Réessayez plus tard.",
     "updateChecking": "Vérification…",
-    "updateInStore": "Mettre à jour dans l'App Store",
+    "updateInStore": "Télécharger et installer",
     "updateUnavailable": "Les informations de mise à jour ne sont pas encore disponibles.",
     "upToDate": "Vous utilisez la dernière version",
     "smartBrightnessHint": "Seule la luminosité est ajustée. La température de couleur, les RGB, le contraste et les autres paramètres restent inchangés.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Luminosité maximale",
     "smartBrightnessRangeHint": "La luminosité intelligente ne dépasse jamais celle du mode actuel ; ces limites restreignent encore la plage.",
     "smartBrightnessStrength": "Intensité du réglage",
-    "smartBrightnessStrengthHint": "0 désactive le réglage, 5 est l'équilibre par défaut, 10 est le maximum."
+    "smartBrightnessStrengthHint": "0 désactive le réglage, 5 est l'équilibre par défaut, 10 est le maximum.",
+    "updateDownloading": "Téléchargement de la mise à jour…",
+    "updateInstallFailed": "Impossible d'installer la mise à jour. Réessayez plus tard."
   },
   "shortcutActions": {
     "toggle_eye_care": "Activer/désactiver le confort visuel",

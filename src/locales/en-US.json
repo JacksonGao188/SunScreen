@@ -475,7 +475,7 @@
     "updateAvailable": "Version {{version}} is available",
     "updateCheckFailed": "Could not check for updates. Try again later.",
     "updateChecking": "Checking…",
-    "updateInStore": "Update in App Store",
+    "updateInStore": "Download and install",
     "updateUnavailable": "Update information is not available yet.",
     "upToDate": "You're on the latest version",
     "smartBrightnessHint": "Only brightness is adjusted. Color temperature, RGB, contrast and other eye-care parameters stay unchanged.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Maximum brightness",
     "smartBrightnessRangeHint": "Smart brightness never exceeds the current mode's brightness; these limits narrow the range further.",
     "smartBrightnessStrength": "Adjustment strength",
-    "smartBrightnessStrengthHint": "0 disables dimming, 5 is balanced, 10 is strongest."
+    "smartBrightnessStrengthHint": "0 disables dimming, 5 is balanced, 10 is strongest.",
+    "updateDownloading": "Downloading update…",
+    "updateInstallFailed": "Could not install the update. Try again later."
   },
   "shortcutActions": {
     "toggle_eye_care": "Toggle eye care",

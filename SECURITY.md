@@ -40,5 +40,5 @@ Out of scope / 范围外：
 - Local-first: no accounts, no telemetry, no remote database, no upload of settings, display info or usage data. / 本地优先：无账号、无遥测、无远端数据库，不上传配置、显示器信息或使用数据。
 - Smart brightness is off by default; samples are analyzed in memory only and are never saved or uploaded. Error logs contain no screen content. / 智能亮度默认关闭；采样仅在内存中统计，不保存、不上传画面，错误日志不含画面内容。
 - Original display state is restored on quit, crash recovery, disabling eye care or resetting displays. / 退出、异常恢复、关闭护眼或重置显示器时会恢复原始显示状态。
-- The app never downloads or executes updates; updates are delivered only through the App Store. / 应用不下载或执行更新代码，更新仅通过 App Store 分发。
-- macOS builds run in the App Sandbox with the entitlements in `src-tauri/entitlements.plist`. / macOS 构建启用了 App Sandbox，权限声明见 `src-tauri/entitlements.plist`。
+- In-app updates only read the latest GitHub Release manifest and install packages that pass Tauri signature verification; no other remote code is downloaded or executed. / 应用内更新只读取最新 GitHub Release 清单，并仅安装通过 Tauri 签名校验的更新包，不下载或执行其他远端代码。
+- macOS release builds are ad-hoc signed and not sandboxed so in-app updates can replace the app bundle; `src-tauri/entitlements.plist` is kept for reference but is not applied by the release workflow. / macOS 发布构建为 ad-hoc 签名且不启用沙盒，以便应用内更新替换应用包；`src-tauri/entitlements.plist` 仅保留作参考，发布工作流不会应用。

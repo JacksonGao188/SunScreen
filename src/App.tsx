@@ -40,9 +40,9 @@ import {
 import {
   checkForUpdates,
   markUpdateChecked,
-  openUpdatePage,
   shouldAutoCheck,
 } from "@/services/updateService";
+import { useUpdateInstaller } from "@/hooks/useUpdateInstaller";
 import {
   DEFAULT_COLOR_CONFIG,
   isRtlLanguage,
@@ -120,6 +120,7 @@ function MainApp() {
 
   useUsageTracking(usageRecording, initialized);
   useSmartBrightness();
+  const installUpdate = useUpdateInstaller();
 
   useEffect(() => {
     if (started.current) return;
@@ -149,14 +150,16 @@ function MainApp() {
     return watchSystemTheme(() => applyAppearance(theme, themeColor));
   }, [theme, themeColor]);
 
-  // Notify about Mac App Store updates at most once a day. Automatic checks
+  // Notify about GitHub Releases updates at most once a day. Automatic checks
   // stay silent on failure; the Settings page has a manual check that reports
-  // errors and lets the user open the App Store. The hourly tick means a tray
-  // app left running for days still learns about new releases.
+  // errors. The hourly tick means a tray app left running for days still
+  // learns about new releases.
   useEffect(() => {
     if (!initialized) return;
     const info = useAppStore.getState().info;
-    if (!info || info.platform !== "macos") return;
+    if (!info || (info.platform !== "macos" && info.platform !== "windows")) {
+      return;
+    }
 
     let cancelled = false;
     let checking = false;
@@ -166,18 +169,14 @@ function MainApp() {
       checking = true;
       void (async () => {
         try {
-          const result = await checkForUpdates({
-            currentVersion: info.version,
-            bundleId: info.bundleId,
-            language,
-          });
+          const update = await checkForUpdates();
           if (cancelled) return;
           markUpdateChecked();
-          if (result.updateAvailable && result.latestVersion) {
+          if (update) {
             toastUpdate(
-              t("settings.updateAvailable", { version: result.latestVersion }),
+              t("settings.updateAvailable", { version: update.version }),
               t("settings.updateInStore"),
-              () => void openUpdatePage().catch(() => undefined),
+              () => void installUpdate(),
             );
           }
         } catch {
@@ -195,7 +194,7 @@ function MainApp() {
       clearTimeout(initial);
       clearInterval(interval);
     };
-  }, [initialized, language, t]);
+  }, [initialized, t, installUpdate]);
 
   useEffect(() => {
     document.documentElement.lang = language;

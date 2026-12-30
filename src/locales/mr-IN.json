@@ -475,7 +475,7 @@
     "updateAvailable": "{{version}} आवृत्ती उपलब्ध आहे",
     "updateCheckFailed": "अपडेट तपासता आले नाहीत. नंतर पुन्हा प्रयत्न करा.",
     "updateChecking": "तपासत आहे…",
-    "updateInStore": "App Store मध्ये अपडेट करा",
+    "updateInStore": "डाउनलोड करा आणि इंस्टॉल करा",
     "updateUnavailable": "अपडेट माहिती अद्याप उपलब्ध नाही.",
     "upToDate": "तुम्ही नवीनतम आवृत्तीवर आहात",
     "smartBrightnessHint": "फक्त ब्राइटनेस बदलली जाते. रंगाचे तापमान, RGB, कॉन्ट्रास्ट आणि इतर आय केअर सेटिंग्ज बदलत नाहीत.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "कमाल ब्राइटनेस",
     "smartBrightnessRangeHint": "स्मार्ट ब्राइटनेस सध्याच्या मोडच्या ब्राइटनेसपेक्षा जास्त होत नाही; या मर्यादा श्रेणी आणखी अरुंद करतात.",
     "smartBrightnessStrength": "समायोजनाची तीव्रता",
-    "smartBrightnessStrengthHint": "0 म्हणजे समायोजन नाही, 5 डीफॉल्ट संतुलन, 10 सर्वात तीव्र."
+    "smartBrightnessStrengthHint": "0 म्हणजे समायोजन नाही, 5 डीफॉल्ट संतुलन, 10 सर्वात तीव्र.",
+    "updateDownloading": "अद्यतन डाउनलोड होत आहे…",
+    "updateInstallFailed": "अद्यतन इंस्टॉल करता आले नाही. नंतर पुन्हा प्रयत्न करा."
   },
   "shortcutActions": {
     "toggle_eye_care": "डोळ्यांची काळजी टॉगल करा",

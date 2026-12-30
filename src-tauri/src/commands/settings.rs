@@ -39,7 +39,7 @@ pub fn get_app_info(app: AppHandle, state: State<'_, AppState>) -> AppResult<App
     Ok(AppInfo {
         name: "SunScreen".to_string(),
         // Use the bundle version (tauri.conf.json -> version) so the value the
-        // UI compares against the App Store matches the shipped bundle.
+        // UI compares against the GitHub Release manifest matches the shipped bundle.
         version: app.package_info().version.to_string(),
         bundle_id: app.config().identifier.clone(),
         platform: state.adapter.platform().to_string(),

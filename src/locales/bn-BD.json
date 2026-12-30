@@ -475,7 +475,7 @@
     "updateAvailable": "সংস্করণ {{version}} উপলব্ধ",
     "updateCheckFailed": "আপডেট যাচাই করা যায়নি। পরে আবার চেষ্টা করুন।",
     "updateChecking": "যাচাই করা হচ্ছে…",
-    "updateInStore": "App Store-এ আপডেট করুন",
+    "updateInStore": "ডাউনলোড ও ইনস্টল করুন",
     "updateUnavailable": "আপডেট তথ্য এখনও পাওয়া যায়নি।",
     "upToDate": "আপনি সর্বশেষ সংস্করণে আছেন",
     "smartBrightnessHint": "শুধু উজ্জ্বলতা সমন্বয় করা হয়। রঙের তাপমাত্রা, RGB, কনট্রাস্ট ও অন্যান্য আই-কেয়ার প্যারামিটার অপরিবর্তিত থাকে।",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "সর্বোচ্চ উজ্জ্বলতা",
     "smartBrightnessRangeHint": "স্মার্ট উজ্জ্বলতা বর্তমান মোডের উজ্জ্বলতা ছাড়ায় না; এই সীমাগুলো পরিসর আরও সংকুচিত করে।",
     "smartBrightnessStrength": "সমন্বয়ের তীব্রতা",
-    "smartBrightnessStrengthHint": "0 মানে কোনো সমন্বয় নয়, 5 ডিফল্ট ভারসাম্য, 10 সর্বোচ্চ।"
+    "smartBrightnessStrengthHint": "0 মানে কোনো সমন্বয় নয়, 5 ডিফল্ট ভারসাম্য, 10 সর্বোচ্চ।",
+    "updateDownloading": "আপডেট ডাউনলোড হচ্ছে…",
+    "updateInstallFailed": "আপডেট ইনস্টল করা যায়নি। পরে আবার চেষ্টা করুন।"
   },
   "shortcutActions": {
     "toggle_eye_care": "চোখের যত্ন টগল করুন",

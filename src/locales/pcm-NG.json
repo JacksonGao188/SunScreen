@@ -475,7 +475,7 @@
     "updateAvailable": "Version {{version}} dey available",
     "updateCheckFailed": "We no fit check for updates. Try again later.",
     "updateChecking": "Dey check…",
-    "updateInStore": "Update for App Store",
+    "updateInStore": "Download and install am",
     "updateUnavailable": "Update info no dey available yet.",
     "upToDate": "You dey on di latest version",
     "smartBrightnessHint": "Na only brightness e de change. Color temperature, RGB, contrast and oda eye-care settings no change.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Highest brightness",
     "smartBrightnessRangeHint": "Smart brightness no go pass di current mode brightness; these limits make di range smaller.",
     "smartBrightnessStrength": "Adjustment strength",
-    "smartBrightnessStrengthHint": "0 mean no adjustment, 5 na di default balance, 10 na di strongest."
+    "smartBrightnessStrengthHint": "0 mean no adjustment, 5 na di default balance, 10 na di strongest.",
+    "updateDownloading": "Update dey download…",
+    "updateInstallFailed": "We no fit install di update. Try again later."
   },
   "shortcutActions": {
     "toggle_eye_care": "Toggle eye care",

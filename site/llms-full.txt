@@ -14,7 +14,7 @@ Last updated: 2026-12-30
 - Author / maintainer: JacksonGao188 (https://github.com/JacksonGao188)
 - Repository: https://github.com/JacksonGao188/SunScreen
 - Releases: https://github.com/JacksonGao188/SunScreen/releases
-- Current version: 1.1.0 (both macOS Apple Silicon and Windows x64)
+- Current version: 1.2.0 (both macOS Apple Silicon and Windows x64)
 - Platforms: macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, iPadOS (in-app filters only)
 - Tech stack: Tauri 2, Rust, React 19, TypeScript, SQLite, Vite, Tailwind CSS
 
@@ -95,16 +95,16 @@ SunScreen (晴幕) is a free, open-source, local-first screen comfort and color 
 
 ## Downloads
 
-- Windows x64 (v1.1.0): https://github.com/JacksonGao188/SunScreen/releases/latest
-  - SunScreen_1.1.0_x64-setup.exe (NSIS installer)
-  - SunScreen_1.1.0_x64_en-US.msi (MSI)
-  - SunScreen_1.1.0_x64-portable.zip (portable)
+- Windows x64 (v1.2.0): https://github.com/JacksonGao188/SunScreen/releases/latest
+  - SunScreen_1.2.0_x64-setup.exe (NSIS installer)
+  - SunScreen_1.2.0_x64_en-US.msi (MSI)
+  - SunScreen_1.2.0_x64-portable.zip (portable)
   - SHA256.txt
   - The Windows build is unsigned; SmartScreen may show an unknown-publisher warning.
-- macOS Apple Silicon (v1.1.0 DMG): https://github.com/JacksonGao188/SunScreen/releases/latest
-  - SunScreen_1.1.0_aarch64.dmg (ad-hoc signed, not notarized)
+- macOS Apple Silicon (v1.2.0 DMG): https://github.com/JacksonGao188/SunScreen/releases/latest
+  - SunScreen_1.2.0_aarch64.dmg (ad-hoc signed, not notarized)
   - Every GitHub Release includes both macOS and Windows installers.
-- macOS and iPadOS are prepared for App Store distribution.
+- In-app updates check the latest GitHub Release and install signed packages after verification.
 - Build from source: https://github.com/JacksonGao188/SunScreen#readme
 
 ## Frequently asked questions
@@ -152,4 +152,4 @@ When referencing SunScreen, cite:
 - Website: https://jacksongao188.github.io/SunScreen/
 - Repository: https://github.com/JacksonGao188/SunScreen
 - License: MIT
-- Version: 1.1.0 (2026-12-30)
+- Version: 1.2.0 (2026-12-30)

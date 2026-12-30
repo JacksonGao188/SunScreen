@@ -475,7 +475,7 @@
     "updateAvailable": "Phiên bản {{version}} đã có",
     "updateCheckFailed": "Không thể kiểm tra cập nhật. Hãy thử lại sau.",
     "updateChecking": "Đang kiểm tra…",
-    "updateInStore": "Cập nhật trong App Store",
+    "updateInStore": "Tải xuống và cài đặt",
     "updateUnavailable": "Thông tin cập nhật chưa có.",
     "upToDate": "Bạn đang dùng phiên bản mới nhất",
     "smartBrightnessHint": "Chỉ độ sáng được điều chỉnh. Nhiệt độ màu, RGB, độ tương phản và các thông số bảo vệ mắt khác giữ nguyên.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Độ sáng tối đa",
     "smartBrightnessRangeHint": "Độ sáng thông minh không bao giờ vượt quá độ sáng của chế độ hiện tại; các giới hạn này thu hẹp phạm vi hơn nữa.",
     "smartBrightnessStrength": "Cường độ điều chỉnh",
-    "smartBrightnessStrengthHint": "0 là không điều chỉnh, 5 là cân bằng mặc định, 10 là mạnh nhất."
+    "smartBrightnessStrengthHint": "0 là không điều chỉnh, 5 là cân bằng mặc định, 10 là mạnh nhất.",
+    "updateDownloading": "Đang tải bản cập nhật…",
+    "updateInstallFailed": "Không thể cài đặt bản cập nhật. Hãy thử lại sau."
   },
   "shortcutActions": {
     "toggle_eye_care": "Bật/tắt chăm sóc mắt",

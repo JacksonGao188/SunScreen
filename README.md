@@ -37,7 +37,7 @@ Light/dark and multilingual / RTL screenshots are available in [`docs/screenshot
 
 ## Platform support
 
-macOS + iPad are distributed via the **Apple App Store**; every [GitHub Release](https://github.com/JacksonGao188/SunScreen/releases) also ships both **macOS (Apple Silicon DMG, ad-hoc signed)** and **Windows (x64, unsigned)** installers.
+SunScreen is open source on GitHub; every [GitHub Release](https://github.com/JacksonGao188/SunScreen/releases) ships both **macOS (Apple Silicon DMG, ad-hoc signed)** and **Windows (x64, unsigned)** installers, with built-in signed updates.
 
 | Capability | macOS | Windows | iPadOS |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ pnpm tauri build --bundles app        # .app only
 pnpm tauri build --debug --no-bundle  # binary only
 ```
 
-See [`AGENTS.md`](./AGENTS.md) for signing, DMG creation, Windows packaging and App Store release details.
+See [`AGENTS.md`](./AGENTS.md) for signing, DMG creation, Windows packaging and GitHub Release details.
 
 ### Helper scripts
 
@@ -173,8 +173,8 @@ sun-screen/
 
 ## Distribution & updates
 
-- macOS + iPad are distributed via the Apple App Store; GitHub Releases include both macOS (Apple Silicon DMG) and Windows (x64) installers for every version
-- No built-in updater; in-app "Check for updates" only compares versions and opens the App Store
+- Distributed through GitHub Releases; every release includes both macOS (Apple Silicon DMG) and Windows (x64) installers
+- Built-in updates: the app checks the latest GitHub Release once a day (and on demand in Settings), downloads and verifies the signed package, then installs it and restarts
 - Scheduled tasks run only while the app is running; they do not run after a full quit
 
 ## Contributing

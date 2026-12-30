@@ -475,7 +475,7 @@
     "updateAvailable": "バージョン {{version}} が利用可能です",
     "updateCheckFailed": "アップデートを確認できませんでした。後でもう一度お試しください。",
     "updateChecking": "確認中…",
-    "updateInStore": "App Store でアップデート",
+    "updateInStore": "ダウンロードしてインストール",
     "updateUnavailable": "アップデート情報はまだ取得できません。",
     "upToDate": "最新バージョンです",
     "smartBrightnessHint": "調整するのは明るさだけです。色温度、RGB、コントラストなどのアイケア設定は変わりません。",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "最大の明るさ",
     "smartBrightnessRangeHint": "スマート明るさは現在のモードの明るさを超えません。上下限で範囲をさらに狭められます。",
     "smartBrightnessStrength": "調整の強さ",
-    "smartBrightnessStrengthHint": "0 は調整なし、5 が標準のバランス、10 が最大です。"
+    "smartBrightnessStrengthHint": "0 は調整なし、5 が標準のバランス、10 が最大です。",
+    "updateDownloading": "アップデートをダウンロード中…",
+    "updateInstallFailed": "アップデートをインストールできませんでした。後でもう一度お試しください。"
   },
   "shortcutActions": {
     "toggle_eye_care": "アイケアの切り替え",

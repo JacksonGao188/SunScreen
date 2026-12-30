@@ -154,6 +154,7 @@ pub fn run() {
             }
         })
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
@@ -336,7 +337,8 @@ pub fn run() {
             commands::backup::import_backup,
             commands::backup::reset_all_data,
             commands::shortcuts::register_shortcuts,
-            commands::updates::open_update_page,
+            commands::updates::check_update,
+            commands::updates::install_update,
         ])
         .build(tauri::generate_context!())
         .expect("failed to build SunScreen");

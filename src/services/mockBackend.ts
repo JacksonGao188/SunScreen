@@ -350,16 +350,16 @@ export async function mockInvoke<T>(
     case "refresh_tray":
       return undefined as T;
 
-    case "open_update_page":
-      if (typeof window !== "undefined") {
-        window.open("https://apps.apple.com/", "_blank", "noopener");
-      }
+    case "check_update":
+      return null as T;
+
+    case "install_update":
       return undefined as T;
 
     case "get_app_info":
       return {
         name: "SunScreen",
-        version: "1.1.0",
+        version: "1.2.0",
         bundleId: "com.sunscreen.app",
         platform: "browser-preview",
         arch: "unknown",

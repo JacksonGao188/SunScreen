@@ -475,7 +475,7 @@
     "updateAvailable": "Toleo {{version}} linapatikana",
     "updateCheckFailed": "Imeshindwa kuangalia sasisho. Jaribu tena baadaye.",
     "updateChecking": "Inaangalia…",
-    "updateInStore": "Sasisha kwenye App Store",
+    "updateInStore": "Pakua na usakinishe",
     "updateUnavailable": "Taarifa za sasisho bado hazipatikani.",
     "upToDate": "Uko kwenye toleo la hivi punde",
     "smartBrightnessHint": "Mwangaza pekee ndio hurekebishwa. Joto la rangi, RGB, utofautishaji na mipangilio mingine ya utunzaji wa macho hubaki vile vile.",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "Mwangaza wa juu",
     "smartBrightnessRangeHint": "Mwangaza mahiri hauzidi mwangaza wa hali ya sasa; mipaka hii hupunguza zaidi masafa.",
     "smartBrightnessStrength": "Kiwango cha marekebisho",
-    "smartBrightnessStrengthHint": "0 hakuna marekebisho, 5 ni usawa wa kawaida, 10 ndiyo kikubwa zaidi."
+    "smartBrightnessStrengthHint": "0 hakuna marekebisho, 5 ni usawa wa kawaida, 10 ndiyo kikubwa zaidi.",
+    "updateDownloading": "Inapakua sasisho…",
+    "updateInstallFailed": "Imeshindwa kusakinisha sasisho. Jaribu tena baadaye."
   },
   "shortcutActions": {
     "toggle_eye_care": "Washa/zima huduma ya macho",

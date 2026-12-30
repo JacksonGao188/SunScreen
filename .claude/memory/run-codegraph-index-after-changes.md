@@ -25,4 +25,4 @@ CodeGraph 的文件监听器有约 1 秒延迟，且重命名/移动文件操作
 
 **How to apply:** 代码变更完成且编译通过后，执行 `codegraph index --force`。
 
-[[app-store-only-distribution]] [[commit-directly-on-master]]
+[[github-releases-distribution]] [[commit-directly-on-master]]

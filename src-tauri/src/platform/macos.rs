@@ -147,7 +147,7 @@ const CF_STRING_ENCODING_UTF8: u32 = 0x0800_0100;
 /// Opens a URL with the system handler through Launch Services.
 ///
 /// Unlike spawning `/usr/bin/open`, this stays inside the App Sandbox and is
-/// therefore safe for a Mac App Store build.
+/// therefore safe for sandboxed builds as well.
 pub fn open_url(url: &str) -> AppResult<()> {
     let c_url = std::ffi::CString::new(url)
         .map_err(|_| AppError::invalid("The URL contains a NUL byte."))?;

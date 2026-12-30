@@ -41,6 +41,15 @@ export function toastInfo(message: string) {
   toast(message);
 }
 
+/** Shows a persistent loading toast; returns its id so it can be dismissed. */
+export function toastLoading(message: string): string | number {
+  return toast.loading(message);
+}
+
+export function toastDismiss(id: string | number) {
+  toast.dismiss(id);
+}
+
 /** A toast with a single action button, used for update notifications. */
 export function toastUpdate(
   message: string,

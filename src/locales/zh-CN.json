@@ -475,7 +475,7 @@
     "updateAvailable": "发现新版本 {{version}}",
     "updateCheckFailed": "检查更新失败，请稍后重试。",
     "updateChecking": "正在检查…",
-    "updateInStore": "前往 App Store 更新",
+    "updateInStore": "下载并安装",
     "updateUnavailable": "暂时无法获取更新信息。",
     "upToDate": "已是最新版本",
     "smartBrightnessHint": "只调整亮度；色温、RGB、对比度等其他护眼参数保持不变。",
@@ -483,7 +483,9 @@
     "smartBrightnessMax": "最高亮度",
     "smartBrightnessRangeHint": "智能亮度不会超过当前模式的亮度；上下限用于进一步收窄调节范围。",
     "smartBrightnessStrength": "调节力度",
-    "smartBrightnessStrengthHint": "0 为不调节，5 为默认平衡，10 为最强。"
+    "smartBrightnessStrengthHint": "0 为不调节，5 为默认平衡，10 为最强。",
+    "updateDownloading": "正在下载更新…",
+    "updateInstallFailed": "更新安装失败，请稍后重试。"
   },
   "shortcutActions": {
     "toggle_eye_care": "开启 / 关闭护眼",
