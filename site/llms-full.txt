@@ -74,9 +74,15 @@ SunScreen (晴幕) is a free, open-source, local-first screen comfort and color 
    - System tray with quick presets and eye-care toggle.
    - Global shortcuts with conflict detection, including reset-all-displays.
    - Launch at login.
-   - Light and dark themes.
+   - Light, dark and system themes with a custom accent color.
    - 22 languages including RTL (Arabic, Egyptian Arabic, Urdu).
    - Native app menu and tray menu update immediately when language changes.
+
+9. In-app updates (macOS and Windows)
+   - Checks the latest GitHub Release once a day on startup, plus a manual check in Settings.
+   - Downloads the update in-app, verifies its signature, restores display state, installs it and restarts.
+   - Only reads the public GitHub Release manifest (latest.json); no other remote code is downloaded or executed.
+   - iPadOS does not include in-app updates.
 
 ## Platform capability matrix
 
@@ -126,6 +132,9 @@ No. It saves the original gamma ramp and brightness before the first change and 
 
 ### Which platforms are supported?
 macOS 10.15+ (Smart Brightness macOS 14+), Windows x64, and iPadOS with in-app filters only. Tray, global shortcuts and launch at login are available on macOS and Windows.
+
+### How do updates work?
+SunScreen checks the latest GitHub Release once a day (and on demand in Settings), downloads the update in-app, verifies its signature and installs it, then restarts. No other remote code is downloaded or executed; iPadOS does not include in-app updates.
 
 ## Eye-care reference guide
 

@@ -100,7 +100,7 @@
             "isPartOf": { "@id": "https://jacksongao188.github.io/SunScreen/#website" },
             "about": { "@id": "https://jacksongao188.github.io/SunScreen/#app" },
             "inLanguage": "en",
-            "dateModified": "2026-12-30",
+            "dateModified": "2027-01-02",
             "primaryImageOfPage": "https://jacksongao188.github.io/SunScreen/og-image.png",
             "speakable": {
               "@type": "SpeakableSpecification",
@@ -118,7 +118,7 @@
             "applicationSubCategory": "Eye care and color management",
             "operatingSystem": "macOS 10.15+, Windows x64, iPadOS",
             "softwareVersion": "1.3.0",
-            "dateModified": "2026-12-30",
+            "dateModified": "2027-01-02",
             "license": "https://opensource.org/licenses/MIT",
             "isAccessibleForFree": true,
             "offers": {
@@ -148,10 +148,11 @@
               "Sunrise and sunset schedule automation",
               "8 built-in eye-care presets and custom presets",
               "Per-display brightness, color temperature, RGB, gamma, contrast and saturation",
-              "20-20-20 break reminders",
+              "20-20-20 break reminders with 20 s / 40 s / 1–20 min break durations and a multi-display full-screen overlay",
               "Local SQLite storage with automatic daily backups",
               "22 interface languages including RTL",
               "No account, no telemetry, works offline",
+              "Signed in-app updates from GitHub Releases",
               "Safe recovery of original gamma ramps on exit or crash"
             ]
           },
@@ -205,6 +206,14 @@
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, and iPadOS with in-app filters only. Desktop integration such as tray icons, global shortcuts and launch at login is available on macOS and Windows."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do updates work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SunScreen checks the latest GitHub Release once a day (and on demand in Settings), downloads the update in-app, verifies its signature and installs it, then restarts. No other remote code is downloaded or executed; iPadOS does not include in-app updates."
                 }
               }
             ]
@@ -341,6 +350,7 @@
             <div><dt>License</dt><dd>MIT · free &amp; open source</dd></div>
             <div><dt>Platforms</dt><dd>macOS 10.15+, Windows x64, iPadOS (in-app)</dd></div>
             <div><dt>Latest release</dt><dd>v1.3.0 · macOS arm64 + Windows x64</dd></div>
+            <div><dt>Updates</dt><dd>Signed in-app updates from GitHub Releases</dd></div>
             <div><dt>Smart Brightness</dt><dd>macOS 14+ · off by default · in-memory only</dd></div>
             <div><dt>Presets</dt><dd>8 built-in + custom modes</dd></div>
             <div><dt>Languages</dt><dd>22 languages, including RTL</dd></div>
@@ -419,9 +429,9 @@
                 Every 20 minutes, look 20 feet away for 20 seconds. Get desktop notifications, a
                 soft chime and an optional full-screen break reminder that covers every display — on
                 macOS it even switches each screen away from other apps' full-screen Spaces. Work
-                duration (1–120 min) and break duration (20 s, 40 s or 1–20 min) are configurable, the break
-                overlay counts down and closes automatically, and “remind in 5 minutes” restarts a
-                5-minute work countdown.
+                duration (1–120 min) and break duration (20 s, 40 s or 1–20 min; 60 s and above are
+                shown in minutes) are configurable, the break overlay counts down and closes
+                automatically, and “remind in 5 minutes” restarts a 5-minute work countdown.
               </p>
             </article>
 
@@ -442,9 +452,10 @@
             <li>System tray and quick presets</li>
             <li>Global shortcuts with conflict detection</li>
             <li>Launch at login</li>
-            <li>Light and dark themes</li>
+            <li>Light/dark/system themes with custom accent color</li>
             <li>22 languages including RTL layouts</li>
             <li>JSON backup import and export</li>
+            <li>Signed in-app updates from GitHub Releases</li>
           </ul>
         </div>
       </section>
@@ -507,7 +518,7 @@
                 width="1240"
                 height="860"
                 loading="lazy"
-                alt="Break reminder page with 20-20-20 timer and notification settings"
+                alt="Break reminder page with 20-20-20 timer, 20 s / 40 s / 1–20 min break durations and notification settings"
               />
               <figcaption><strong>Break reminders</strong><span>20-20-20 timer and gentle prompts</span></figcaption>
             </figure>
@@ -517,7 +528,7 @@
                 width="1240"
                 height="860"
                 loading="lazy"
-                alt="Settings page with appearance, language, smart brightness and privacy options"
+                alt="Settings page with appearance, theme color, language, in-app update check and smart brightness options"
               />
               <figcaption><strong>Settings</strong><span>Appearance, language, shortcuts and privacy</span></figcaption>
             </figure>
@@ -725,6 +736,7 @@
               <li><span>Remote database</span><span class="status-ok">NONE</span></li>
               <li><span>Account required</span><span class="status-ok">NONE</span></li>
               <li><span>Background telemetry</span><span class="status-ok">NONE</span></li>
+              <li><span>In-app updates</span><span class="status-ok">SIGNED</span></li>
               <li><span>Works offline</span><span class="status-ok">YES</span></li>
               <li><span>Source code</span><span class="status-ok">MIT</span></li>
             </ul>
@@ -835,6 +847,15 @@
                 macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, and iPadOS with
                 in-app filters only. Desktop integration such as tray icons, global shortcuts and
                 launch at login is available on macOS and Windows.
+              </p>
+            </details>
+            <details class="reveal">
+              <summary>How do updates work?</summary>
+              <p>
+                SunScreen checks the latest GitHub Release once a day (and on demand in Settings),
+                downloads the update in-app, verifies its signature and installs it, then restarts.
+                No other remote code is downloaded or executed; iPadOS does not include in-app
+                updates.
               </p>
             </details>
           </div>

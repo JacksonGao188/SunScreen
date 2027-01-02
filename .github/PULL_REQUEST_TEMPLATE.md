@@ -32,5 +32,5 @@
 - [ ] Display state restoration (`restore_displays` / emergency restore) is preserved
 - [ ] Tauri commands are synced with frontend services, types and `mockBackend`
 - [ ] New user-facing strings exist in all 22 locale files
-- [ ] No telemetry, remote storage, screenshot saving or auto-updater added
+- [ ] No telemetry, remote storage or screenshot saving added; updates only come from the signed GitHub Releases flow
 - [ ] README / docs updated if behavior or screenshots changed
