@@ -40,3 +40,6 @@ docs/posters/xiaohongshu/*
 
 # 本地推广素材（不提交）
 promo/
+
+# 本地 skill（后续作为独立项目开源，不随本仓库提交）
+skills/
