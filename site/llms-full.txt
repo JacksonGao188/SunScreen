@@ -2,7 +2,7 @@
 
 Source of truth: https://github.com/JacksonGao188/SunScreen
 Website: https://jacksongao188.github.io/SunScreen/
-Last updated: 2026-12-30
+Last updated: 2027-01-02
 
 ## Identity
 
@@ -14,7 +14,7 @@ Last updated: 2026-12-30
 - Author / maintainer: JacksonGao188 (https://github.com/JacksonGao188)
 - Repository: https://github.com/JacksonGao188/SunScreen
 - Releases: https://github.com/JacksonGao188/SunScreen/releases
-- Current version: 1.2.0 (both macOS Apple Silicon and Windows x64)
+- Current version: 1.3.0 (both macOS Apple Silicon and Windows x64)
 - Platforms: macOS 10.15+ (Smart Brightness requires macOS 14+), Windows x64, iPadOS (in-app filters only)
 - Tech stack: Tauri 2, Rust, React 19, TypeScript, SQLite, Vite, Tailwind CSS
 
@@ -51,7 +51,7 @@ SunScreen (晴幕) is a free, open-source, local-first screen comfort and color 
 
 5. Break reminders
    - 20-20-20 timer (every 20 minutes, look 20 feet away for 20 seconds).
-   - Work duration configurable from 1–120 minutes; break duration configurable from 1–20 minutes (three quick presets: 1, 5 and 10 minutes).
+   - Work duration configurable from 1–120 minutes; break duration configurable as 20 seconds, 40 seconds or whole minutes from 1–20 minutes (quick presets: 20 s, 40 s, 1, 5 and 10 minutes; durations of 60 seconds or more display in minutes).
    - Desktop notifications, optional chime, optional full-screen break reminder.
    - Full-screen reminder opens one reminder window per connected display, covering every screen. On macOS the windows enter native fullscreen Spaces, switching each display away from other apps' full-screen Spaces.
    - While the full-screen reminder is open, the main reminder timer pauses and the overlay counts down the configured break duration; when it finishes, the overlay closes automatically and the work countdown restarts.
@@ -95,14 +95,14 @@ SunScreen (晴幕) is a free, open-source, local-first screen comfort and color 
 
 ## Downloads
 
-- Windows x64 (v1.2.0): https://github.com/JacksonGao188/SunScreen/releases/latest
-  - SunScreen_1.2.0_x64-setup.exe (NSIS installer)
-  - SunScreen_1.2.0_x64_en-US.msi (MSI)
-  - SunScreen_1.2.0_x64-portable.zip (portable)
+- Windows x64 (v1.3.0): https://github.com/JacksonGao188/SunScreen/releases/latest
+  - SunScreen_1.3.0_x64-setup.exe (NSIS installer)
+  - SunScreen_1.3.0_x64_en-US.msi (MSI)
+  - SunScreen_1.3.0_x64-portable.zip (portable)
   - SHA256.txt
   - The Windows build is unsigned; SmartScreen may show an unknown-publisher warning.
-- macOS Apple Silicon (v1.2.0 DMG): https://github.com/JacksonGao188/SunScreen/releases/latest
-  - SunScreen_1.2.0_aarch64.dmg (ad-hoc signed, not notarized)
+- macOS Apple Silicon (v1.3.0 DMG): https://github.com/JacksonGao188/SunScreen/releases/latest
+  - SunScreen_1.3.0_aarch64.dmg (ad-hoc signed, not notarized)
   - Every GitHub Release includes both macOS and Windows installers.
 - In-app updates check the latest GitHub Release and install signed packages after verification.
 - Build from source: https://github.com/JacksonGao188/SunScreen#readme
@@ -152,4 +152,4 @@ When referencing SunScreen, cite:
 - Website: https://jacksongao188.github.io/SunScreen/
 - Repository: https://github.com/JacksonGao188/SunScreen
 - License: MIT
-- Version: 1.2.0 (2026-12-30)
+- Version: 1.3.0 (2027-01-02)

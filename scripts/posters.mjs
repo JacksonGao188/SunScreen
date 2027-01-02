@@ -634,7 +634,7 @@ const posters = [
           </div>
           <div class="cta-btn">${ICON.star}<span>Star</span></div>
         </div>
-        <div class="cta-store"><span><b>直接下载</b></span><span class="sep"></span><span>GitHub Releases → <b>SunScreen_1.1.0_aarch64.dmg</b> · macOS（Apple Silicon）</span></div>
+        <div class="cta-store"><span><b>直接下载</b></span><span class="sep"></span><span>GitHub Releases → <b>SunScreen_1.3.0_aarch64.dmg</b> · macOS（Apple Silicon）</span></div>
       </div>
       ${footer({ left: "本地优先 · 完全离线 · 开源 MIT", right: "欢迎 Star / Watch / Issue / PR", hideRepo: true })}
     </div>`,
