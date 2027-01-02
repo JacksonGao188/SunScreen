@@ -4,6 +4,7 @@ import { normalizeError, isTauri } from "@/services/backend";
 import { shortcutService } from "@/services/shortcutService";
 import { refreshTray } from "@/services/trayService";
 import { DEFAULT_THEME_COLOR, normalizeHexColor } from "@/lib/theme";
+import { normalizeBreakSeconds } from "@/lib/breakDuration";
 import {
   DEFAULT_REMINDER_SETTINGS,
   DEFAULT_SETTINGS,
@@ -173,9 +174,8 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
           180,
           Math.max(1, parseNumber(raw.reminder_work_minutes, 20)),
         ),
-        breakSeconds: Math.min(
-          20 * 60,
-          Math.max(60, parseNumber(raw.reminder_break_seconds, 60)),
+        breakSeconds: normalizeBreakSeconds(
+          parseNumber(raw.reminder_break_seconds, 60),
         ),
         notify: parseBool(raw.reminder_notify, true),
         sound: parseBool(raw.reminder_sound, true),

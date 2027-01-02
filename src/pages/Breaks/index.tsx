@@ -18,6 +18,13 @@ import { SliderRow } from "@/components/controls/SliderRow";
 import { SettingItem } from "@/components/common/SettingItem";
 import { useReminderStore } from "@/stores/reminderStore";
 import { useSettingsStore } from "@/stores/settingsStore";
+import {
+  BREAK_DURATION_OPTIONS,
+  breakDurationIndex,
+  breakDurationSeconds,
+  formatBreakDuration,
+  parseBreakDurationInput,
+} from "@/lib/breakDuration";
 import { formatClock, cn } from "@/lib/utils";
 
 export function BreaksPage() {
@@ -43,6 +50,37 @@ export function BreaksPage() {
     Math.max(0, (progressTotal - remaining) / progressTotal),
   );
   const ring = 2 * Math.PI * 88;
+  const breakIndex = breakDurationIndex(reminder.breakSeconds);
+  const breakDuration = formatBreakDuration(BREAK_DURATION_OPTIONS[breakIndex]);
+  const breakUnitLabel = (unit: "seconds" | "minutes") =>
+    unit === "minutes" ? t("common.minutes") : t("common.seconds");
+  // Reserve the wider unit label so switching 秒 → 分钟 never shifts the field.
+  const breakUnit = (
+    <span className="inline-grid align-bottom">
+      <span
+        aria-hidden
+        className="invisible col-start-1 row-start-1 whitespace-nowrap"
+      >
+        {breakUnitLabel("minutes")}
+      </span>
+      <span
+        aria-hidden
+        className="invisible col-start-1 row-start-1 whitespace-nowrap"
+      >
+        {breakUnitLabel("seconds")}
+      </span>
+      <span className="col-start-1 row-start-1 whitespace-nowrap">
+        {breakUnitLabel(breakDuration.unit)}
+      </span>
+    </span>
+  );
+  const breakQuickValues = [20, 40, 60, 300, 600].map((seconds) => {
+    const formatted = formatBreakDuration(seconds);
+    return {
+      label: `${formatted.value} ${breakUnitLabel(formatted.unit)}`,
+      value: breakDurationIndex(seconds),
+    };
+  });
 
   return (
     <div className="animate-fade-in">
@@ -200,25 +238,28 @@ export function BreaksPage() {
             />
             <SliderRow
               label={t("breaks.breakDuration")}
-              value={Math.min(
-                20,
-                Math.max(1, Math.round(reminder.breakSeconds / 60)),
-              )}
-              min={1}
-              max={20}
+              value={breakIndex}
+              min={0}
+              max={BREAK_DURATION_OPTIONS.length - 1}
               step={1}
-              unit={t("common.minutes")}
-              onChange={(breakMinutes) => {
-                void setReminder({ breakSeconds: breakMinutes * 60 }).then(() =>
-                  useReminderStore.getState().reset(),
+              unit={breakUnit}
+              formatValue={(index) =>
+                String(formatBreakDuration(breakDurationSeconds(index)).value)
+              }
+              parseValue={(text, current) => {
+                const seconds = parseBreakDurationInput(
+                  text,
+                  breakDurationSeconds(current),
                 );
+                return seconds == null ? null : breakDurationIndex(seconds);
+              }}
+              onChange={(index) => {
+                void setReminder({
+                  breakSeconds: breakDurationSeconds(index),
+                }).then(() => useReminderStore.getState().reset());
               }}
               disabled={!reminder.enabled}
-              quickValues={[
-                { label: "1", value: 1 },
-                { label: "5", value: 5 },
-                { label: "10", value: 10 },
-              ]}
+              quickValues={breakQuickValues}
             />
           </div>
 

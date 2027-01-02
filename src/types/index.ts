@@ -300,6 +300,10 @@ export const DEFAULT_SHORTCUTS: ShortcutDef[] = [
   { action: "reset_all_displays", accelerator: "CmdOrCtrl+Shift+R", enabled: true },
 ];
 
+/** Break duration bounds: 20 seconds (minimum) up to 20 minutes (maximum). */
+export const MIN_BREAK_SECONDS = 20;
+export const MAX_BREAK_SECONDS = 20 * 60;
+
 export const DEFAULT_REMINDER_SETTINGS: ReminderSettings = {
   enabled: false,
   workMinutes: 20,

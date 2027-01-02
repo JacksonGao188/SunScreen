@@ -18,6 +18,8 @@ interface NumberFieldProps {
   onChange: (value: number) => void;
   disabled?: boolean;
   ariaLabel: string;
+  formatValue?: (value: number) => string;
+  parseValue?: (text: string, current: number) => number | null;
 }
 
 function NumberField({
@@ -29,11 +31,15 @@ function NumberField({
   onChange,
   disabled,
   ariaLabel,
+  formatValue,
+  parseValue,
 }: NumberFieldProps) {
   const format = (input: number) =>
-    decimals === 0
-      ? String(Math.round(input))
-      : input.toFixed(decimals).replace(/\.?0+$/, "");
+    formatValue
+      ? formatValue(input)
+      : decimals === 0
+        ? String(Math.round(input))
+        : input.toFixed(decimals).replace(/\.?0+$/, "");
   const [draft, setDraft] = useState(format(value));
   const [focused, setFocused] = useState(false);
   const cancelRef = useRef(false);
@@ -43,8 +49,10 @@ function NumberField({
   }, [value, focused]);
 
   const commit = () => {
-    const parsed = Number.parseFloat(draft.replace(",", "."));
-    if (Number.isFinite(parsed)) {
+    const parsed = parseValue
+      ? parseValue(draft, value)
+      : Number.parseFloat(draft.replace(",", "."));
+    if (parsed != null && Number.isFinite(parsed)) {
       const clamped = Math.min(max, Math.max(min, parsed));
       const rounded = Math.round(clamped / step) * step;
       onChange(Number(rounded.toFixed(decimals)));
@@ -89,7 +97,11 @@ export interface SliderRowProps {
   onChange: (value: number) => void;
   icon?: ComponentType<{ className?: string }>;
   decimals?: number;
-  unit?: string;
+  unit?: ReactNode;
+  /** Custom text for the numeric field (defaults to the raw slider value). */
+  formatValue?: (value: number) => string;
+  /** Converts text typed into the numeric field back to a slider value. */
+  parseValue?: (text: string, current: number) => number | null;
   quickValues?: { label: string; value: number }[];
   badge?: ReactNode;
   disabled?: boolean;
@@ -112,6 +124,8 @@ export function SliderRow({
   icon: Icon,
   decimals = 0,
   unit,
+  formatValue,
+  parseValue,
   quickValues,
   badge,
   disabled,
@@ -144,6 +158,8 @@ export function SliderRow({
             onChange={onChange}
             disabled={disabled}
             ariaLabel={label}
+            formatValue={formatValue}
+            parseValue={parseValue}
           />
           {unit ? (
             <span className="shrink-0 whitespace-nowrap text-[11px] text-muted-foreground">{unit}</span>

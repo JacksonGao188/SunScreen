@@ -11,7 +11,13 @@ import {
   DEFAULT_THEME_COLOR,
   normalizeHexColor,
 } from "@/lib/theme";
-import { isRtlLanguage, LANGUAGES, type Language, type ThemeMode } from "@/types";
+import {
+  isRtlLanguage,
+  LANGUAGES,
+  MIN_BREAK_SECONDS,
+  type Language,
+  type ThemeMode,
+} from "@/types";
 import i18n from "@/locales";
 
 function readInitialState() {
@@ -79,7 +85,9 @@ export function BreakOverlayWindow() {
             }
             setVisible(true);
             setRemaining(Math.max(1, Math.round(payload.remaining)));
-            setBreakSeconds(Math.max(60, Math.round(payload.breakSeconds)));
+            setBreakSeconds(
+              Math.max(MIN_BREAK_SECONDS, Math.round(payload.breakSeconds)),
+            );
           },
         );
         if (disposed) {

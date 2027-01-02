@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { playChime, sendNotification } from "@/services/notificationService";
 import { localDateKey } from "@/lib/utils";
 import { useSettingsStore } from "./settingsStore";
+import { normalizeBreakSeconds } from "@/lib/breakDuration";
 import i18n from "@/locales";
 
 export type ReminderPhase = "work" | "break";
@@ -66,7 +67,7 @@ function workSeconds(): number {
 
 function breakSeconds(): number {
   const settings = useSettingsStore.getState().reminder;
-  return Math.max(60, Math.round(settings.breakSeconds));
+  return normalizeBreakSeconds(settings.breakSeconds);
 }
 
 function phaseDuration(phase: ReminderPhase): number {

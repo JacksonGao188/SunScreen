@@ -94,7 +94,7 @@ pub fn open_break_overlay_windows(
         crate::tray::set_tray_only(&app, false);
 
         let remaining = remaining.max(1);
-        let break_seconds = break_seconds.max(60);
+        let break_seconds = break_seconds.max(20);
         let mut created = 0usize;
 
         for (index, monitor) in monitors.iter().enumerate() {
